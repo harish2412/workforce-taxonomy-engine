@@ -1,0 +1,8 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Act as the standing contact for county agencies and nonprofits that refer clients to the program\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Establish communication channels with county agencies and nonprofits to streamline client referrals.\", \"Respond to inquiries from referral partners regarding program requirements and application procedures.\", \"Maintain an up-to-date directory of contact persons at partner organizations.\", \"Coordinate intake schedules and documentation handoffs with referring caseworkers.\", \"Facilitate feedback sessions with agencies and nonprofits to evaluate and improve the referral process.\"]}"
+}
