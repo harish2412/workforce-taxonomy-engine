@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Break in new deckhands each season and rotate them through watch duties\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Conduct seasonal orientation and safety training for newly hired deckhands.\", \"Demonstrate deck procedures such as line handling, mooring, and equipment operation to new crew members.\", \"Create watch rotation schedules that assign new deckhands to different watch duties.\", \"Supervise new deckhands during their watch shifts and correct errors on the spot.\", \"Evaluate each deckhand's performance and readiness to stand watches independently.\", \"Maintain records of training completed and watch assignments for each crew member.\"]}"
+}

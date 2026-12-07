@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Serve as the clinical point of contact between immigration detention facilities and outside hospitals, reviewing care for people in custody\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Coordinate referrals and transfers of detained individuals between detention facilities and outside hospitals.\", \"Review hospital medical records and treatment plans for individuals in custody to assess the appropriateness of care.\", \"Communicate with hospital physicians and facility medical staff to obtain clinical updates and resolve care issues.\", \"Plan discharges and follow-up care for detainees returning from hospitals to detention facilities.\", \"Document case reviews and report clinical findings and concerns to facility and agency leadership.\", \"Monitor hospitalized detainees' length of stay and utilization of outside medical services.\"]}"
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Reduce handoff errors between the ED and inpatient teams by standardizing bedside shift reports\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Audit current ED-to-inpatient handoff practices to identify common error sources and communication gaps.\", \"Develop a standardized bedside shift report protocol and checklist for ED and inpatient nursing teams.\", \"Train ED and inpatient staff on the standardized bedside handoff process.\", \"Pilot the new handoff protocol on selected units and gather feedback from frontline staff.\", \"Monitor handoff error rates and protocol compliance to measure the initiative's impact.\", \"Revise the handoff protocol based on audit findings and staff input.\"]}"
+}

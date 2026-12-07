@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Prepare the finance office for an external audit and clean up its accounting records\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Reconcile general ledger accounts with bank statements and subledgers\", \"Correct misclassified transactions and post adjusting journal entries\", \"Organize supporting documentation for transactions into audit-ready files\", \"Review and document internal control procedures for financial processes\", \"Prepare financial statements and audit schedules requested by external auditors\", \"Coordinate with external auditors to schedule fieldwork and respond to information requests\"]}"
+}
