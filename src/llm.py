@@ -126,7 +126,7 @@ class LLM:
             raise LLMError("ANTHROPIC_API_KEY is not set")
         if json_mode:
             system = (system + "\n\n" if system else "") + "Respond with a single JSON object and nothing else."
-        body = {"model": self.model, "max_tokens": 1024, "temperature": self.temperature,
+        body = {"model": self.model, "max_tokens": 1024,  # Opus 5.5 rejects temperature
                 "messages": [{"role": "user", "content": prompt}]}
         if system:
             body["system"] = system
