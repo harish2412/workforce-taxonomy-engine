@@ -26,6 +26,12 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 
+try:  # read API keys from the repo's .env file (gitignored)
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / ".env")
+except ImportError:
+    pass
+
 OPENAI_COMPAT = {
     "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
@@ -110,7 +116,7 @@ class LLM:
         if r.status_code != 200:
             raise LLMError(f"Gemini {r.status_code}: {r.text[:300]}")
         data = r.json()
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
+        text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"] if not p.get("thought"))
         usage = data.get("usageMetadata", {})
         return text, usage.get("promptTokenCount", 0), usage.get("candidatesTokenCount", 0)
 

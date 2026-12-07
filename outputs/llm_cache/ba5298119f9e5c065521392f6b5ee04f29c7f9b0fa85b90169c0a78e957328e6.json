@@ -1,0 +1,8 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Run the battalion's awards, evaluations, and reenlistment programs and brief the commander on readiness\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\n  \"tasks\": [\n    \"Process award nominations and evaluation reports in accordance with military timelines and regulations.\",\n    \"Track battalion reenlistment eligibility rosters and counsel soldiers on retention options.\",\n    \"Compile readiness metrics and administrative data into briefing slides for the commander.\",\n    \"Schedule and facilitate formal recognition ceremonies for deserving service members.\"\n  ]\n}"
+}

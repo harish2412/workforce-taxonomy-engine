@@ -46,7 +46,7 @@ scoring:
 llm:
   enabled: true                 # initiative -> task phrases decomposition
   provider: gemini              # gemini | anthropic | groq | openrouter | github | ollama
-  model: gemini-2.5-flash       # with provider: anthropic, use claude-opus-5-5
+  model: gemini-3.5-flash-lite       # with provider: anthropic, use claude-opus-5-5
   temperature: 0
   cache_dir: outputs/llm_cache
   token_log: outputs/logs/token_usage.csv
