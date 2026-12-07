@@ -1,0 +1,451 @@
+task_id,task,skill_topic_id,skill,score,evidence
+4,Provide and coordinate patient care,14,Healthcare & Clinical Patient Care,0.7616437077522278,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,0,Results Orientation & Goal Achievement,0.6999487280845642,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,98,Composure & Adaptability Under Pressure,0.6871904134750366,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,72,Quality Management & Continuous Improvement,0.6862949132919312,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,12,General Management & Supervision,0.6849496364593506,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,38,Business Process & Operations Management,0.6761455535888672,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,52,Regulatory Compliance & Policy Adherence,0.6758444905281067,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,1,Problem Solving & Decision Making,0.6757667064666748,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,107,"Military, Defense & Government Service",0.6734828352928162,semantic: cosine of Qwen3-8B centroids
+4,Provide and coordinate patient care,8,Effective Interpersonal Communication,0.6709707975387573,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,14,Healthcare & Clinical Patient Care,0.8121918439865112,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,8,Effective Interpersonal Communication,0.7442415952682495,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,98,Composure & Adaptability Under Pressure,0.7274980545043945,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,66,Teamwork & Cross-Functional Collaboration,0.7252178192138672,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,82,Team Leadership & Motivation,0.7249689698219299,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,12,General Management & Supervision,0.7234169244766235,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,1,Problem Solving & Decision Making,0.7212597727775574,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,96,Following & Comprehending Instructions,0.7025144696235657,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,79,Relationship Building & Management,0.6988465785980225,semantic: cosine of Qwen3-8B centroids
+8,Share nursing knowledge to support safe patient care,18,Stakeholder & Partnership Management,0.6982322931289673,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,14,Healthcare & Clinical Patient Care,0.7480288743972778,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,36,Employee Training & Professional Development,0.6659678220748901,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,12,General Management & Supervision,0.6435685753822327,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,98,Composure & Adaptability Under Pressure,0.6399920582771301,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,8,Effective Interpersonal Communication,0.6286356449127197,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,1,Problem Solving & Decision Making,0.6281291842460632,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,96,Following & Comprehending Instructions,0.6260786652565002,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,38,Business Process & Operations Management,0.6246153712272644,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,82,Team Leadership & Motivation,0.6215689182281494,semantic: cosine of Qwen3-8B centroids
+10,Provide physical therapy evaluation and treatment,22,Independent Work & Self-Direction,0.6211540102958679,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,14,Healthcare & Clinical Patient Care,0.7595802545547485,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,96,Following & Comprehending Instructions,0.6966878771781921,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,104,"Document, File & Records Handling",0.6831648945808411,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,33,"Testing, Evaluation & Reporting",0.6805020570755005,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,52,Regulatory Compliance & Policy Adherence,0.6803091764450073,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,38,Business Process & Operations Management,0.6800692677497864,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,12,General Management & Supervision,0.6701368689537048,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,0,Results Orientation & Goal Achievement,0.662808358669281,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,1,Problem Solving & Decision Making,0.6596927642822266,semantic: cosine of Qwen3-8B centroids
+11,Document patient medical records and notes,98,Composure & Adaptability Under Pressure,0.6560911536216736,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,14,Healthcare & Clinical Patient Care,0.7585121989250183,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,1,Problem Solving & Decision Making,0.7191540598869324,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,98,Composure & Adaptability Under Pressure,0.697474479675293,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,96,Following & Comprehending Instructions,0.697444498538971,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,0,Results Orientation & Goal Achievement,0.6909374594688416,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,8,Effective Interpersonal Communication,0.6758527159690857,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,38,Business Process & Operations Management,0.6734193563461304,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,33,"Testing, Evaluation & Reporting",0.6730889678001404,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,28,Multitasking & Task Prioritization,0.6643369197845459,semantic: cosine of Qwen3-8B centroids
+13,Develop and implement treatment plans,12,General Management & Supervision,0.6571904420852661,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,14,Healthcare & Clinical Patient Care,0.7447845935821533,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,48,Culinary Arts & Food Service,0.7115604281425476,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,1,Problem Solving & Decision Making,0.6879130005836487,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,96,Following & Comprehending Instructions,0.6806100606918335,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,12,General Management & Supervision,0.6776827573776245,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,38,Business Process & Operations Management,0.673315167427063,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,0,Results Orientation & Goal Achievement,0.6661965250968933,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,52,Regulatory Compliance & Policy Adherence,0.6659594774246216,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,8,Effective Interpersonal Communication,0.663432776927948,semantic: cosine of Qwen3-8B centroids
+1,Coordinate food service operations and clinical nutrition programs,36,Employee Training & Professional Development,0.6595924496650696,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,14,Healthcare & Clinical Patient Care,0.7732094526290894,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,52,Regulatory Compliance & Policy Adherence,0.7098866105079651,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,12,General Management & Supervision,0.6940892934799194,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,33,"Testing, Evaluation & Reporting",0.6703521609306335,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,47,Legal Practice & Litigation,0.666664183139801,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,38,Business Process & Operations Management,0.6653668284416199,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,81,Public Sector & Nonprofit Organizations,0.658174455165863,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,127,IT Service Management & SOA,0.6568624377250671,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,96,Following & Comprehending Instructions,0.6562479734420776,semantic: cosine of Qwen3-8B centroids
+2,Provide medical oversight and liaison for detained non‑citizens,8,Effective Interpersonal Communication,0.6540050506591797,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,14,Healthcare & Clinical Patient Care,0.7501209378242493,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,12,General Management & Supervision,0.673471212387085,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,38,Business Process & Operations Management,0.6694117188453674,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,98,Composure & Adaptability Under Pressure,0.6573121547698975,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,96,Following & Comprehending Instructions,0.6571338176727295,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,1,Problem Solving & Decision Making,0.6519879102706909,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,8,Effective Interpersonal Communication,0.6440683603286743,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,52,Regulatory Compliance & Policy Adherence,0.6425057053565979,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,33,"Testing, Evaluation & Reporting",0.6395612359046936,semantic: cosine of Qwen3-8B centroids
+3,Administer and manage anesthesia care,77,Laboratory Operations & Equipment,0.6392360925674438,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",18,Stakeholder & Partnership Management,0.8120688199996948,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",66,Teamwork & Cross-Functional Collaboration,0.794385552406311,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",8,Effective Interpersonal Communication,0.781118631362915,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",12,General Management & Supervision,0.7691313624382019,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",1,Problem Solving & Decision Making,0.763415515422821,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",28,Multitasking & Task Prioritization,0.7603023052215576,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",82,Team Leadership & Motivation,0.7580954432487488,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",98,Composure & Adaptability Under Pressure,0.7530058026313782,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",22,Independent Work & Self-Direction,0.7526980042457581,semantic: cosine of Qwen3-8B centroids
+21,"Participate in meetings, conferences, and projects",79,Relationship Building & Management,0.7451281547546387,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,18,Stakeholder & Partnership Management,0.7696720361709595,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,79,Relationship Building & Management,0.7349298596382141,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,8,Effective Interpersonal Communication,0.715433657169342,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,12,General Management & Supervision,0.7026491761207581,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,52,Regulatory Compliance & Policy Adherence,0.7006120085716248,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,66,Teamwork & Cross-Functional Collaboration,0.692507803440094,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,98,Composure & Adaptability Under Pressure,0.6697174310684204,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,81,Public Sector & Nonprofit Organizations,0.6645693778991699,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,1,Problem Solving & Decision Making,0.64967280626297,semantic: cosine of Qwen3-8B centroids
+36,Maintain liaison with external organizations,127,IT Service Management & SOA,0.6495916247367859,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,82,Team Leadership & Motivation,0.8093075752258301,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,90,Leadership & People Management,0.7894741892814636,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,12,General Management & Supervision,0.7651582956314087,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,1,Problem Solving & Decision Making,0.7625460624694824,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,28,Multitasking & Task Prioritization,0.7625178694725037,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,7,Project & Product Management,0.7569056153297424,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,22,Independent Work & Self-Direction,0.7469045519828796,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,56,Strategic Thinking & Planning,0.7429507970809937,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,66,Teamwork & Cross-Functional Collaboration,0.7351166009902954,semantic: cosine of Qwen3-8B centroids
+37,Lead project planning and strategic initiatives,18,Stakeholder & Partnership Management,0.7307041883468628,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,12,General Management & Supervision,0.7882810831069946,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,82,Team Leadership & Motivation,0.7859717011451721,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,90,Leadership & People Management,0.7561497688293457,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,28,Multitasking & Task Prioritization,0.7476722598075867,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,22,Independent Work & Self-Direction,0.732453465461731,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,66,Teamwork & Cross-Functional Collaboration,0.7318563461303711,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,98,Composure & Adaptability Under Pressure,0.7203393578529358,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,1,Problem Solving & Decision Making,0.7194831371307373,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,38,Business Process & Operations Management,0.7153581976890564,semantic: cosine of Qwen3-8B centroids
+43,Supervise staff and oversee unit operations,56,Strategic Thinking & Planning,0.7115203738212585,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,107,"Military, Defense & Government Service",0.8072946071624756,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,12,General Management & Supervision,0.7660665512084961,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,52,Regulatory Compliance & Policy Adherence,0.7575461864471436,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,38,Business Process & Operations Management,0.7329421639442444,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,96,Following & Comprehending Instructions,0.7159420847892761,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,39,Human Resources Management & HR Systems,0.7144867181777954,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,1,Problem Solving & Decision Making,0.7132447957992554,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,98,Composure & Adaptability Under Pressure,0.7114638090133667,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,36,Employee Training & Professional Development,0.7101995944976807,semantic: cosine of Qwen3-8B centroids
+44,Administer military personnel programs and advise commanders,0,Results Orientation & Goal Achievement,0.701011598110199,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,39,Human Resources Management & HR Systems,0.8269112706184387,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,12,General Management & Supervision,0.7656673789024353,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,82,Team Leadership & Motivation,0.7088251113891602,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,28,Multitasking & Task Prioritization,0.700089156627655,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,1,Problem Solving & Decision Making,0.6976163387298584,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,38,Business Process & Operations Management,0.6904526352882385,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,66,Teamwork & Cross-Functional Collaboration,0.6871721148490906,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,5,Budgeting & Cost Management,0.6863506436347961,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,36,Employee Training & Professional Development,0.6851302981376648,semantic: cosine of Qwen3-8B centroids
+68,Provide HR management and advisory services,52,Regulatory Compliance & Policy Adherence,0.6833868622779846,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,12,General Management & Supervision,0.7918537259101868,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,82,Team Leadership & Motivation,0.7530256509780884,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,22,Independent Work & Self-Direction,0.7225302457809448,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,39,Human Resources Management & HR Systems,0.7068657875061035,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,28,Multitasking & Task Prioritization,0.7061945796012878,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,90,Leadership & People Management,0.7050732970237732,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,66,Teamwork & Cross-Functional Collaboration,0.696175217628479,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,98,Composure & Adaptability Under Pressure,0.6746575236320496,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,52,Regulatory Compliance & Policy Adherence,0.6734254956245422,semantic: cosine of Qwen3-8B centroids
+45,Direct and evaluate the work of subordinates,38,Business Process & Operations Management,0.6660552620887756,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,82,Team Leadership & Motivation,0.8236321806907654,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,98,Composure & Adaptability Under Pressure,0.8124200701713562,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,12,General Management & Supervision,0.806892454624176,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,28,Multitasking & Task Prioritization,0.8034188747406006,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,22,Independent Work & Self-Direction,0.791874885559082,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,0,Results Orientation & Goal Achievement,0.7815634608268738,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,39,Human Resources Management & HR Systems,0.7797550559043884,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,66,Teamwork & Cross-Functional Collaboration,0.7714126706123352,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,1,Problem Solving & Decision Making,0.7681677937507629,semantic: cosine of Qwen3-8B centroids
+61,Develop and manage employee performance standards,52,Regulatory Compliance & Policy Adherence,0.7655171155929565,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,39,Human Resources Management & HR Systems,0.7621961832046509,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,12,General Management & Supervision,0.7530857920646667,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,1,Problem Solving & Decision Making,0.7408579587936401,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,98,Composure & Adaptability Under Pressure,0.739881694316864,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,8,Effective Interpersonal Communication,0.7355231046676636,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,52,Regulatory Compliance & Policy Adherence,0.7256801724433899,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,82,Team Leadership & Motivation,0.7234414219856262,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,62,Complex Problem Solving,0.7093042731285095,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,96,Following & Comprehending Instructions,0.702369213104248,semantic: cosine of Qwen3-8B centroids
+66,Advise employees and managers on personnel matters,66,Teamwork & Cross-Functional Collaboration,0.7009264230728149,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,39,Human Resources Management & HR Systems,0.842881441116333,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,12,General Management & Supervision,0.8197344541549683,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,1,Problem Solving & Decision Making,0.7691802382469177,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,82,Team Leadership & Motivation,0.7637602090835571,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,28,Multitasking & Task Prioritization,0.7617438435554504,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,8,Effective Interpersonal Communication,0.749617874622345,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,98,Composure & Adaptability Under Pressure,0.7483518719673157,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,38,Business Process & Operations Management,0.7458025217056274,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,22,Independent Work & Self-Direction,0.740378201007843,semantic: cosine of Qwen3-8B centroids
+72,Manage position classification and personnel actions,52,Regulatory Compliance & Policy Adherence,0.7380731105804443,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,82,Team Leadership & Motivation,0.7636498212814331,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,12,General Management & Supervision,0.7532253265380859,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,28,Multitasking & Task Prioritization,0.738582968711853,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,66,Teamwork & Cross-Functional Collaboration,0.721427857875824,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,96,Following & Comprehending Instructions,0.719109058380127,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,98,Composure & Adaptability Under Pressure,0.7169381380081177,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,22,Independent Work & Self-Direction,0.713580846786499,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,36,Employee Training & Professional Development,0.7123677134513855,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,38,Business Process & Operations Management,0.7117480635643005,semantic: cosine of Qwen3-8B centroids
+6,Assign work and train crew members,8,Effective Interpersonal Communication,0.7085181474685669,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",36,Employee Training & Professional Development,0.8877220153808594,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",42,"Teaching, Pedagogy & Instructional Design",0.7912372350692749,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",82,Team Leadership & Motivation,0.7739176750183105,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",1,Problem Solving & Decision Making,0.7662466764450073,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",96,Following & Comprehending Instructions,0.7625647783279419,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",12,General Management & Supervision,0.7605855464935303,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",98,Composure & Adaptability Under Pressure,0.7481657266616821,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",8,Effective Interpersonal Communication,0.7479817271232605,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",39,Human Resources Management & HR Systems,0.7471103668212891,semantic: cosine of Qwen3-8B centroids
+42,"Develop, deliver, and evaluate training programs",38,Business Process & Operations Management,0.7412849068641663,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,28,Multitasking & Task Prioritization,0.853887677192688,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,7,Project & Product Management,0.7744582295417786,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,12,General Management & Supervision,0.7741860747337341,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,22,Independent Work & Self-Direction,0.7687858939170837,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,82,Team Leadership & Motivation,0.7668161392211914,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,76,Organization & Time Management,0.7665666937828064,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,1,Problem Solving & Decision Making,0.7588708400726318,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,98,Composure & Adaptability Under Pressure,0.754438042640686,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,69,Fast-Paced & High-Pressure Work,0.7531570196151733,semantic: cosine of Qwen3-8B centroids
+57,Plan and schedule work activities,38,Business Process & Operations Management,0.7484350204467773,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,38,Business Process & Operations Management,0.7687311172485352,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,13,"Supply Chain, Inventory & Warehouse Management",0.7632579803466797,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,12,General Management & Supervision,0.7611960172653198,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,25,Industrial Equipment & Facility Maintenance,0.7608542442321777,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,72,Quality Management & Continuous Improvement,0.7477890253067017,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,28,Multitasking & Task Prioritization,0.7333072423934937,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,98,Composure & Adaptability Under Pressure,0.7249808311462402,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,87,Workplace Safety & PPE Compliance,0.7245197892189026,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,52,Regulatory Compliance & Policy Adherence,0.7228618860244751,semantic: cosine of Qwen3-8B centroids
+14,Maintain inventory of supplies and materials,71,Construction & Building Maintenance,0.7213709950447083,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,38,Business Process & Operations Management,0.7381278276443481,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,107,"Military, Defense & Government Service",0.7305312752723694,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,12,General Management & Supervision,0.7302954196929932,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,21,System Administration & Configuration,0.7251279354095459,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,44,Electrical & Electronic Engineering,0.719474732875824,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,72,Quality Management & Continuous Improvement,0.7164795994758606,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,25,Industrial Equipment & Facility Maintenance,0.7163336873054504,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,52,Regulatory Compliance & Policy Adherence,0.713587760925293,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,13,"Supply Chain, Inventory & Warehouse Management",0.7084207534790039,semantic: cosine of Qwen3-8B centroids
+47,Assess and maintain shipboard weapon and electronic systems,87,Workplace Safety & PPE Compliance,0.698301374912262,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",25,Industrial Equipment & Facility Maintenance,0.8218163251876831,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",44,Electrical & Electronic Engineering,0.7914447784423828,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",21,System Administration & Configuration,0.7393331527709961,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",38,Business Process & Operations Management,0.7389570474624634,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",71,Construction & Building Maintenance,0.7378155589103699,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",33,"Testing, Evaluation & Reporting",0.7346757054328918,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",72,Quality Management & Continuous Improvement,0.7293066382408142,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",77,Laboratory Operations & Equipment,0.723547637462616,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",96,Following & Comprehending Instructions,0.7225350141525269,semantic: cosine of Qwen3-8B centroids
+50,"Install, repair, and maintain electrical distribution systems",87,Workplace Safety & PPE Compliance,0.7134199738502502,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,12,General Management & Supervision,0.6988202333450317,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,18,Stakeholder & Partnership Management,0.6882206201553345,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,28,Multitasking & Task Prioritization,0.675121009349823,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,8,Effective Interpersonal Communication,0.6729906797409058,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,5,Budgeting & Cost Management,0.67283695936203,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,7,Project & Product Management,0.6710283756256104,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,127,IT Service Management & SOA,0.6698353886604309,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,1,Problem Solving & Decision Making,0.6668252348899841,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,56,Strategic Thinking & Planning,0.6649051308631897,semantic: cosine of Qwen3-8B centroids
+15,Manage networking and communications portfolio programs,38,Business Process & Operations Management,0.6643527746200562,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,127,IT Service Management & SOA,0.7874918580055237,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,12,General Management & Supervision,0.7780035138130188,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,21,System Administration & Configuration,0.7691484689712524,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,1,Problem Solving & Decision Making,0.7678948044776917,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,38,Business Process & Operations Management,0.750354528427124,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,7,Project & Product Management,0.7493149638175964,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,51,Solution Design & Architecture,0.7457897067070007,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,28,Multitasking & Task Prioritization,0.7432866096496582,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,31,Software Development & Agile Practices,0.7313241362571716,semantic: cosine of Qwen3-8B centroids
+51,Develop and coordinate IT policies and requirements,115,ERP & Business Management Software,0.7307014465332031,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,93,Information Security & Cybersecurity Practices,0.7561330795288086,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,127,IT Service Management & SOA,0.7276260256767273,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,21,System Administration & Configuration,0.7164598703384399,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,12,General Management & Supervision,0.71241694688797,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,1,Problem Solving & Decision Making,0.6993566751480103,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,38,Business Process & Operations Management,0.6932361125946045,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,52,Regulatory Compliance & Policy Adherence,0.6874061226844788,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,51,Solution Design & Architecture,0.6815745234489441,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,28,Multitasking & Task Prioritization,0.6777466535568237,semantic: cosine of Qwen3-8B centroids
+52,Develop and manage comprehensive cybersecurity programs,55,General Digital Technology Use,0.6747997999191284,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,26,Customer Service & Client Support,0.8137529492378235,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,1,Problem Solving & Decision Making,0.7733203172683716,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,127,IT Service Management & SOA,0.7689355611801147,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,12,General Management & Supervision,0.7491044402122498,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,21,System Administration & Configuration,0.7489763498306274,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,38,Business Process & Operations Management,0.7448919415473938,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,98,Composure & Adaptability Under Pressure,0.7382792830467224,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,8,Effective Interpersonal Communication,0.7377594709396362,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,28,Multitasking & Task Prioritization,0.734646737575531,semantic: cosine of Qwen3-8B centroids
+53,Provide technical support and customer service,96,Following & Comprehending Instructions,0.7320082187652588,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",21,System Administration & Configuration,0.7736393809318542,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",93,Information Security & Cybersecurity Practices,0.7363050580024719,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",127,IT Service Management & SOA,0.7146198749542236,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",12,General Management & Supervision,0.7057245969772339,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",38,Business Process & Operations Management,0.6995028853416443,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",10,Basic Computer & PC Skills,0.6818567514419556,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",52,Regulatory Compliance & Policy Adherence,0.6789931058883667,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",55,General Digital Technology Use,0.6762160658836365,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",28,Multitasking & Task Prioritization,0.6714758276939392,semantic: cosine of Qwen3-8B centroids
+55,"Configure, secure, and maintain server systems",1,Problem Solving & Decision Making,0.670027494430542,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,1,Problem Solving & Decision Making,0.8396949768066406,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,51,Solution Design & Architecture,0.7977160811424255,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,62,Complex Problem Solving,0.7781001329421997,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,21,System Administration & Configuration,0.7771307229995728,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,98,Composure & Adaptability Under Pressure,0.7567582726478577,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,127,IT Service Management & SOA,0.7545803785324097,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,38,Business Process & Operations Management,0.7540239095687866,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,96,Following & Comprehending Instructions,0.7493157982826233,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,55,General Digital Technology Use,0.7392827272415161,semantic: cosine of Qwen3-8B centroids
+56,Troubleshoot and resolve technical system problems,33,"Testing, Evaluation & Reporting",0.7374808192253113,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,33,"Testing, Evaluation & Reporting",0.7040788531303406,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,52,Regulatory Compliance & Policy Adherence,0.6961806416511536,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,12,General Management & Supervision,0.6793560981750488,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,36,Employee Training & Professional Development,0.6708735227584839,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,96,Following & Comprehending Instructions,0.656191349029541,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,107,"Military, Defense & Government Service",0.6541772484779358,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,47,Legal Practice & Litigation,0.653617799282074,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,39,Human Resources Management & HR Systems,0.6457530856132507,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,8,Effective Interpersonal Communication,0.6424943804740906,semantic: cosine of Qwen3-8B centroids
+0,Administer and review polygraph examinations,38,Business Process & Operations Management,0.6385406255722046,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",47,Legal Practice & Litigation,0.7901650071144104,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",1,Problem Solving & Decision Making,0.7534838914871216,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",52,Regulatory Compliance & Policy Adherence,0.7451044321060181,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",96,Following & Comprehending Instructions,0.7189028859138489,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",98,Composure & Adaptability Under Pressure,0.6947891116142273,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",62,Complex Problem Solving,0.6919198036193848,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",8,Effective Interpersonal Communication,0.6876382231712341,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",12,General Management & Supervision,0.6754619479179382,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",0,Results Orientation & Goal Achievement,0.6729863286018372,semantic: cosine of Qwen3-8B centroids
+31,"Provide legal research, advice and litigation support",33,"Testing, Evaluation & Reporting",0.671751856803894,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,52,Regulatory Compliance & Policy Adherence,0.7188901305198669,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,47,Legal Practice & Litigation,0.7162695527076721,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,1,Problem Solving & Decision Making,0.691483199596405,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,96,Following & Comprehending Instructions,0.6727249622344971,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,12,General Management & Supervision,0.6725870966911316,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,33,"Testing, Evaluation & Reporting",0.6671915650367737,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,18,Stakeholder & Partnership Management,0.6604624390602112,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,22,Independent Work & Self-Direction,0.6551588177680969,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,98,Composure & Adaptability Under Pressure,0.6539400815963745,semantic: cosine of Qwen3-8B centroids
+32,Conduct criminal investigations,38,Business Process & Operations Management,0.6526857614517212,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,1,Problem Solving & Decision Making,0.8438963294029236,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,96,Following & Comprehending Instructions,0.7933106422424316,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,12,General Management & Supervision,0.7828654050827026,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,8,Effective Interpersonal Communication,0.776478111743927,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,52,Regulatory Compliance & Policy Adherence,0.7731614708900452,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,34,Quantitative & Statistical Analysis Methods,0.7714217305183411,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,33,"Testing, Evaluation & Reporting",0.769955039024353,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,54,General Data Handling & Analysis,0.7591993808746338,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,38,Business Process & Operations Management,0.7568998336791992,semantic: cosine of Qwen3-8B centroids
+33,Prepare and deliver survey reports and analyses,98,Composure & Adaptability Under Pressure,0.7522954344749451,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,38,Business Process & Operations Management,0.7502063512802124,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,33,"Testing, Evaluation & Reporting",0.7434775233268738,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,28,Multitasking & Task Prioritization,0.7413182258605957,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,12,General Management & Supervision,0.727527379989624,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,1,Problem Solving & Decision Making,0.7236679196357727,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,0,Results Orientation & Goal Achievement,0.7120400667190552,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,7,Project & Product Management,0.7094221711158752,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,54,General Data Handling & Analysis,0.7067718505859375,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,96,Following & Comprehending Instructions,0.7050713300704956,semantic: cosine of Qwen3-8B centroids
+40,Prepare and submit monthly reports,52,Regulatory Compliance & Policy Adherence,0.7030408382415771,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,52,Regulatory Compliance & Policy Adherence,0.7856074571609497,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,33,"Testing, Evaluation & Reporting",0.7579993605613708,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,38,Business Process & Operations Management,0.7540379166603088,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,72,Quality Management & Continuous Improvement,0.7484269142150879,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,1,Problem Solving & Decision Making,0.7442424893379211,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,96,Following & Comprehending Instructions,0.7430647015571594,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,12,General Management & Supervision,0.7340967655181885,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,0,Results Orientation & Goal Achievement,0.7199315428733826,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,104,"Document, File & Records Handling",0.7177090048789978,semantic: cosine of Qwen3-8B centroids
+41,Maintain and prepare reports and records,28,Multitasking & Task Prioritization,0.708297073841095,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,87,Workplace Safety & PPE Compliance,0.8124736547470093,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,1,Problem Solving & Decision Making,0.7371141910552979,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,52,Regulatory Compliance & Policy Adherence,0.7270052433013916,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,38,Business Process & Operations Management,0.7191082239151001,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,12,General Management & Supervision,0.7150315046310425,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,72,Quality Management & Continuous Improvement,0.7088643312454224,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,96,Following & Comprehending Instructions,0.7017911076545715,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,98,Composure & Adaptability Under Pressure,0.7013626098632812,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,33,"Testing, Evaluation & Reporting",0.6999136805534363,semantic: cosine of Qwen3-8B centroids
+18,Investigate accidents and mishaps,0,Results Orientation & Goal Achievement,0.686245322227478,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,52,Regulatory Compliance & Policy Adherence,0.8570935130119324,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,12,General Management & Supervision,0.7733038663864136,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,38,Business Process & Operations Management,0.7691898345947266,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,96,Following & Comprehending Instructions,0.7527185678482056,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,72,Quality Management & Continuous Improvement,0.7521353960037231,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,98,Composure & Adaptability Under Pressure,0.7494051456451416,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,1,Problem Solving & Decision Making,0.7481313347816467,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,0,Results Orientation & Goal Achievement,0.7330664992332458,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,28,Multitasking & Task Prioritization,0.7288448810577393,semantic: cosine of Qwen3-8B centroids
+34,Interpret policies and evaluate compliance with regulations,33,"Testing, Evaluation & Reporting",0.7238249778747559,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,71,Construction & Building Maintenance,0.7679831981658936,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,52,Regulatory Compliance & Policy Adherence,0.7217888236045837,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,72,Quality Management & Continuous Improvement,0.7091184258460999,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,96,Following & Comprehending Instructions,0.695171058177948,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,38,Business Process & Operations Management,0.6950634121894836,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,7,Project & Product Management,0.6937328577041626,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,12,General Management & Supervision,0.6874921917915344,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,1,Problem Solving & Decision Making,0.6858230829238892,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,33,"Testing, Evaluation & Reporting",0.6829458475112915,semantic: cosine of Qwen3-8B centroids
+58,Review construction plans and ensure code compliance,87,Workplace Safety & PPE Compliance,0.6813095211982727,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,52,Regulatory Compliance & Policy Adherence,0.7308015823364258,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,18,Stakeholder & Partnership Management,0.6523271203041077,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,78,Accounting & Tax Compliance,0.6439237594604492,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,1,Problem Solving & Decision Making,0.6384887099266052,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,47,Legal Practice & Litigation,0.6378308534622192,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,12,General Management & Supervision,0.6241461038589478,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,8,Effective Interpersonal Communication,0.618405818939209,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,98,Composure & Adaptability Under Pressure,0.601799726486206,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,24,Financial Acumen & Management,0.6005180478096008,semantic: cosine of Qwen3-8B centroids
+16,Interpret and advise on securities laws for investment entities,66,Teamwork & Cross-Functional Collaboration,0.597342312335968,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",52,Regulatory Compliance & Policy Adherence,0.7278608083724976,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",12,General Management & Supervision,0.721680760383606,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",1,Problem Solving & Decision Making,0.7115848064422607,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",78,Accounting & Tax Compliance,0.7092906832695007,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",38,Business Process & Operations Management,0.7051466107368469,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",33,"Testing, Evaluation & Reporting",0.6980851888656616,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",72,Quality Management & Continuous Improvement,0.6898615956306458,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",96,Following & Comprehending Instructions,0.6843025088310242,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",28,Multitasking & Task Prioritization,0.6787940859794617,semantic: cosine of Qwen3-8B centroids
+19,"Plan, conduct, and improve audit programs",18,Stakeholder & Partnership Management,0.6740537881851196,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,78,Accounting & Tax Compliance,0.8261258602142334,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,5,Budgeting & Cost Management,0.7495813965797424,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,52,Regulatory Compliance & Policy Adherence,0.7480378150939941,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,121,Financial Transactions & Statements,0.7452976107597351,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,12,General Management & Supervision,0.7364899516105652,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,24,Financial Acumen & Management,0.7334674000740051,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,1,Problem Solving & Decision Making,0.7285970449447632,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,38,Business Process & Operations Management,0.7251576781272888,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,96,Following & Comprehending Instructions,0.7013394832611084,semantic: cosine of Qwen3-8B centroids
+20,Maintain and analyze accounting records,33,"Testing, Evaluation & Reporting",0.691139817237854,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,5,Budgeting & Cost Management,0.8106945157051086,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,1,Problem Solving & Decision Making,0.7806751132011414,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,96,Following & Comprehending Instructions,0.7387084364891052,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,38,Business Process & Operations Management,0.7367359399795532,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,0,Results Orientation & Goal Achievement,0.7318257689476013,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,7,Project & Product Management,0.7308626770973206,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,52,Regulatory Compliance & Policy Adherence,0.728604793548584,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,33,"Testing, Evaluation & Reporting",0.7285762429237366,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,28,Multitasking & Task Prioritization,0.7218468189239502,semantic: cosine of Qwen3-8B centroids
+59,Analyze costs and prepare cost estimates,12,General Management & Supervision,0.7207227945327759,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,1,Problem Solving & Decision Making,0.7893189787864685,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,38,Business Process & Operations Management,0.7548658847808838,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,12,General Management & Supervision,0.7511569261550903,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,7,Project & Product Management,0.7392659187316895,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,28,Multitasking & Task Prioritization,0.7365144491195679,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,0,Results Orientation & Goal Achievement,0.721137523651123,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,5,Budgeting & Cost Management,0.7172478437423706,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,72,Quality Management & Continuous Improvement,0.7130286693572998,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,56,Strategic Thinking & Planning,0.710605263710022,semantic: cosine of Qwen3-8B centroids
+60,Analyze and improve program operations,98,Composure & Adaptability Under Pressure,0.7070490121841431,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,12,General Management & Supervision,0.7093178033828735,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,52,Regulatory Compliance & Policy Adherence,0.7005773186683655,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,18,Stakeholder & Partnership Management,0.7002320885658264,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,38,Business Process & Operations Management,0.6948770880699158,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,1,Problem Solving & Decision Making,0.692122757434845,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,5,Budgeting & Cost Management,0.6905965209007263,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,13,"Supply Chain, Inventory & Warehouse Management",0.6857911944389343,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,107,"Military, Defense & Government Service",0.6680329442024231,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,28,Multitasking & Task Prioritization,0.6677839756011963,semantic: cosine of Qwen3-8B centroids
+69,Develop and oversee procurement policies and processes,56,Strategic Thinking & Planning,0.6664979457855225,semantic: cosine of Qwen3-8B centroids
