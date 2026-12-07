@@ -1,14 +1,14 @@
 #!/bin/bash
 #SBATCH --job-name=wte_embed
 #SBATCH --partition=gpu
-#SBATCH --gres=gpu:a100:1
+#SBATCH --gres=gpu:1
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/embed_%j.out
 
 # Edit these two lines to match how you activated your env for embed.py
-module load anaconda3
-source activate wte
+eval "$(conda shell.bash hook)"
+conda activate wte
 
 cd "$SLURM_SUBMIT_DIR"
 python src/precompute.py --embed

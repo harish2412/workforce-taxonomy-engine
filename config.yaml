@@ -44,7 +44,7 @@ scoring:
   task_weight_floor: 0.0
 
 llm:
-  enabled: true                 # initiative -> task phrases decomposition
+  enabled: false                 # initiative -> task phrases decomposition
   provider: anthropic              # gemini | anthropic | groq | openrouter | github | ollama
   model: claude-opus-5-5       # with provider: anthropic, use claude-opus-5-5
   temperature: 0

@@ -8,5 +8,6 @@ data/raw/linkedin_full/
 data/raw/rule_nlp_handoff/
 
 # Too large for a normal GitHub push (>100MB); regenerate locally with src/embed_esco.py
-data/processed/esco_embeddings.npylogs/
+data/processed/esco_embeddings.npy
+logs/
 .DS_Store
