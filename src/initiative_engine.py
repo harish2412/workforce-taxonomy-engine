@@ -45,6 +45,18 @@ def _pick(df: pd.DataFrame, preferred, candidates, required=True):
     return None
 
 
+def requirement_ids(cfg: dict) -> set:
+    """Topics left out of skill answers: the rebuilt hierarchy's requirement branch when
+    skills.exclude_requirement_branch is on (and that file has one), otherwise skills.exclude_skill_ids."""
+    s = cfg["skills"]
+    override = s.get("hierarchy_override_csv")
+    if s.get("exclude_requirement_branch") and override and (ROOT / override).exists():
+        h = pd.read_csv(ROOT / override)
+        if "branch" in h.columns:
+            return set(h.loc[h["branch"] == "requirement", "skill_id"].astype(int))
+    return set(s.get("exclude_skill_ids", []) or [])
+
+
 def _key(text: str) -> str:
     return "h" + hashlib.sha256(text.strip().encode()).hexdigest()[:32]
 
@@ -126,6 +138,42 @@ class InitiativeEngine:
         self._load_tasks()
         # task x skill affinity in the shared Qwen space
         self.task_skill = self.task_vecs @ self.skill_vecs.T
+        self.skill_skill = self.skill_vecs @ self.skill_vecs.T
+        self.weak_task_score, self.weak_source = self._calibrate_weak()
+        self.seniority = self._load_seniority()
+
+    # ---------- calibration / extras ----------
+    def _calibrate_weak(self):
+        """Weak-match threshold: fixed in config, or the 5th percentile of top task scores on the gold set
+        (every gold initiative is in Section A's coverage by construction)."""
+        fixed = self.cfg["scoring"].get("weak_task_score")
+        if fixed is not None:
+            return float(fixed), "config"
+        try:
+            gold = pd.read_csv(ROOT / self.cfg["gold_set"]["csv"])
+            texts = [t.strip() for t in gold["initiative_name"].astype(str) if self.embedder.has(t)]
+            if len(texts) < 10:
+                return 0.5, "default"
+            top = (self.embedder.encode(texts, allow_model=False) @ self.task_vecs.T).max(1)
+            return float(np.quantile(top, 0.05)), f"gold set 5th percentile (n={len(texts)})"
+        except Exception:
+            return 0.5, "default"
+
+    def _load_seniority(self):
+        path = self.cfg.get("seniority", {}).get("model")
+        if not path or not (ROOT / path).exists():
+            return None
+        import joblib
+        return joblib.load(ROOT / path)
+
+    def seniority_estimate(self, topic_ids) -> dict | None:
+        """Seniority profile of a set of skill topics, from the posting-level model (src/seniority.py)."""
+        if self.seniority is None:
+            return None
+        cols = self.seniority["columns"]
+        x = np.array([[1.0 if c in set(topic_ids) else 0.0 for c in cols]])
+        p = self.seniority["model"].predict_proba(x)[0]
+        return {c: round(float(v), 3) for c, v in zip(self.seniority["classes"], p)}
 
     # ---------- loading ----------
     def _load_skills(self):
@@ -151,9 +199,27 @@ class InitiativeEngine:
             keep &= tax[tbranch].astype(str).str.lower() == str(s.get("skill_branch_value", "skill")).lower()
         if tstat and s.get("exclude_status"):
             keep &= ~tax[tstat].isin(s["exclude_status"])
-        if s.get("exclude_skill_ids"):
-            keep &= ~tax[tid].isin(s["exclude_skill_ids"])
+        self.excluded_skill_ids = requirement_ids(self.cfg)
+        if self.excluded_skill_ids:
+            keep &= ~tax[tid].isin(self.excluded_skill_ids)
         tax = tax[keep].copy()
+
+        # optional rebuilt hierarchy (leaves unchanged, only group/domain differ)
+        override = s.get("hierarchy_override_csv")
+        if override and (ROOT / override).exists():
+            h = pd.read_csv(ROOT / override).set_index("skill_id")
+            tax[tgroup or "parent_group"] = tax[tid].map(h["parent_group"]).fillna(tax.get(tgroup, ""))
+            tax[tdom or "top_level_domain"] = tax[tid].map(h["top_level_domain"]).fillna(tax.get(tdom, ""))
+            tgroup, tdom = tgroup or "parent_group", tdom or "top_level_domain"
+            self.hierarchy_source = override
+        else:
+            self.hierarchy_source = s["taxonomy_csv"]
+
+        esco_near = {}
+        if s.get("esco_eval_csv") and (ROOT / s["esco_eval_csv"]).exists():
+            ev = pd.read_csv(ROOT / s["esco_eval_csv"])
+            esco_near = dict(zip(ev["topic"], ev["nearest_esco_skills"].fillna("")))
+        low_max = s.get("low_support_max", 5)
 
         self.skill_text_col = _pick(stm, cols.get("statement_text"),
                                     ["statement", "text", "skill", "skill_statement", "clean_statement"])
@@ -175,6 +241,8 @@ class InitiativeEngine:
                 "domain": r[tdom] if tdom else "",
                 "status": r[tstat] if tstat else "",
                 "size": len(idx),
+                "low_support": len(idx) <= low_max,
+                "esco_nearest": esco_near.get(r[tid], ""),
             })
         if not rows:
             raise ValueError("No skill topics matched the labels file — check topic_id column and labels_npy")
@@ -229,7 +297,7 @@ class InitiativeEngine:
 
     def run(self, initiative: str, use_llm: bool = True, phrases: list[str] | None = None,
             top_tasks: int | None = None, top_skills: int | None = None, alpha: float | None = None,
-            allow_model: bool | None = None, n_evidence: int = 3) -> dict:
+            allow_model: bool | None = None, n_evidence: int = 3, dedupe: bool | None = None) -> dict:
         sc = self.cfg["scoring"]
         top_tasks = top_tasks or sc["top_tasks"]
         top_skills = top_skills or sc["top_skills"]
@@ -260,7 +328,7 @@ class InitiativeEngine:
         w = np.clip(task_score[t_idx] - sc.get("task_weight_floor", 0.0), 1e-6, None)
         via = (w[:, None] * self.task_skill[t_idx]).sum(0) / w.sum()
         skill_score = alpha * direct + (1 - alpha) * via
-        s_idx = np.argsort(-skill_score)[:top_skills]
+        s_idx, hidden = self._select_skills(skill_score, top_skills, dedupe)
 
         tasks = self.tasks.iloc[t_idx].copy()
         tasks["score"] = task_score[t_idx]
@@ -271,11 +339,31 @@ class InitiativeEngine:
         skills["direct"] = direct[s_idx]
         skills["via_tasks"] = via[s_idx]
         best_task = self.task_skill[t_idx][:, s_idx].argmax(0)
-        skills["linked_task"] = self.tasks.iloc[t_idx]["task"].values[best_task]
+        skills["linked_task"] = self.tasks.iloc[t_idx]["task"].to_numpy(dtype=object)[best_task]
         skills["evidence"] = [self._skill_evidence(tid, q0, n_evidence) for tid in skills["topic_id"]]
 
+        top_task = float(task_score[t_idx[0]])
         return {"initiative": initiative, "phrases": phrases, "llm_error": llm_error,
-                "tasks": tasks.reset_index(drop=True), "skills": skills.reset_index(drop=True)}
+                "tasks": tasks.reset_index(drop=True), "skills": skills.reset_index(drop=True),
+                "weak_match": top_task < self.weak_task_score, "top_task_score": top_task,
+                "weak_threshold": self.weak_task_score, "hidden_duplicates": hidden,
+                "seniority": self.seniority_estimate(skills["topic_id"].tolist())}
+
+    def _select_skills(self, score, k, dedupe=None):
+        """Top-k skills, skipping near-duplicates of a higher-ranked pick (centroid cosine >= threshold)."""
+        th = self.cfg["scoring"].get("dedupe_threshold")
+        if dedupe is False or th is None:
+            return np.argsort(-score)[:k], []
+        chosen, hidden = [], []
+        for j in np.argsort(-score):
+            dup = next((c for c in chosen if self.skill_skill[j, c] >= th), None)
+            if dup is None:
+                chosen.append(j)
+            else:
+                hidden.append((self.skills.skill.iloc[j], self.skills.skill.iloc[dup]))
+            if len(chosen) == k:
+                break
+        return np.array(chosen), hidden
 
     def _task_evidence(self, task_id, q, n):
         idx = self.task_members[task_id]

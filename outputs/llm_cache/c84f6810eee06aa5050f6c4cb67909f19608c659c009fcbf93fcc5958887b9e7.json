@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Communication & Collaboration\nMembers:\n- Spoken & Written Communication: Communication & Interpersonal Skills, Effective Interpersonal Communication, Following & Comprehending Instructions, Verbal & Written Communication, Written Communication & Editing\n- Teamwork & Relationships: Relationship Building & Management, Stakeholder & Partnership Management, Teamwork & Cross-Functional Collaboration\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All members are interpersonal soft skills around communicating and working with others, which hiring managers routinely group together as communication and collaboration.\"}"
+}

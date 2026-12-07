@@ -1,0 +1,4 @@
+subset,topics,statements,coverage_0.7,purity_l1,purity_l2
+All topics,107,4406,0.897,0.49,0.415
+Skill topics only (requirements removed),94,3903,0.914,0.495,0.418
+'keep'-quality topics only,66,2607,0.913,0.545,0.463

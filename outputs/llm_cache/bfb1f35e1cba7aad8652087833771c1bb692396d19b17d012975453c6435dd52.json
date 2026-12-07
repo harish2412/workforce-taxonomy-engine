@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Personal Effectiveness & Thinking\nMembers:\n- Organization & Goal Achievement: Multitasking & Task Prioritization, Organization & Time Management, Results Orientation & Goal Achievement\n- Problem Solving & Reasoning: Analytical & Problem-Solving Skills, Complex Problem Solving, Mathematical & Calculation Skills, Problem Solving & Decision Making\n- Self-Direction & Adaptability: Adaptability to Changing Conditions, Composure & Adaptability Under Pressure, Creative & Entrepreneurial Mindset, Fast-Paced & High-Pressure Work, Independent Work & Self-Direction\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"At the domain level, all three groups are individual soft skills about self-management, reasoning and adaptability that a hiring manager would naturally group as personal effectiveness.\"}"
+}

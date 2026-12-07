@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Core Professional & Analytical Skills\nMembers:\n- Data, Analytics & Evaluation: Databases, SQL & Data Warehousing, Testing, Evaluation & Reporting, Quantitative & Statistical Analysis Methods, General Data Handling & Analysis, Machine Learning & Data Science\n- Management, Operations & Quality: Project & Product Management, General Management & Supervision, Software Development & Agile Practices, Business Process & Operations Management, Quality Management & Continuous Improvement\n- Problem Solving & Strategic Thinking: Results Orientation & Goal Achievement, Problem Solving & Decision Making, Solution Design & Architecture, Strategic Thinking & Planning, Creative & Entrepreneurial Mindset, Complex Problem Solving\n- Workplace Communication Skills: Workplace Communication Tools & Channels, Effective Interpersonal Communication, Written Communication & Editing, Following & Comprehending Instructions, Document, File & Records Handling\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"over_merged\", \"reason\": \"It is a catch-all that bundles hard technical skills such as SQL, machine learning and software development with soft skills like interpersonal communication and following instructions, as well as general management.\"}"
+}

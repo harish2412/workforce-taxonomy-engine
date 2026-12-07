@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Travel, Transportation & Vehicle Operation\nMembers:\n- Business Travel Requirements\n- Transportation Operations & Economics\n- Aviation Operations & Regulatory Knowledge\n- Vehicle & Material Handling Equipment Operation\n- Vehicle Operation & Transportation\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"over_merged\", \"reason\": \"Business travel requirements are a job condition (willingness to travel), which does not belong with transportation, aviation, and vehicle or equipment operation skills.\"}"
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Job Requirements & Work Conditions\nMembers:\n- Hiring & Experience References: Generic Service-Related Terms, Generic Skills & Skill Development, Prior Role Experience References, Recruitment & Employment Process Terms\n- Licenses, Degrees & Certifications: Accredited Degrees & Academic Credentials, Advanced & Graduate Degree Requirements, Professional & Driver Licensure, Professional Certifications & Credentials\n- Physical & Environmental Demands: Physical Lifting & Manual Labor Requirements, Tolerance of Weather & Temperature Extremes, Work Environment Familiarity\n- Scheduling & Travel: Business Travel Requirements, Work Schedule Flexibility & Availability\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All members describe non-skill job prerequisites and conditions (credentials, experience, physical demands, scheduling/travel), which hiring managers commonly group together as job requirements and work conditions.\"}"
+}

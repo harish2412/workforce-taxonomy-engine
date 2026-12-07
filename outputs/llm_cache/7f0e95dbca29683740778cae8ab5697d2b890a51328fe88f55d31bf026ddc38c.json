@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Marketing, Brand & Design\nMembers:\n- Brand Strategy & Development\n- Digital & Social Media Marketing\n- Graphic Design & Media Editing Software\n- Visual, Graphic & UX Design\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"At group level, brand strategy, digital marketing, and design skills and tools form a recognizable marketing/creative family that matches the node name.\"}"
+}

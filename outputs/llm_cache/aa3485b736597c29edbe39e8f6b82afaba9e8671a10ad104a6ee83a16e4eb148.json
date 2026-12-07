@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Strategy & Operations\nMembers:\n- Business Acumen & Market Analysis\n- Business Process & Operations Management\n- Quality Management & Continuous Improvement\n- Strategic Thinking & Planning\n- Supply Chain, Inventory & Warehouse Management\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All members are business strategy or operations management skill areas that fit naturally under a broad Strategy & Operations group.\"}"
+}

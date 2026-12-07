@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Software & Infrastructure Engineering\nMembers:\n- Cloud Platforms & Containerization\n- Databases, SQL & Data Warehousing\n- Front-End Web Languages (HTML, CSS, JavaScript)\n- IT Service Management & SOA\n- Information Security & Cybersecurity Practices\n- Software Development & Agile Practices\n- Solution Design & Architecture\n- System Administration & Configuration\n- XML Parsing & XSLT\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All members are IT/software and infrastructure skill areas that plausibly sit together under a broad group-level technology engineering category.\"}"
+}

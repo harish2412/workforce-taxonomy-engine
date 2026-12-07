@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Transferable Workplace Skills\nMembers:\n- Analytical Thinking & Problem Solving: Analytical & Problem-Solving Skills, Complex Problem Solving, Mathematical & Calculation Skills, Problem Solving & Decision Making, Testing, Evaluation & Reporting\n- Communication & Collaboration: Communication & Interpersonal Skills, Effective Interpersonal Communication, Following & Comprehending Instructions, Relationship Building & Management, Stakeholder & Partnership Management, Teamwork & Cross-Functional Collaboration, Verbal & Written Communication, Written Communication & Editing\n- Self-Management & Work Habits: Adaptability to Changing Conditions, Composure & Adaptability Under Pressure, Creative & Entrepreneurial Mindset, Fast-Paced & High-Pressure Work, Independent Work & Self-Direction, Multitasking & Task Prioritization, Organization & Time Management, Results Orientation & Goal Achievement\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All three groups (analytical, communication, self-management) are standard cross-occupational soft skills that fit naturally under a broad transferable-skills domain.\"}"
+}

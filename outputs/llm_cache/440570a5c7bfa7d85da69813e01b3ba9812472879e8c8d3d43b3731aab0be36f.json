@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Technology & Data\nMembers:\n- Data & Machine Learning: Databases, SQL & Data Warehousing, General Data Handling & Analysis, Machine Learning & Data Science, Quantitative & Statistical Analysis Methods\n- IT Infrastructure & Security: Cloud Platforms & Containerization, IT Service Management & SOA, Information Security & Cybersecurity Practices, System Administration & Configuration\n- Office & Business Software: Basic Computer & PC Skills, CRM Platforms & B2B SaaS, Document, File & Records Handling, ERP & Business Management Software, General Digital Technology Use, Microsoft Office Suite Proficiency, Workplace Communication Tools & Channels\n- Software & Web Development: Front-End Web Languages (HTML, CSS, JavaScript), Software Development & Agile Practices, Web Content & Collaboration Tools, XML Parsing & XSLT\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"At the domain level, data, IT infrastructure, business software, and software development are all sensibly grouped under a broad technology and data umbrella.\"}"
+}
