@@ -1,0 +1,60 @@
+# Workforce Taxonomy Engine — config for the initiative -> tasks -> skills stage.
+# Paths are relative to the repo root. Check the "columns" block against your CSVs once.
+
+embedding:
+  model_name: Qwen/Qwen3-Embedding-8B   # must match src/embed.py
+  dtype: float16                        # V100 has no bfloat16
+  batch_size: 32
+  query_cache: data/processed/query_cache.npz   # cached initiative/phrase vectors (lets the demo run without a GPU)
+
+skills:
+  statements_csv: data/processed/unique_statements_cleaned.csv
+  embeddings_npy: data/processed/embeddings.npy            # (4974, 4096), row-aligned with statements_csv
+  labels_npy: data/processed/topic_labels_k100_refined.npy # topic id per statement row
+  taxonomy_csv: outputs/skill_taxonomy_k100_final.csv
+  exclude_status: []          # e.g. [mixed_unresolved] to hide weak topics
+  # Requirement / non-skill topics kept in the taxonomy but left out of initiative answers
+  # (degrees, licences, certifications, schedule, travel, physical conditions, generic terms). Team to confirm.
+  exclude_skill_ids: [11, 27, 29, 35, 37, 73, 75, 83, 97, 99, 102, 110, 126]
+  skill_branch_value: skill   # only used if the table has a branch column (the k=100 table does not)
+  columns:                    # matched to outputs/skill_taxonomy_k100_final.csv
+    statement_text: statement
+    posting_id: null          # unique_statements_cleaned.csv has no posting id
+    topic_id: skill_id
+    topic_name: skill_name
+    description: short_description
+    group: parent_group
+    domain: top_level_domain
+    status: status
+    branch: null
+
+tasks:   # Section A (Team 2) hand-off
+  taxonomy_csv: data/section_a_tasks/task_taxonomy.csv
+  statements_csv: data/section_a_tasks/task_statements.csv
+  embeddings_npy: data/processed/section_a_task_embeddings.npy  # already in the repo (src/embed_section_a_tasks.py)
+  exclude_task_ids: [49]      # "Perform other duties as assigned" is boilerplate, not a task
+
+gold_set:
+  csv: outputs/gold_set_revised.csv
+
+scoring:
+  top_tasks: 5
+  top_skills: 8
+  alpha: 0.5        # skill score = alpha * direct(initiative, skill) + (1 - alpha) * via matched tasks
+  task_weight_floor: 0.0
+
+llm:
+  enabled: true                 # initiative -> task phrases decomposition
+  provider: gemini              # gemini | anthropic | groq | openrouter | github | ollama
+  model: gemini-2.5-flash       # with provider: anthropic, use claude-opus-5-5
+  temperature: 0
+  cache_dir: outputs/llm_cache
+  token_log: outputs/logs/token_usage.csv
+  max_retries: 5
+
+demo_initiatives:   # pre-embedded so the live demo never depends on a GPU; test each before presenting
+  - Roll out a company-wide cybersecurity program with risk assessments, incident response drills and staff awareness training
+  - Build a new-hire onboarding and training program for a 200-person call center
+  - Prepare the finance office for an external audit and clean up its accounting records
+  - Open an outpatient physical therapy clinic, from patient intake to discharge planning
+  - Migrate the help desk to a new ticketing system and train technicians on it
