@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Leadership & Business Management\nMembers:\n- Compliance, Quality & Safety: Quality Management & Continuous Improvement, Regulatory Compliance & Policy Adherence, Workplace Safety & PPE Compliance\n- Finance & Accounting: Accounting & Tax Compliance, Banking Products & Consumer Lending, Budgeting & Cost Management, Financial Acumen & Management, Financial Transactions & Statements\n- People Leadership & HR: Employee Training & Professional Development, General Management & Supervision, Human Resources Management & HR Systems, Leadership & People Management, Team Leadership & Motivation\n- Project & Product Management: Event Planning & Corporate Events, Product Management & Commercialization, Project & Product Management\n- Strategy & Business Operations: Business Acumen & Market Analysis, Business Process & Operations Management, Generic Service-Related Terms, Solution Design & Architecture, Strategic Thinking & Planning\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"At domain level these are all general business-management functions (people, finance, compliance, projects, strategy), despite a few stray members such as Generic Service-Related Terms and Banking Products.\"}"
+}

@@ -1,0 +1,2 @@
+groups,domains,single_child_groups,largest_domain_share,group_silhouette,group_esco_purity_l1,group_esco_purity_l1_chance,domain_silhouette,domain_esco_purity_l1,domain_esco_purity_l1_chance
+25,8,3,0.196,0.152,0.435,0.319,0.086,0.282,0.24

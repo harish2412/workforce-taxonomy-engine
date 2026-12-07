@@ -63,6 +63,7 @@ def embed(cfg):
             texts += [p.strip() for p in out_json.get("tasks", []) if isinstance(p, str)]
         except Exception as e:
             print(f"  no phrases for '{text[:50]}...' ({e}); embedding the initiative only")
+    texts += [p.strip() for p in cfg.get("demo_skill_phrases", [])]  # main-page skill search examples
     emb.encode(texts, allow_model=True)
     print(f"Query cache now holds {len(emb.cache)} vectors -> {emb.cache_path}")
 

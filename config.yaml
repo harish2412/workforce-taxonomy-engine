@@ -1,5 +1,5 @@
-# Workforce Taxonomy Engine — config for the initiative -> tasks -> skills stage.
-# Paths are relative to the repo root. Check the "columns" block against your CSVs once.
+# Workforce Taxonomy Engine — config for Sprints 5-6 (initiative -> tasks -> skills, seniority, hierarchy v2).
+# Paths are relative to the repo root.
 
 embedding:
   model_name: Qwen/Qwen3-Embedding-8B   # must match src/embed.py
@@ -12,14 +12,18 @@ skills:
   embeddings_npy: data/processed/embeddings.npy            # (4974, 4096), row-aligned with statements_csv
   labels_npy: data/processed/topic_labels_k100_refined.npy # topic id per statement row
   taxonomy_csv: outputs/skill_taxonomy_k100_final.csv
-  exclude_status: []          # e.g. [mixed_unresolved] to hide weak topics
+  esco_eval_csv: outputs/topics/esco_eval_k100.csv          # nearest ESCO skills per topic, shown in the demo
+  hierarchy_override_csv: outputs/topics/hierarchy_k100_v2_final.csv   # set to outputs/topics/hierarchy_k100_v2.csv to use the rebuilt hierarchy
+  low_support_max: 5             # topics with this many statements or fewer are flagged as thin
+  exclude_status: []             # e.g. [mixed_unresolved] to hide weak topics
   # Requirement / non-skill topics kept in the taxonomy but left out of initiative answers
   # (degrees, licences, certifications, schedule, travel, physical conditions, generic terms). Team to confirm.
   exclude_skill_ids: [11, 27, 29, 35, 37, 73, 75, 83, 97, 99, 102, 110, 126]
-  skill_branch_value: skill   # only used if the table has a branch column (the k=100 table does not)
-  columns:                    # matched to outputs/skill_taxonomy_k100_final.csv
+  exclude_requirement_branch: false   # true = use the rebuilt hierarchy's requirement branch instead of the list above
+  skill_branch_value: skill      # only used if the table has a branch column (the k=100 table does not)
+  columns:                       # matched to outputs/skill_taxonomy_k100_final.csv
     statement_text: statement
-    posting_id: null          # unique_statements_cleaned.csv has no posting id
+    posting_id: null             # unique_statements_cleaned.csv has no posting id
     topic_id: skill_id
     topic_name: skill_name
     description: short_description
@@ -32,7 +36,7 @@ tasks:   # Section A (Team 2) hand-off
   taxonomy_csv: data/section_a_tasks/task_taxonomy.csv
   statements_csv: data/section_a_tasks/task_statements.csv
   embeddings_npy: data/processed/section_a_task_embeddings.npy  # already in the repo (src/embed_section_a_tasks.py)
-  exclude_task_ids: [49]      # "Perform other duties as assigned" is boilerplate, not a task
+  exclude_task_ids: [49]         # "Perform other duties as assigned" is boilerplate, not a task
 
 gold_set:
   csv: outputs/gold_set_revised.csv
@@ -40,14 +44,22 @@ gold_set:
 scoring:
   top_tasks: 5
   top_skills: 8
-  alpha: 0.5        # skill score = alpha * direct(initiative, skill) + (1 - alpha) * via matched tasks
+  alpha: 0.75         # skill score = alpha * direct(initiative, skill) + (1 - alpha) * via matched tasks
   task_weight_floor: 0.0
+  dedupe_threshold: 0.90   # hide a skill whose topic centroid is this similar to a higher-ranked one; null = off
+  weak_task_score: null    # null = calibrate from the gold set (5th percentile of top task scores)
+
+seniority:
+  model: outputs/seniority/model.joblib
+  signals_csv: outputs/seniority/topic_signals.csv
+  predictions_csv: outputs/seniority/predictions.csv
 
 llm:
-  enabled: false                 # initiative -> task phrases decomposition
-  provider: anthropic              # gemini | anthropic | groq | openrouter | github | ollama
-  model: claude-opus-5-5       # with provider: anthropic, use claude-opus-5-5
-  temperature: 0
+  enabled: false                # initiative -> task phrases decomposition (off by default: measured, see outputs/eval)
+  provider: anthropic           # gemini | anthropic | groq | openrouter | github | ollama
+  model: claude-opus-5-5
+  temperature: 0                # ignored for Claude Opus 5.5, which rejects it
+  max_tokens: 8000
   cache_dir: outputs/llm_cache
   token_log: outputs/logs/token_usage.csv
   max_retries: 5
@@ -58,3 +70,9 @@ demo_initiatives:   # pre-embedded so the live demo never depends on a GPU; test
   - Prepare the finance office for an external audit and clean up its accounting records
   - Open an outpatient physical therapy clinic, from patient intake to discharge planning
   - Migrate the help desk to a new ticketing system and train technicians on it
+
+demo_skill_phrases:  # pre-embedded for the main page (skill search) so it works without a GPU
+  - machine learning
+  - budget forecasting
+  - customer service
+  - patent prosecution

@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Legal, Regulatory & Government Domains\nMembers:\n- Healthcare & Clinical Patient Care\n- Legal Practice & Litigation\n- Regulatory Compliance & Policy Adherence\n- Public Sector & Nonprofit Organizations\n- Information Security & Cybersecurity Practices\n- Military, Defense & Government Service\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"over_merged\", \"reason\": \"Healthcare clinical patient care and information security are distinct professional domains that don't belong under a legal, regulatory and government grouping.\"}"
+}

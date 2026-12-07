@@ -1,0 +1,11 @@
+,current (Ward),v2 strict (LLM),v2 final (LLM + hand review)
+groups,25.0,24.0,25.0
+domains,8.0,6.0,6.0
+single_child_groups,3.0,0.0,0.0
+largest_domain_share,0.196,0.252,0.243
+group_silhouette,0.152,0.06,0.059
+group_esco_purity_l1,0.435,0.405,0.409
+group_esco_purity_l1_chance,0.319,0.304,0.309
+domain_silhouette,0.086,0.054,0.054
+domain_esco_purity_l1,0.282,0.372,0.37
+domain_esco_purity_l1_chance,0.24,0.229,0.229

@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Industry & Sector Knowledge\nMembers:\n- Education & Teaching: K-12 School Education & Student Services, Teaching, Pedagogy & Instructional Design\n- Health & Life Sciences: Analytical & Synthetic Chemistry Techniques, Environmental Science & Regulatory Compliance, Healthcare & Clinical Patient Care, Laboratory Operations & Equipment, Pharmaceutical & Biotech Industry Knowledge, Polymer Chemistry & Materials Science\n- Hospitality & Food Service: Culinary Arts & Food Service, Hospitality & Guest Experience\n- Legal & Government: Legal Practice & Litigation, Military, Defense & Government Service, Public Sector & Nonprofit Organizations, Trademark Prosecution & IP Offices\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"At the broad domain level, every member is a distinct industry vertical, which is exactly what an umbrella named Industry & Sector Knowledge is meant to hold.\"}"
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Office & Business Software\nMembers:\n- Basic Computer & PC Skills\n- CRM Platforms & B2B SaaS\n- Document, File & Records Handling\n- ERP & Business Management Software\n- General Digital Technology Use\n- Microsoft Office Suite Proficiency\n- Web Content & Collaboration Tools\n- Workplace Communication Tools & Channels\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All members are general workplace computer and business application skills, which fit naturally under a broad office and business software group.\"}"
+}

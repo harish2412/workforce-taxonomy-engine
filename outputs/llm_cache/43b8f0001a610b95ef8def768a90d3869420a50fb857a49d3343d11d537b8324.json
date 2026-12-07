@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Engineering, Operations & Logistics\nMembers:\n- Engineering & Facilities: CAD & 3D Design Software, Construction & Building Maintenance, Electrical & Electronic Engineering, Industrial Equipment & Facility Maintenance, Real Estate & Property Management\n- Industrial & Transport Sectors: Aircraft Interior Products, Aviation Operations & Regulatory Knowledge, Industry Domain Knowledge, Transportation Operations & Economics\n- Logistics & Vehicle Operation: Supply Chain, Inventory & Warehouse Management, Vehicle & Material Handling Equipment Operation, Vehicle Operation & Transportation\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"At domain level, engineering, facilities, transport and logistics form a reasonable broad physical-operations grouping, with only minor outliers such as real estate.\"}"
+}

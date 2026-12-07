@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Chemistry & Laboratory Sciences\nMembers:\n- Analytical & Synthetic Chemistry Techniques\n- Polymer Chemistry & Materials Science\n- Pharmaceutical & Biotech Industry Knowledge\n- Laboratory Operations & Equipment\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All members are chemistry and lab-science domains, and pharma/biotech knowledge reasonably fits as an applied context for that lab work at the group level.\"}"
+}

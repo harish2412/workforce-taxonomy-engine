@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Self-Management & Work Resilience\nMembers:\n- Independent Work & Self-Direction\n- Multitasking & Task Prioritization\n- Fast-Paced & High-Pressure Work\n- Composure & Adaptability Under Pressure\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All members are personal work-style attributes about managing oneself, workload, and pressure, which hiring managers routinely group as self-management/resilience soft skills.\"}"
+}

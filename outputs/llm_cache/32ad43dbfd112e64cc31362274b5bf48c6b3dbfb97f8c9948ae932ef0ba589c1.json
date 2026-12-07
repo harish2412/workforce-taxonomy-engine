@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Education, Training & Credentials\nMembers:\n- Advanced & Graduate Degree Requirements\n- Employee Training & Professional Development\n- Teaching, Pedagogy & Instructional Design\n- K-12 School Education & Student Services\n- Accredited Degrees & Academic Credentials\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"All members relate to education, whether as degree and credential requirements, teaching and instructional practice, K-12 services, or workplace training, which the umbrella name explicitly covers.\"}"
+}

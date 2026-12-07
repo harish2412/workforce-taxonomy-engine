@@ -3,9 +3,9 @@
 Unlike the Sprint 5 numbers (which started from the matched task), this starts from the raw
 initiative sentence, so it measures the whole pipeline the demo runs.
 
-  python src/evaluate_gold.py                 # with LLM decomposition (uses cached phrases)
-  python src/evaluate_gold.py --no-llm        # initiative embedding only (ablation)
-  python src/evaluate_gold.py --compare       # both, plus alpha sweep, one table
+  python src/evaluate_gold.py                 # config defaults (llm.enabled, scoring.alpha, dedupe on)
+  python src/evaluate_gold.py --no-llm        # force LLM decomposition off
+  python src/evaluate_gold.py --compare       # default vs dedupe off vs LLM flipped, plus alpha sweep
 
 Writes outputs/eval/gold_eval_summary.csv and gold_eval_per_initiative.csv.
 """
@@ -40,16 +40,18 @@ def _pr(pred: list[str], gold: set[str], k: int):
     return hits / max(len(top), 1), hits / max(len(gold), 1), float(hits > 0)
 
 
-def evaluate(eng: InitiativeEngine, gold: pd.DataFrame, use_llm: bool, alpha: float, ks=(1, 3, 5)):
+def evaluate(eng: InitiativeEngine, gold: pd.DataFrame, use_llm: bool, alpha: float, ks=(1, 3, 5),
+             dedupe: bool = True):
     per = []
     for _, g in gold.iterrows():
-        res = eng.run(g["initiative_name"], use_llm=use_llm, alpha=alpha,
+        res = eng.run(g["initiative_name"], use_llm=use_llm, alpha=alpha, dedupe=dedupe,
                       top_tasks=max(ks), top_skills=max(ks), allow_model=None)
         gt, gs = _split(g["expected_tasks"]), _split(g["expected_skills"])
         row = {"initiative_id": g["initiative_id"], "initiative": g["initiative_name"],
                "top_tasks": " | ".join(res["tasks"]["task"].head(3)),
                "top_skills": " | ".join(res["skills"]["skill"].head(3)),
-               "phrases": len(res["phrases"])}
+               "phrases": len(res["phrases"]), "top_task_score": round(res["top_task_score"], 3),
+               "weak_match": res["weak_match"]}
         for k in ks:
             row[f"task_P@{k}"], row[f"task_R@{k}"], row[f"task_hit@{k}"] = _pr(res["tasks"]["task"].tolist(), gt, k)
             row[f"skill_P@{k}"], row[f"skill_R@{k}"], row[f"skill_hit@{k}"] = _pr(res["skills"]["skill"].tolist(), gs, k)
@@ -89,16 +91,22 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
 
     base_alpha = cfg["scoring"]["alpha"] if a.alpha is None else a.alpha
-    runs = ([(False, base_alpha), (True, base_alpha)] + [(True, x) for x in (0.0, 0.25, 0.75, 1.0)]
-            if a.compare else [(not a.no_llm, base_alpha)])
+    default_llm = bool(cfg["llm"].get("enabled", False)) and not a.no_llm
+    if a.compare:  # (llm, alpha, dedupe)
+        runs = ([(default_llm, base_alpha, True), (default_llm, base_alpha, False), (not default_llm, base_alpha, True)]
+                + [(default_llm, x, True) for x in (0.0, 0.25, 0.75, 1.0) if x != base_alpha])
+    else:
+        runs = [(default_llm, base_alpha, True)]
 
     rows, per_main = [], None
-    for use_llm, alpha in runs:
-        per, summary = evaluate(eng, gold, use_llm, alpha)
-        rows.append({"llm_decomposition": use_llm, "alpha": alpha, **summary.to_dict()})
-        if per_main is None or (use_llm and alpha == base_alpha):
+    for use_llm, alpha, dedupe in runs:
+        per, summary = evaluate(eng, gold, use_llm, alpha, dedupe=dedupe)
+        rows.append({"llm_decomposition": use_llm, "alpha": alpha, "dedupe": dedupe, **summary.to_dict()})
+        if per_main is None:
             per_main = per
-        print(f"\nLLM={use_llm} alpha={alpha}\n{summary.to_string()}")
+        print(f"\nLLM={use_llm} alpha={alpha} dedupe={dedupe}\n{summary.to_string()}")
+    print(f"\nWeak-match threshold: {eng.weak_task_score:.3f} ({eng.weak_source}); "
+          f"gold initiatives flagged weak: {int(per_main['weak_match'].sum())} of {len(per_main)}")
 
     pd.DataFrame(rows).to_csv(out / "gold_eval_summary.csv", index=False)
     per_main.to_csv(out / "gold_eval_per_initiative.csv", index=False)

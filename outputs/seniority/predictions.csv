@@ -1,0 +1,397 @@
+job_id,title,job_family,experience_level,band,p_junior,p_mid,p_senior,predicted,cross_validated,n_skill_topics
+3884918898,Front Desk Associate: SoHo (Part-Time),Administrative & Office,Associate,Mid,0.23007647670345535,0.6055023330433185,0.16442119025322616,Mid,True,12
+3903470441,Assistant Director of Admissions,Administrative & Office,Director,Senior,0.24162616368741918,0.1580516742071154,0.6003221621054655,Senior,True,13
+3903452885,Post Office Assistant - Term - St-Denis-de-Brompton / Kingsburry,Administrative & Office,Entry level,Junior,0.6996334109807861,0.09041022445954677,0.20995636455966712,Junior,True,3
+3901698417,Assistant Executive Chef / Kitchen Manager,Administrative & Office,Executive,Senior,0.40540553333996543,0.038941956996095456,0.5556525096639391,Senior,True,13
+3905340037,Field Coordinator Trainee,Administrative & Office,Internship,Junior,0.5915583309496668,0.30161020602686534,0.10683146302346785,Junior,True,9
+3894849491,Assistant Manager- Bilingual Preferred,Administrative & Office,Mid-Senior level,Mid,0.22224928491806997,0.7095447766494983,0.06820593843243167,Mid,True,9
+3901689458,Systems Coordinator,Administrative & Office,Not stated,,0.30273857792259884,0.15109617521787863,0.5461652468595225,Senior,False,14
+3902354936,Executive Assistant,Administrative & Office,Associate,Mid,0.4337771077501151,0.2461444412307927,0.3200784510190921,Junior,True,17
+3901340852,Administrative Director of Cardiovascular Services,Administrative & Office,Director,Senior,0.06793073670340324,0.05894361384731209,0.8731256494492847,Senior,True,3
+3905337739,Administrative Coordinator,Administrative & Office,Entry level,Junior,0.09285263423623188,0.8870327180062808,0.020114647757487242,Mid,True,18
+3899542603,"Assistant Vice President, Veterans Programs ",Administrative & Office,Executive,Senior,0.27080198481856965,0.47142566784064927,0.2577723473407812,Mid,True,9
+3900085988,CALS Student Outreach Coordinator,Administrative & Office,Internship,Junior,0.6127282688849633,0.28337154131750214,0.10390018979753443,Junior,True,15
+3903499562,Assistant Manager (Full Time),Administrative & Office,Mid-Senior level,Mid,0.4708249788861531,0.32815737143227214,0.20101764968157473,Junior,True,2
+3890889877,地区财务Assistant,Administrative & Office,Not stated,,0.4213028299518656,0.46499787447262825,0.11369929557550623,Mid,False,3
+3903497392,Collections Administrator,Administrative & Office,Associate,Mid,0.1822961477970764,0.812056240598922,0.005647611604001496,Mid,True,9
+3902786141,"Assistant Dean, External Relations - UCLA Extension HYBRID",Administrative & Office,Director,Senior,0.25955918607958695,0.32956465023081927,0.4108761636895937,Senior,True,2
+3902945496,Office Administrator,Administrative & Office,Entry level,Junior,0.2170262898231655,0.2710484874578991,0.5119252227189354,Senior,True,5
+3906252387,Assistant VP Transportation Operations & Customer Experience,Administrative & Office,Executive,Senior,0.006189877135657806,0.346106007803093,0.6477041150612491,Senior,True,25
+3894298601,2024 College Internship,Administrative & Office,Internship,Junior,0.6758145518800934,0.2786470561769108,0.04553839194299587,Junior,True,14
+3904359824,Assistant Manager,Administrative & Office,Mid-Senior level,Mid,0.24356691102806818,0.34975275369992037,0.4066803352720115,Senior,True,3
+3884435115,Events & Communication Coordinator,Administrative & Office,Not stated,,0.47684254226087913,0.20909077885328908,0.31406667888583173,Junior,False,22
+3906227930,Customer Service & Logistics Associate,Customer Service & Support,Associate,Mid,0.6332688707230066,0.3062277411741381,0.06050338810285524,Junior,True,10
+3904093213,Customer Success Partner,Customer Service & Support,Director,Senior,0.03913093910339842,0.41857902525212715,0.5422900356444744,Senior,True,7
+3889703261,Killeen 02 Connect Demo - Selling Demo Rep - Part-Time,Customer Service & Support,Entry level,Junior,0.8717573946615235,0.10552884176042711,0.02271376357804954,Junior,True,16
+3901943284,Program Support Specialist,Customer Service & Support,Executive,Senior,0.15173156803808147,0.809401653300601,0.038866778661317464,Mid,True,11
+3905260018,Customer Success Intern,Customer Service & Support,Internship,Junior,0.1662165423675237,0.7218401226667909,0.11194333496568543,Mid,True,14
+3901939452,"Manager, Customer Success (Grants)",Customer Service & Support,Mid-Senior level,Mid,0.6273987291252063,0.21958866734676266,0.15301260352803092,Junior,True,23
+3884810243,Customer Service Representative Fueler/Washer,Customer Service & Support,Not stated,,0.14316928609063867,0.6660516458675613,0.19077906804180012,Mid,False,5
+3902342871,Customer Service Assistant,Customer Service & Support,Associate,Mid,0.3684125849057262,0.34741755354211523,0.28416986155215845,Junior,True,2
+3889712124,Director of Client Services,Customer Service & Support,Director,Senior,0.1699088625915437,0.604910109520623,0.22518102788783334,Mid,True,3
+3906225649,Account Services Collections Specialist - Remote - Nevada,Customer Service & Support,Entry level,Junior,0.27665240269127206,0.3970541667521666,0.32629343055656124,Mid,True,14
+3895528987,"SVP, Customer Success",Customer Service & Support,Executive,Senior,5.3817998528804756e-05,0.0007626895752127144,0.9991834924262585,Senior,True,21
+3902862404,"Sr Tech, Customer Service - Shipping Admin (Onsite)",Customer Service & Support,Mid-Senior level,Mid,0.7080057755914733,0.2541813990259441,0.03781282538258262,Junior,True,21
+3901940108,Customer Service Representative,Customer Service & Support,Not stated,,0.5839217434095254,0.3510327699458773,0.06504548664459732,Junior,False,3
+3904402847,Junior Employee Support Specialist,Customer Service & Support,Associate,Mid,0.8441941092448101,0.06001808732891486,0.09578780342627514,Junior,True,16
+3906232546,Director of Client Services - (Work Remotely In Any State In the U.S.),Customer Service & Support,Director,Senior,0.004209075222760048,0.023746505176068886,0.9720444196011712,Senior,True,15
+3889710607,Technical Support Specialist,Customer Service & Support,Entry level,Junior,0.2673152169549276,0.5394043985582638,0.19328038448680862,Mid,True,15
+3905324768,Customer Service Representative (Front Desk Reservation Agent),Customer Service & Support,Mid-Senior level,Mid,0.47521912226026863,0.42977666857840524,0.0950042091613262,Junior,True,11
+3904410961,Customer Success Manager,Customer Service & Support,Not stated,,0.048913716147372,0.14021489989297042,0.8108713839596576,Senior,False,11
+3894979279,Call Center Coordinator,Customer Service & Support,Associate,Mid,0.601889938369223,0.25941485748507825,0.13869520414569877,Junior,True,9
+3902783342,Director Customer Success,Customer Service & Support,Director,Senior,0.26146862492062695,0.06973361926910109,0.6687977558102719,Senior,True,23
+3904364804,Field /Customer Service Administrator,Customer Service & Support,Entry level,Junior,0.08502313760764081,0.8047710499040878,0.11020581248827156,Mid,True,11
+3901379398,Cassandra DBA,Data & Analytics,Associate,Mid,0.7324311685672732,0.1785523431683936,0.08901648826433332,Junior,True,10
+3902843940,"Data Center Director, Global Process and Partnership",Data & Analytics,Director,Senior,0.13458540852075787,0.6295775254466226,0.2358370660326195,Mid,True,6
+3884834351,Data Engineer,Data & Analytics,Entry level,Junior,0.8922251317064454,0.07904515309101909,0.028729715202535484,Junior,True,12
+3894217314,VP Data Management,Data & Analytics,Executive,Senior,0.005824817361179797,0.06663520747410481,0.9275399751647153,Senior,True,16
+3901983526,Data Science & Analytics Intern - Summer 2024,Data & Analytics,Internship,Junior,0.9040995924997733,0.06982040941264878,0.026079998087577983,Junior,True,11
+3906261092,Manager Space and Assortment Analytics,Data & Analytics,Mid-Senior level,Mid,0.24796366509134865,0.11078085285577953,0.6412554820528719,Senior,True,26
+3904388252,Associate - Data Quality Engineering,Data & Analytics,Not stated,,0.25696185439204183,0.6352198355913848,0.10781831001657338,Mid,False,19
+3901391147,Economist,Data & Analytics,Associate,Mid,0.8013565887659193,0.1739047992666352,0.02473861196744555,Junior,True,26
+3903435487,"Associate Director, Business Analytics & Insights (US)",Data & Analytics,Director,Senior,0.03901315684814717,0.06603600472953945,0.8949508384223134,Senior,True,18
+3903867257,Junior Database Administrator,Data & Analytics,Entry level,Junior,0.6694129789503154,0.21952712139141806,0.11105989965826675,Junior,True,11
+3888003831,"EverCommerce - Vice President, Data & Analytics, Remote (US/CAN)",Data & Analytics,Executive,Senior,0.050730894942642914,0.12841746499312895,0.8208516400642282,Senior,True,16
+3904360838,Computer Science Intern (Summer 2024),Data & Analytics,Internship,Junior,0.18826567596997965,0.6772607760760815,0.13447354795393876,Mid,True,19
+3905302427,Data Analyst / Technical Writer 3 - Top Secret Clearance,Data & Analytics,Mid-Senior level,Mid,0.2587631663514178,0.060083419476391065,0.6811534141721912,Senior,True,12
+3901374122,Senior Data Analyst,Data & Analytics,Not stated,,0.7126917995942036,0.061467706040468334,0.22584049436532794,Junior,False,15
+3901372732,Materials Scientist,Data & Analytics,Associate,Mid,0.031919909398715626,0.8500613496185031,0.11801874098278135,Mid,True,17
+3894204625,Data Scientist (Intermediate),Data & Analytics,Entry level,Junior,0.8518646188138206,0.0896712793383688,0.05846410184781071,Junior,True,11
+3894591217,Engagement VP - Real World Data,Data & Analytics,Executive,Senior,0.014668674935761388,0.10557005185674327,0.8797612732074954,Senior,True,17
+3905306088,Advanced Security Group Intern ,Data & Analytics,Internship,Junior,0.21070312813261435,0.41747767604048225,0.37181919582690337,Mid,True,5
+3894890217,ServiceNow Security & Data Protection Engineer,Data & Analytics,Mid-Senior level,Mid,0.14765386250619297,0.37576512729371103,0.4765810102000959,Senior,True,5
+3895240676,Transportation Planning Intern,Data & Analytics,Not stated,,0.19485332459433902,0.37099866519765357,0.43414801020800753,Senior,False,8
+3900089231,Graphic Designer and UX Specialist,Design & Creative,Associate,Mid,0.3797942008490936,0.46565885471528756,0.15454694443561884,Mid,True,17
+3901800001,"Director, Customer Experience Design and Operations",Design & Creative,Director,Senior,0.02522700587921759,0.025261874491278296,0.9495111196295042,Senior,True,20
+3899529872,Program Dir - 90196237 - Washington,Design & Creative,Entry level,Junior,0.2928076368109119,0.19506308516122375,0.5121292780278643,Senior,True,23
+3898174419,Vice President Creative,Design & Creative,Executive,Senior,0.1679984372196831,0.44679086978074495,0.38521069299957195,Mid,True,11
+3902754629,Graphic Design Intern,Design & Creative,Internship,Junior,0.15701918076984128,0.8169670902150995,0.026013729015059283,Mid,True,9
+3888932875,"UX Researcher, Associate (NJUS)",Design & Creative,Mid-Senior level,Mid,0.7140875676408132,0.2508478888687944,0.03506454349039246,Junior,True,15
+3901347227,Senior Graphic Designer,Design & Creative,Not stated,,0.20817759808606034,0.6648305064318589,0.1269918954820808,Mid,False,4
+3884436300,Senior Graphic Designer - Presentations,Design & Creative,Associate,Mid,0.228843188599387,0.6725630358789744,0.09859377552163857,Mid,True,20
+3887839078,Creative Director,Design & Creative,Director,Senior,0.15069699011205845,0.571670082152605,0.27763292773533654,Mid,True,9
+3904989181,Sweater Designer,Design & Creative,Entry level,Junior,0.1234039817423624,0.5959024017560833,0.2806936165015543,Mid,True,10
+3904370298,Training And Development Intern,Design & Creative,Internship,Junior,0.07863706446668971,0.3779441581342539,0.5434187773990564,Senior,True,11
+3900960548,"Manager, Creative Design",Design & Creative,Mid-Senior level,Mid,0.12149675089290318,0.3341835474483896,0.5443197016587072,Senior,True,12
+3905233922,Interior Design Assistant w/Autocad,Design & Creative,Not stated,,0.09968515918223096,0.693556207590301,0.206758633227468,Mid,False,9
+3899520859,UI/UX Designer,Design & Creative,Associate,Mid,0.1391466941189615,0.7459602398429185,0.11489306603812005,Mid,True,11
+3884438295,"Director, Design & Construction ",Design & Creative,Director,Senior,0.005413477748029753,0.23656709176897725,0.758019430482993,Senior,True,28
+3894621227,"Rep 1, Cust Svc Video Repair",Design & Creative,Entry level,Junior,0.27133354807301924,0.6910962244072514,0.03757022751972935,Mid,True,6
+3902340921,Summer Internship - Photonic Design,Design & Creative,Internship,Junior,0.5099151336590335,0.27524204955591275,0.21484281678505368,Junior,True,4
+3905868554,Lead Electrical Designer,Design & Creative,Mid-Senior level,Mid,0.4662363514167197,0.45750562992870175,0.07625801865457853,Junior,True,11
+3901942106,Associate Creative Director,Design & Creative,Not stated,,0.11340091073770495,0.5014944112321748,0.3851046780301203,Mid,False,9
+3904430181,System Design Manager,Design & Creative,Associate,Mid,0.07777274210345614,0.7747621828095436,0.1474650750870004,Mid,True,6
+3894273088,"Principal UX Designer, Prime Video",Design & Creative,Director,Senior,0.2443809390263068,0.45855839551950817,0.2970606654541849,Mid,True,9
+3895523992,High School Special Education Teacher,Education & Training,Associate,Mid,0.3959919590102244,0.14941284831881615,0.4545951926709595,Senior,True,6
+3904379032,Elementary Principal,Education & Training,Director,Senior,0.1365896970940803,0.17501513059410714,0.6883951723118126,Senior,True,8
+3903819746,Cleaner,Education & Training,Entry level,Junior,0.849806266029462,0.11478827480996882,0.035405459160569336,Junior,True,4
+3886834492,General Education and Training,Education & Training,Executive,Senior,0.657651097476405,0.23771798350062776,0.10463091902296727,Junior,True,12
+3891270136,Client Support Intern - High School (Summer),Education & Training,Internship,Junior,0.2881820569528833,0.6833211579898675,0.028496785057249164,Mid,True,8
+3901666756,Customer Service and Operations Trainer,Education & Training,Mid-Senior level,Mid,0.5946842471556228,0.16565933282016493,0.2396564200242122,Junior,True,13
+3891074176,Hairstylist - Shepherds Crossing,Education & Training,Not stated,,0.6275327692213881,0.2124406953538406,0.16002653542477127,Junior,False,2
+3901965550,Principal,Education & Training,Director,Senior,0.07768959353559815,0.2790960133567281,0.6432143931076736,Senior,True,16
+3903831131,Secondary ELA Teacher- 47194,Education & Training,Entry level,Junior,0.21818212654921681,0.5937443411855127,0.1880735322652705,Mid,True,12
+3904711985,"Executive Director, Academic Partnerships",Education & Training,Executive,Senior,0.028803212293071912,0.04327113929892111,0.9279256484080071,Senior,True,7
+3886477808,Education Team Intern,Education & Training,Internship,Junior,0.25716058459973123,0.4850358780568663,0.2578035373434024,Mid,True,9
+3887590470,Remote CPA FAR Tutor,Education & Training,Mid-Senior level,Mid,0.18944889757739983,0.5045041562152259,0.30604694620737427,Mid,True,3
+3888807073,Language Teacher,Education & Training,Not stated,,0.14662709138481567,0.7283646517638634,0.12500825685132091,Mid,False,4
+3902350432,Senior Education & Training Coordinator,Education & Training,Associate,Mid,0.7636898362029813,0.13454786388272333,0.10176229991429533,Junior,True,14
+3901167602,Deputy Chief of Schools,Education & Training,Director,Senior,0.5203641427473065,0.19071331437678127,0.2889225428759123,Junior,True,18
+3889165075,Teacher Kindergarten (24-25 SY),Education & Training,Entry level,Junior,0.6280949997698674,0.14351991323571606,0.22838508699441656,Junior,True,14
+3901645087,Head of School,Education & Training,Executive,Senior,0.012501397581300963,0.15294160715320013,0.834556995265499,Senior,True,20
+3901678004,Part-Time Early Childhood Teacher Intern,Education & Training,Internship,Junior,0.4215188307228307,0.3185099809035861,0.25997118837358324,Junior,True,3
+3906223532,Appraisal Specialist,Education & Training,Mid-Senior level,Mid,0.07650922933043505,0.7861662123026374,0.13732455836692753,Mid,True,7
+3903453203,High School Science Teacher,Education & Training,Not stated,,0.3701747155933275,0.31460137496024776,0.3152239094464248,Junior,False,4
+3894214781,Sr Design Engineer,Engineering (non-software),Associate,Mid,0.03222456472910314,0.8752909376787893,0.09248449759210743,Mid,True,11
+3899524627,Director of Engineering,Engineering (non-software),Director,Senior,0.1412690566281547,0.13863341560851508,0.7200975277633302,Senior,True,19
+3905372769,Process Engineer,Engineering (non-software),Entry level,Junior,0.07598206065318028,0.7412593320081415,0.1827586073386781,Mid,True,15
+3906095869,Principal Engineer,Engineering (non-software),Executive,Senior,0.0006466190907883425,0.03431700683613519,0.9650363740730764,Senior,True,18
+3885822801,Electrical Controls Engineer,Engineering (non-software),Internship,Junior,0.10039322113561168,0.7949162831795353,0.10469049568485303,Mid,True,9
+3901352558,HPE Oneview Engineer,Engineering (non-software),Mid-Senior level,Mid,0.0071002660910151555,0.8445244675604305,0.14837526634855444,Mid,True,12
+3891069906,Application Engineer,Engineering (non-software),Not stated,,0.17960344073566312,0.637244801419872,0.18315175784446483,Mid,False,4
+3894915974,Distribution Design Engineer *Georgia PE Required*,Engineering (non-software),Associate,Mid,0.12973888082948862,0.582839392537941,0.28742172663257026,Mid,True,12
+3894567819,Risk Engineering Regional Manager - Casualty Midwest,Engineering (non-software),Director,Senior,0.024805462029651025,0.09253982099672513,0.882654716973624,Senior,True,8
+3900947847,"Operations Engineer 1, Transformation (Weekend Shift)",Engineering (non-software),Entry level,Junior,0.21605939214443634,0.48847831501386724,0.29546229284169645,Mid,True,10
+3904390214,"VP, Global Engineering",Engineering (non-software),Executive,Senior,0.060599378138217364,0.06027406861091423,0.8791265532508684,Senior,True,9
+3885856681,"2024 Summer Process Engineer Intern (Adv Degree) - Albany, NY",Engineering (non-software),Internship,Junior,0.30698949827108474,0.42228948893954793,0.2707210127893675,Mid,True,9
+3901950349,Control Engineer,Engineering (non-software),Mid-Senior level,Mid,0.8101412299951559,0.10049666785042713,0.08936210215441695,Junior,True,11
+3889453321,Trading Systems Engineer | Leader in Global Markets,Engineering (non-software),Not stated,,0.35282708707625055,0.2890556665699544,0.35811724635379494,Senior,False,8
+3905826793,Continuous Improvement Engineer,Engineering (non-software),Associate,Mid,0.48608032852108113,0.46418076773460626,0.04973890374431253,Junior,True,6
+3887476343,Director of Civil Engineering,Engineering (non-software),Director,Senior,0.08578572269355411,0.8894863361346622,0.02472794117178369,Mid,True,5
+3901983414,UX Content Engineer (hybrid),Engineering (non-software),Entry level,Junior,0.9395612397231384,0.05281717926401394,0.007621581012847665,Junior,True,19
+3887909770,"SVP, Engineering",Engineering (non-software),Executive,Senior,0.012406722977029145,0.301224847493753,0.6863684295292178,Senior,True,15
+3887915162,Audio Engineering Intern,Engineering (non-software),Internship,Junior,0.2908778170384379,0.54961249853115,0.1595096844304122,Mid,True,4
+3904389328,Sr. Systems Engineer,Engineering (non-software),Mid-Senior level,Mid,0.09305532015568853,0.6917621137108171,0.21518256613349437,Mid,True,6
+3887590634,Industrial Engineer & Process Engineer I - V,Engineering (non-software),Not stated,,0.1613244246476361,0.5923491496348933,0.2463264257174706,Mid,False,8
+3887720367,Financial Analyst,Finance & Accounting,Associate,Mid,0.04671919204823241,0.4860893443874715,0.46719146356429625,Mid,True,6
+3904726088,"Associate Director, Accounting & Reimbursement, MSP",Finance & Accounting,Director,Senior,0.803276689891186,0.09709747798297601,0.09962583212583812,Junior,True,12
+3884930163,Teller - Bilingual,Finance & Accounting,Entry level,Junior,0.5131626314462848,0.19220452290612608,0.2946328456475892,Junior,True,13
+3900079506,Chief Financial Officer (CFO),Finance & Accounting,Executive,Senior,0.04033297678655021,0.20339128744374693,0.7562757357697029,Senior,True,10
+3902757119,Accounting and Finance Intern,Finance & Accounting,Internship,Junior,0.19751715042503676,0.46490274631786,0.3375801032571032,Mid,True,10
+3904507623,Branch Banking - Client Consultant I (Part Time),Finance & Accounting,Mid-Senior level,Mid,0.1471777373698433,0.29566087823132414,0.5571613843988324,Senior,True,5
+3902364109,Citizens Teller - Part Time - Bilingual - Haitian - Creole - Or - Spanish,Finance & Accounting,Not stated,,0.5518623991095917,0.39890372521773865,0.04923387567266958,Junior,False,11
+3905306169,Personal Banker - Roving Southeast Alaska District,Finance & Accounting,Associate,Mid,0.8345953760958587,0.13582610245113153,0.029578521453009834,Junior,True,12
+3901639402,Director of Accounting,Finance & Accounting,Director,Senior,0.061021081486549514,0.22152827249838766,0.7174506460150629,Senior,True,17
+3902865504,Payroll and Benefits Coordinator,Finance & Accounting,Entry level,Junior,0.8422431392291133,0.1127514631886039,0.04500539758228262,Junior,True,4
+3902863359,"Associate Specialist, Project Finance",Finance & Accounting,Executive,Senior,0.3242053721853997,0.6482797132551146,0.027514914559485744,Mid,True,8
+3900945790,Investment Office Intern,Finance & Accounting,Internship,Junior,0.611226484450294,0.23653052416408157,0.1522429913856244,Junior,True,9
+3904581552,Senior Tax Specialist,Finance & Accounting,Mid-Senior level,Mid,0.2277120311212215,0.583149701266885,0.18913826761189342,Mid,True,9
+3902342547,Staff Accountant - Part Time,Finance & Accounting,Not stated,,0.4020236475482708,0.3449474180965959,0.25302893435513335,Junior,False,1
+3906076232,"Sr. Underwriter, Large Casualty (R1659)",Finance & Accounting,Associate,Mid,0.30867543987272955,0.6305369175029727,0.0607876426242979,Mid,True,7
+3906223320,"Sr Director, Financial Planning & Analysis (FP&A)",Finance & Accounting,Director,Senior,0.02917692351882413,0.038572221027929815,0.932250855453246,Senior,True,15
+3905365454,Part Time Teller - West Main (M/W/F),Finance & Accounting,Entry level,Junior,0.3221310731143214,0.5673507244621536,0.11051820242352504,Mid,True,3
+3902367531,Chief Financial Officer,Finance & Accounting,Executive,Senior,0.1607205719046202,0.12626247663767776,0.713016951457702,Senior,True,11
+3905286010,Corporate Finance Intern,Finance & Accounting,Internship,Junior,0.6603098412261217,0.14429781798750188,0.19539234078637646,Junior,True,11
+3895203034,Mid Level Contract Specialist,Finance & Accounting,Mid-Senior level,Mid,0.6302898862529476,0.17265507646544667,0.1970550372816057,Junior,True,6
+3884436032,Cost Accountant,Finance & Accounting,Not stated,,0.4606924557811585,0.48491661835122585,0.05439092586761581,Mid,False,9
+3904363676,Health Solutions VP,Healthcare & Clinical,Associate,Mid,0.38860742732769304,0.17022184562143047,0.4411707270508765,Senior,True,7
+3888420805,System Director Medical Staff Services,Healthcare & Clinical,Director,Senior,0.008372779656723433,0.19267569115896252,0.798951529184314,Senior,True,13
+3894870221,Chief Nursing Officer | Las Vegas LTACH,Healthcare & Clinical,Executive,Senior,0.01923039757946333,0.08184035219992002,0.8989292502206166,Senior,True,12
+3895531205,"Environmental, Health and Safety Intern",Healthcare & Clinical,Internship,Junior,0.781599130504061,0.18069293350731988,0.037707935988619136,Junior,True,6
+3887841221,Labor and Delivery Registered Nurse - 10K Sign on bonus,Healthcare & Clinical,Mid-Senior level,Mid,0.38909299556802485,0.1866224410278525,0.42428456340412274,Senior,True,3
+3887842016,REGISTERED NURSE MANAGER,Healthcare & Clinical,Not stated,,0.44225366103682345,0.5313785237297025,0.02636781523347398,Mid,False,19
+3903843216,Environmental Health Safety Coordinator,Healthcare & Clinical,Associate,Mid,0.2669276505833443,0.5689421137298655,0.16413023568679028,Mid,True,14
+3887721499,Clinical Director,Healthcare & Clinical,Director,Senior,0.22266051643318807,0.33447670658502293,0.44286277698178894,Senior,True,1
+3902861687,Physical Therapist *Sign on Bonus*,Healthcare & Clinical,Entry level,Junior,0.30243026448492094,0.5539844869640799,0.14358524855099913,Mid,True,6
+3906227434,Chief Nursing Officer (CNO),Healthcare & Clinical,Executive,Senior,0.1875229095897869,0.146145305264555,0.6663317851456582,Senior,True,8
+3904986387,Student Nurse (Intern),Healthcare & Clinical,Internship,Junior,0.23155200457991137,0.06524047180126132,0.7032075236188272,Senior,True,5
+3885811663,Clinical Laboratory Technologist Level V - Biochem,Healthcare & Clinical,Mid-Senior level,Mid,0.5634063946358309,0.16862937573743234,0.2679642296267368,Junior,True,4
+3901391034,Nursing Manager,Healthcare & Clinical,Not stated,,0.09856000826842184,0.6577323269722132,0.24370766475936503,Mid,False,3
+3905847519,Clinical Assessment Manager,Healthcare & Clinical,Associate,Mid,0.3681581571330546,0.5457758337995686,0.08606600906737669,Mid,True,4
+3900989030,Director Clinical Programs Excellence,Healthcare & Clinical,Director,Senior,0.041729900395760335,0.4212905583231447,0.5369795412810949,Senior,True,9
+3886451604,"Entry Level Medical Customer Service, Bilingual Spanish",Healthcare & Clinical,Entry level,Junior,0.4834337774281368,0.2959307527089782,0.22063546986288507,Junior,True,2
+3901966217,RVP Surgery Clinic Medical Assistant,Healthcare & Clinical,Executive,Senior,0.6943087936217222,0.1417284639119643,0.16396274246631343,Junior,True,6
+3885837136,Intern,Healthcare & Clinical,Internship,Junior,0.640281667805701,0.116810849887323,0.24290748230697604,Junior,True,8
+3885848508,STAFF NURSE I/II,Healthcare & Clinical,Mid-Senior level,Mid,0.12329712081906734,0.2776751748176158,0.599027704363317,Senior,True,6
+3905295366,Licensed Massage Therapist,Healthcare & Clinical,Not stated,,0.4449935861235895,0.4374942437952954,0.11751217008111509,Junior,False,2
+3904074170,"Oracle HCM Functional, Senior Specialist",Human Resources & Recruiting,Associate,Mid,0.8411805324046538,0.059859743203473044,0.09895972439187319,Junior,True,13
+3901936308,Become a State Farm Agent - Assignment of existing customer base/Book of Business ,Human Resources & Recruiting,Director,Senior,0.46986911103273693,0.3951224707327145,0.1350084182345486,Junior,True,2
+3895596605,Bindery Worker,Human Resources & Recruiting,Entry level,Junior,0.3029825902077591,0.47164554766998984,0.22537186212225102,Mid,True,3
+3904949815,"Vice President, Equity, Talent and Culture ",Human Resources & Recruiting,Executive,Senior,0.029876082890583355,0.10591977598780773,0.8642041411216088,Senior,True,13
+3901984082,Onsites Business Analyst Intern,Human Resources & Recruiting,Internship,Junior,0.5436257938271263,0.36734228332865765,0.08903192284421606,Junior,True,3
+3902372099,Human Resources Manager,Human Resources & Recruiting,Mid-Senior level,Mid,0.23716665493879682,0.7011661441030212,0.061667200958181914,Mid,True,7
+3905830492,ASSISTANT PROFESSOR - ORGANIZATIONAL BEHAVIOR/HUMAN RESOURCES,Human Resources & Recruiting,Not stated,,0.3709277134201182,0.3924910968199681,0.23658118975991366,Mid,False,1
+3903444421,Speech Language Pathologist,Human Resources & Recruiting,Associate,Mid,0.30276242145375354,0.3572543111582794,0.339983267387967,Mid,True,2
+3903874249,"Director, Talent Acquisition",Human Resources & Recruiting,Director,Senior,0.8146348144906279,0.16347721991811548,0.021887965591256612,Junior,True,15
+3905302266,HR Coordinator: 24-00479,Human Resources & Recruiting,Entry level,Junior,0.27086158351563727,0.3515832441490469,0.3775551723353159,Senior,True,7
+3891853770,Vice President Human Resources,Human Resources & Recruiting,Executive,Senior,0.40031095709016534,0.40330765316103795,0.19638138974879674,Mid,True,1
+3905252150,Summer Intern Program,Human Resources & Recruiting,Internship,Junior,0.7259962246568618,0.16945071939392667,0.10455305594921152,Junior,True,7
+3905653565,People Experience Partner,Human Resources & Recruiting,Mid-Senior level,Mid,0.005371011203968096,0.020936801032893772,0.9736921877631383,Senior,True,17
+3906247763,Degree Plan Evaluator II,Human Resources & Recruiting,Not stated,,0.5893927961341513,0.35298576056145636,0.05762144330439238,Junior,False,25
+3891805744,Human Resources Administrator,Human Resources & Recruiting,Associate,Mid,0.3174093224130158,0.4794297625526736,0.20316091503431052,Mid,True,8
+3904993646,"Manager, Global HR Process Owner- Talent & Development",Human Resources & Recruiting,Director,Senior,0.03758805381092157,0.1306365806105361,0.8317753655785424,Senior,True,8
+3902876855,Human Resources Coordinator,Human Resources & Recruiting,Entry level,Junior,0.6925077792042643,0.25929307078295094,0.048199150012784825,Junior,True,11
+3902348868,"VP of Talent, People Services",Human Resources & Recruiting,Executive,Senior,0.4826087041187252,0.11634073242989819,0.40105056345137674,Junior,True,7
+3905303182,HR Intern,Human Resources & Recruiting,Internship,Junior,0.20894385689360984,0.6811075665163948,0.10994857658999528,Mid,True,5
+3903474478,HR Generalist,Human Resources & Recruiting,Mid-Senior level,Mid,0.15229126602006743,0.5894081304383342,0.25830060354159845,Mid,True,19
+3903845134,"Field Property Claims Adjuster: Fort Collins, Greeley, Longmont CO",Human Resources & Recruiting,Not stated,,0.049448929411371245,0.9329346782264903,0.01761639236213841,Mid,False,10
+3899519968,"Associate Attorney (Hybrid - East Meadow, NY)",Legal & Compliance,Associate,Mid,0.3613309702592499,0.25429405930249926,0.38437497043825086,Senior,True,4
+3902938701,Director of Compliance,Legal & Compliance,Director,Senior,0.5118028739087872,0.19093242239528713,0.29726470369592567,Junior,True,3
+3905244733,Paralegal,Legal & Compliance,Entry level,Junior,0.6144295616762394,0.31517376936821245,0.07039666895554811,Junior,True,5
+3898158822,"VP, Federal Regulatory Affairs",Legal & Compliance,Executive,Senior,0.015293438227471772,0.23201768145523993,0.7526888803172883,Senior,True,10
+3906257139,"Intern, Family Services - Gilbert AZ",Legal & Compliance,Internship,Junior,0.3869602546493413,0.43898505046191716,0.17405469488874156,Mid,True,8
+3889704531,Personal Injury Litigation Attorney,Legal & Compliance,Mid-Senior level,Mid,0.273217297964074,0.09301667618112712,0.6337660258547989,Senior,True,3
+3904707284,Contracts Operations Manager,Legal & Compliance,Not stated,,0.024156716121008334,0.1720048070418473,0.8038384768371444,Senior,False,6
+3901353692,Servicing Litigation Specialist II,Legal & Compliance,Associate,Mid,0.20691641807285835,0.6746438838513631,0.11843969807577852,Mid,True,6
+3885807863,"Sr.Director, Regulatory Affairs",Legal & Compliance,Director,Senior,0.07740797167038914,0.27365261120532636,0.6489394171242845,Senior,True,18
+3905650545,Legal Assistant (Management Analyst I),Legal & Compliance,Entry level,Junior,0.18464763299918682,0.7643264240031997,0.051025942997613496,Mid,True,7
+3904419811,Senior General Liability Associate Attorney,Legal & Compliance,Executive,Senior,0.6225592340932085,0.3633919743012147,0.014048791605576712,Junior,True,7
+3902740192,2024 Summer Attorney Internship,Legal & Compliance,Internship,Junior,0.7817327414936586,0.030490259676198537,0.187776998830143,Junior,True,12
+3905879146,Senior Litigation Associate,Legal & Compliance,Mid-Senior level,Mid,0.7380970135403707,0.18230783440407977,0.07959515205554951,Junior,True,6
+3905253017,"Chief Counsel, IP Protection & Security",Legal & Compliance,Not stated,,0.5056448251225935,0.23777183984822442,0.2565833350291821,Junior,False,11
+3905819262,"Trial Paralegal, Civil Litigation",Legal & Compliance,Associate,Mid,0.595790522270845,0.2622174200351749,0.1419920576939802,Junior,True,1
+3886844551,Litigation Corporate Counsel,Legal & Compliance,Director,Senior,0.23497446469769462,0.6516303653305373,0.11339516997176802,Mid,True,22
+3905622342,Litigation Paralegal,Legal & Compliance,Entry level,Junior,0.49218344197435837,0.37731709725592094,0.1304994607697208,Junior,True,6
+3904994394,TRA Modesto Travel and Local contracts - all ICU departments,Legal & Compliance,Executive,Senior,0.16326259434313176,0.4414630719701288,0.3952743336867393,Mid,True,4
+3904389546,Young Women's Our House Resident Advisor,Legal & Compliance,Internship,Junior,0.05090924809277012,0.5194897802191857,0.4296009716880442,Mid,True,4
+3903809706,"Sr Attorney, Employment Law",Legal & Compliance,Mid-Senior level,Mid,0.19075588581404368,0.14048343218559758,0.6687606820003587,Senior,True,12
+3884440113,Intellectual Property Docketing Specialist,Legal & Compliance,Not stated,,0.8386970886700864,0.07876900553373321,0.0825339057961804,Junior,False,8
+3902920759,Volunteer Manager,Management & Executive,Associate,Mid,0.4824136560833905,0.2865308250702597,0.2310555188463498,Junior,True,2
+3904949023,Corporate Director of Reimbursement (Exempt),Management & Executive,Director,Senior,0.11514487709454763,0.4421374778767127,0.44271764502873967,Senior,True,9
+3904724261,Public Policy Manager IV,Management & Executive,Entry level,Junior,0.14310321106764876,0.4316238139323505,0.42527297500000083,Mid,True,4
+3903815582,Partnership Executive,Management & Executive,Executive,Senior,0.17938512202151416,0.5714408973593658,0.24917398061912016,Mid,True,7
+3895202642,MANAGER TRAINEE,Management & Executive,Internship,Junior,0.6945653895265451,0.12707395583166584,0.17836065464178896,Junior,True,5
+3894211595,Strategic Initiatives Manager,Management & Executive,Mid-Senior level,Mid,0.007044774687213653,0.12904112337351936,0.863914101939267,Senior,True,14
+3902363863,Technical Project Manager,Management & Executive,Not stated,,0.15024516355651513,0.7088364787628116,0.14091835768067318,Mid,False,7
+3902347673,Site Acquisition Manager,Management & Executive,Associate,Mid,0.19304307018645264,0.49521335909668623,0.3117435707168612,Mid,True,5
+3904718995,Chief of Staff,Management & Executive,Director,Senior,0.012432475325402897,0.14984415072526477,0.8377233739493324,Senior,True,15
+3901638317,Project Manager (Req #: 1840),Management & Executive,Entry level,Junior,0.002220014044185613,0.1548545743043397,0.8429254116514747,Senior,True,14
+3898176136,Chief Development Officer,Management & Executive,Executive,Senior,0.01990441518435814,0.00488471447619501,0.9752108703394468,Senior,True,12
+3903810737,Executive Director for Coordination of Student Crisis & Safety Intervention,Management & Executive,Internship,Junior,0.0133615359617252,0.6368150195685186,0.3498234444697563,Mid,True,10
+3884440776,Consumer Insights Manager,Management & Executive,Mid-Senior level,Mid,0.13578001073538865,0.09253664997312594,0.7716833392914854,Senior,True,14
+3889706118,Partnerships Manager (Avaialble to work East Coast time zone),Management & Executive,Not stated,,0.7786868632060895,0.0883140826230892,0.1329990541708214,Junior,False,17
+3891085233,Junior Project Manager,Management & Executive,Associate,Mid,0.6810801470012038,0.1937213611670827,0.12519849183171342,Junior,True,7
+3899531595,Branch Manager,Management & Executive,Director,Senior,0.2452495991779807,0.4191176709167888,0.3356327299052304,Mid,True,1
+3903895443,Product Lifecycle Manager (Hybrid MD/DC/VA),Management & Executive,Entry level,Junior,0.08025096443205898,0.44084466445484927,0.4789043711130918,Senior,True,14
+3886880468,"Vice President M&A - Multi-Sector Industrial Equipment Platform – Private Equity Roll Up, 78798",Management & Executive,Executive,Senior,0.5955092100252204,0.2510291638378816,0.1534616261368979,Junior,True,7
+3905202067,Branch Manager Trainee,Management & Executive,Internship,Junior,0.25991828104903913,0.6502698811152207,0.08981183783574032,Mid,True,13
+3903889715,Senior Property Manager,Management & Executive,Mid-Senior level,Mid,0.06449184520576698,0.434869009507567,0.500639145286666,Senior,True,25
+3898166032,Manager Product Strategy,Management & Executive,Not stated,,0.08435398243824545,0.059126331555285815,0.8565196860064688,Senior,False,11
+3889434919,Maintenance Mechanic - 1537676,"Manufacturing, Trades & Maintenance",Associate,Mid,0.3336835821002493,0.4912746642196187,0.1750417536801321,Mid,True,8
+3902360759,"Senior Director, Construction Technology","Manufacturing, Trades & Maintenance",Director,Senior,0.17392649806629978,0.42777451179613735,0.39829899013756287,Mid,True,11
+3901951126,Electrical Equipment Technician T1/T2/T3 (Danville CC),"Manufacturing, Trades & Maintenance",Entry level,Junior,0.9280086398725566,0.05241335793231742,0.019578002195126003,Junior,True,9
+3895599739,Concrete Superintendent,"Manufacturing, Trades & Maintenance",Executive,Senior,0.6361974180373596,0.195640492328711,0.16816208963392937,Junior,True,4
+3902792155,"Youth Apprentice, FMT","Manufacturing, Trades & Maintenance",Internship,Junior,0.7228123189704607,0.2646650049463621,0.012522676083177206,Junior,True,12
+3904561784,Wastewater Production Team Leader,"Manufacturing, Trades & Maintenance",Mid-Senior level,Mid,0.33716110183579173,0.1950793130823101,0.46775958508189813,Senior,True,5
+3901349257,Industrial Maintenance Technician (Mechanic),"Manufacturing, Trades & Maintenance",Not stated,,0.9270154644656126,0.044489693586598766,0.02849484194778863,Junior,False,7
+3901673387,Product Analyst,"Manufacturing, Trades & Maintenance",Associate,Mid,0.14780996546451203,0.49089496158929435,0.3612950729461937,Mid,True,12
+3899525112,Director of Maintenance,"Manufacturing, Trades & Maintenance",Director,Senior,0.11804498037251922,0.5897334901856347,0.2922215294418461,Mid,True,7
+3900087035,Maintenance Technician II,"Manufacturing, Trades & Maintenance",Entry level,Junior,0.9224760352906621,0.03668689441857838,0.040837070290759565,Junior,True,5
+3902830673,Open Call - Director of Hardware Testing (Climate Tech Product Manufacturing),"Manufacturing, Trades & Maintenance",Executive,Senior,0.559251612740913,0.22203408359943316,0.21871430365965397,Junior,True,5
+3885810700,Auto Glass Installation Technician Trainee,"Manufacturing, Trades & Maintenance",Internship,Junior,0.20500878705656878,0.32600222054401096,0.4689889923994204,Senior,True,6
+3891267109,"Wind Technician III - Rankin, TX","Manufacturing, Trades & Maintenance",Mid-Senior level,Mid,0.6631609480011394,0.2898325819239727,0.04700647007488788,Junior,True,13
+3905853794,Crop Applicator,"Manufacturing, Trades & Maintenance",Not stated,,0.2854809080485806,0.6953081843724638,0.019210907578955657,Mid,False,13
+3902355417,Lead Maintenance Technician,"Manufacturing, Trades & Maintenance",Associate,Mid,0.4388296439481049,0.47055116809289615,0.090619187958999,Mid,True,3
+3889708598,Deputy Construction Management Director,"Manufacturing, Trades & Maintenance",Director,Senior,0.004636459858279343,0.21139045980859864,0.7839730803331221,Senior,True,17
+3902787425,Machine Shop Operator I,"Manufacturing, Trades & Maintenance",Entry level,Junior,0.8620074900240305,0.0930565110008621,0.04493599897510752,Junior,True,4
+3901629370,General Construction Superintendent,"Manufacturing, Trades & Maintenance",Executive,Senior,0.00034418455305195697,0.022311188628249247,0.9773446268186988,Senior,True,11
+3905653112,DoD Skillbridge Intern,"Manufacturing, Trades & Maintenance",Internship,Junior,0.7044271746937676,0.16706718433507634,0.12850564097115616,Junior,True,2
+3904963267,Construction Superintendent,"Manufacturing, Trades & Maintenance",Mid-Senior level,Mid,0.5904310967023825,0.24029205271699014,0.16927685058062747,Junior,True,12
+3885103599,Janitor (Horicon),"Manufacturing, Trades & Maintenance",Not stated,,0.3666347306692397,0.22614204619616288,0.40722322313459736,Senior,False,7
+3894996898,Digital & Content Marketing Specialist,Marketing & Communications,Associate,Mid,0.3558555540622263,0.49801174567725753,0.14613270026051614,Mid,True,13
+3904061559,Director of Corporate Communications,Marketing & Communications,Director,Senior,0.3560876268744124,0.23020518273292281,0.41370719039266485,Senior,True,12
+3902733888,Librarian (Hybrid),Marketing & Communications,Entry level,Junior,0.4419824721907494,0.5524530980774388,0.005564429731811758,Mid,True,19
+3900952045,Senior Manager - R&D Digital Product Management - Chief Technology Officer Organization,Marketing & Communications,Executive,Senior,0.7710898895953485,0.057273338774015366,0.1716367716306361,Junior,True,14
+3905289267,"Summer Intern, Ad Tech",Marketing & Communications,Internship,Junior,0.20257899875497784,0.7177194310729736,0.07970157017204843,Mid,True,10
+3901678415,Business Analyst,Marketing & Communications,Mid-Senior level,Mid,0.17219668627478713,0.19804032397465587,0.629762989750557,Senior,True,10
+3884935342,Senior Vertical Field Marketing Manager,Marketing & Communications,Not stated,,0.35770191729781314,0.2389776220005165,0.40332046070167044,Senior,False,5
+3900978867,Marketing Coordinator,Marketing & Communications,Associate,Mid,0.36062379087325475,0.276649848925055,0.3627263602016902,Senior,True,11
+3906095658,"Senior Director of Communications, Marketing & Business Partnerships",Marketing & Communications,Director,Senior,0.0368873184588962,0.03402891185378129,0.9290837696873225,Senior,True,18
+3902744057,2nd Pressman,Marketing & Communications,Entry level,Junior,0.7200368615759934,0.23408910846476716,0.045874029959239476,Junior,True,9
+3901167372,VP Marketing,Marketing & Communications,Executive,Senior,0.20121419173345906,0.22514459463470815,0.5736412136318327,Senior,True,11
+3906251571,"Intern, Digital",Marketing & Communications,Internship,Junior,0.35818546401715645,0.48404852248907354,0.1577660134937701,Mid,True,10
+3902880417,Marketing Campaign Specialist,Marketing & Communications,Mid-Senior level,Mid,0.5244554789549136,0.35270298856443,0.1228415324806563,Junior,True,16
+3901693808,Social Media Marketing Intern,Marketing & Communications,Not stated,,0.45544614233584746,0.22779207035608307,0.31676178730806936,Junior,False,6
+3885112484,Copy Editor ,Marketing & Communications,Associate,Mid,0.5050657872679813,0.26123234016029656,0.23370187257172215,Junior,True,5
+3901956729,Director Corporate Communications,Marketing & Communications,Director,Senior,0.10055894320800648,0.10618383544491847,0.7932572213470751,Senior,True,5
+3894604860,Marketing / HR Specialist,Marketing & Communications,Entry level,Junior,0.5533462492155207,0.19559151248501017,0.2510622382994691,Junior,True,6
+3900964101,Corporate Communications Lead-CCO,Marketing & Communications,Executive,Senior,0.10587334490538967,0.17374437587918307,0.7203822792154273,Senior,True,14
+3891077551,Fishing Digital Marketing Intern,Marketing & Communications,Internship,Junior,0.34453559425156244,0.6329417301926255,0.022522675555812,Mid,True,16
+3905663497,"Director, Brand Partnerships",Marketing & Communications,Mid-Senior level,Mid,0.3071871758185565,0.6023796145360115,0.09043320964543201,Mid,True,9
+3887499030,Marketing Project Coordinator,Marketing & Communications,Not stated,,0.1822252468035432,0.7400016012426641,0.07777315195379252,Mid,False,16
+3904427671,Account Service Representative,"Operations, Logistics & Supply Chain",Associate,Mid,0.39969322462841633,0.07510602890340853,0.5252007464681752,Senior,True,9
+3898167796,Real Estate Director of Operations,"Operations, Logistics & Supply Chain",Director,Senior,0.00018767257932441006,0.04589430761502224,0.9539180198056535,Senior,True,18
+3904386510,Warehouse Unloader,"Operations, Logistics & Supply Chain",Entry level,Junior,0.5652056152633379,0.3235840906112329,0.11121029412542913,Junior,True,8
+3894289218,Director of Operations,"Operations, Logistics & Supply Chain",Executive,Senior,0.26145593562818,0.20793281767166713,0.5306112467001529,Senior,True,20
+3889284471,TAP Body Apprentice,"Operations, Logistics & Supply Chain",Internship,Junior,0.7184239023783467,0.21462108230302043,0.06695501531863284,Junior,True,8
+3905333342,Supply Chain Supervisor,"Operations, Logistics & Supply Chain",Mid-Senior level,Mid,0.6444362887128797,0.13833929909299608,0.21722441219412422,Junior,True,8
+3891281984,Driver,"Operations, Logistics & Supply Chain",Not stated,,0.9829902229998037,0.009503734591242147,0.007506042408954211,Junior,False,9
+3900980240,Inventory Control Specialist,"Operations, Logistics & Supply Chain",Associate,Mid,0.37676090633594034,0.392212127627762,0.23102696603629766,Mid,True,1
+3900035803,Operations Manager,"Operations, Logistics & Supply Chain",Director,Senior,0.19817034080448465,0.5593185390752609,0.24251112012025444,Mid,True,7
+3905325921,Store Driver,"Operations, Logistics & Supply Chain",Entry level,Junior,0.7692055283536456,0.07850890605023253,0.15228556559612189,Junior,True,6
+3904965886,Vice President Operations,"Operations, Logistics & Supply Chain",Executive,Senior,0.23516927776444005,0.4421763335843317,0.32265438865122836,Mid,True,3
+3903820360,Supply Chain Intern,"Operations, Logistics & Supply Chain",Internship,Junior,0.8596302781617513,0.10024382808896762,0.04012589374928102,Junior,True,7
+3902733639,Manufacturing Technology Manager (Warehouse Excellence) (Remote),"Operations, Logistics & Supply Chain",Mid-Senior level,Mid,0.11348951891887793,0.7686759777459012,0.11783450333522079,Mid,True,17
+3904363281,Driver - Transport Driver (tractor trailer) Part Time Kissimmee,"Operations, Logistics & Supply Chain",Not stated,,0.5393700147554766,0.40815161105282477,0.05247837419169863,Junior,False,10
+3895808558,Shipping/Receiving Technician I,"Operations, Logistics & Supply Chain",Associate,Mid,0.6620033501758281,0.2621591558205344,0.07583749400363753,Junior,True,4
+3903802969,Director of Dedicated Operations-RTI,"Operations, Logistics & Supply Chain",Director,Senior,0.5339968062497391,0.2281265082572816,0.23787668549297933,Junior,True,16
+3886834223,Forklift II - 3rd Shift,"Operations, Logistics & Supply Chain",Entry level,Junior,0.7839254479917948,0.12641443263760446,0.08966011937060069,Junior,True,12
+3901979875,Regional Director of Operations ,"Operations, Logistics & Supply Chain",Executive,Senior,0.019697558407818287,0.21405431500400904,0.7662481265881727,Senior,True,19
+3902915897,2024 Summer Internship - SourceBlue Intern,"Operations, Logistics & Supply Chain",Internship,Junior,0.6667271134509734,0.2971295120605963,0.03614337448843029,Junior,True,12
+3904385882,Warehouse Supervisor - 2nd Shift,"Operations, Logistics & Supply Chain",Mid-Senior level,Mid,0.45208443317054947,0.4982363533668831,0.04967921346256745,Mid,True,9
+3906259106,Supply Chain Scheduler- Hotline,"Operations, Logistics & Supply Chain",Not stated,,0.6552126831381644,0.17768050144157171,0.1671068154202638,Junior,False,9
+3905227123,Starlight Homes Internship Program,Other / Unclassified,Associate,Mid,0.4685049303944865,0.3754632541934489,0.1560318154120646,Junior,True,5
+3901176193,Senior Site Supervisor,Other / Unclassified,Director,Senior,0.1517403341532279,0.7824379376950181,0.06582172815175404,Mid,True,18
+3891083165,Part-Time Work From Home as Audio Collector,Other / Unclassified,Entry level,Junior,0.3427676258408485,0.460300367532627,0.19693200662652457,Mid,True,1
+3895807824,Drive Thru Intern,Other / Unclassified,Internship,Junior,0.7592009049986276,0.020267090281775445,0.2205320047195971,Junior,True,10
+3902744312,Farsi Operational Language Analyst,Other / Unclassified,Mid-Senior level,Mid,0.46007926049195236,0.3028814619485362,0.23703927755951146,Junior,True,7
+3906097021,Insurance Contracting Specialist,Other / Unclassified,Not stated,,0.43669775407931494,0.4295574558119496,0.13374479010873547,Junior,False,8
+3901938629,"Strategy & Innovation Analyst - Omaha, NE",Other / Unclassified,Associate,Mid,0.1939458996021632,0.3760485431113018,0.43000555728653506,Senior,True,15
+3901937471,Security Officer (Varied shifts: 6:00am-6:30pm; 6:00pm–6:30am),Other / Unclassified,Entry level,Junior,0.7488597167108103,0.15493193580614523,0.09620834748304444,Junior,True,4
+3904392544,Fire Sprinkler Apprentice,Other / Unclassified,Internship,Junior,0.5543247169342548,0.2916944645394588,0.15398081852628637,Junior,True,8
+3903474717,Inspection C-1st Shift,Other / Unclassified,Mid-Senior level,Mid,0.15748318113183826,0.8105673045651123,0.03194951430304934,Mid,True,14
+3901346532,Lead Business Analyst,Other / Unclassified,Not stated,,0.5538749772114677,0.25302482507082646,0.19310019771770573,Junior,False,15
+3905311200,Customer Relations Specialist,Other / Unclassified,Associate,Mid,0.03464337273084647,0.30813020798331364,0.6572264192858399,Senior,True,17
+3903847616,Veteran Program Specialist,Other / Unclassified,Entry level,Junior,0.03832864468499348,0.6140645183517516,0.347606836963255,Mid,True,14
+3898166833," Intern, Product Development  - Ann Taylor ",Other / Unclassified,Internship,Junior,0.8883447429888636,0.07046402929735461,0.041191227713781774,Junior,True,12
+3904098498,Business System Analyst,Other / Unclassified,Mid-Senior level,Mid,0.18708287683274286,0.5223972573185802,0.29051986584867695,Mid,True,6
+3905258203,Spanish Interpreter,Other / Unclassified,Not stated,,0.2742495473426947,0.6296983923289869,0.09605206032831838,Mid,False,5
+3891075209,Stablization Advocate,Other / Unclassified,Associate,Mid,0.4639152212765553,0.29431649313321745,0.24176828559022728,Junior,True,15
+3906259088,"Security Officer - Amsterdam, NY",Other / Unclassified,Entry level,Junior,0.42701824597937793,0.4191212845649542,0.15386046945566795,Junior,True,5
+3903850156,Signal Apprentice - Montana Division (District 4),Other / Unclassified,Internship,Junior,0.9134223973988165,0.037658131119336656,0.048919471481846714,Junior,True,8
+3900945085,Life Skills Coach,Other / Unclassified,Mid-Senior level,Mid,0.8240269955118804,0.15007411024044326,0.02589889424767637,Junior,True,15
+3901950830,Police Officer,Other / Unclassified,Not stated,,0.0977363103001826,0.815826181570503,0.0864375081293145,Mid,False,9
+3890898444,Server,"Retail, Hospitality & Food Service",Associate,Mid,0.1710574891331285,0.30168918317090404,0.5272533276959674,Senior,True,5
+3904376378,"Partnership Development Director, Food & Agriculture Sustainability Markets","Retail, Hospitality & Food Service",Director,Senior,0.0330538550813563,0.01395591709072319,0.9529902278279205,Senior,True,16
+3901174132,Restaurant Image- Early Morning Cleaning Crew,"Retail, Hospitality & Food Service",Entry level,Junior,0.6438803934282986,0.26153463249288794,0.09458497407881353,Junior,True,4
+3905853970,Research and Development Chef,"Retail, Hospitality & Food Service",Executive,Senior,0.7712609507730733,0.05874432817614152,0.1699947210507853,Junior,True,8
+3901986757,Summer 2024 Retail Internship,"Retail, Hospitality & Food Service",Internship,Junior,0.16239343795100694,0.05564146493622808,0.781965097112765,Senior,True,20
+3899524610,Executive Chef - Double Cut Steak House,"Retail, Hospitality & Food Service",Mid-Senior level,Mid,0.2316664714927168,0.3456206036177011,0.422712924889582,Senior,True,3
+3902358550,Retail Business Analyst - Target,"Retail, Hospitality & Food Service",Not stated,,0.12566034489057695,0.24355829870558207,0.6307813564038409,Senior,False,14
+3902752718,Guest Support Associate,"Retail, Hospitality & Food Service",Associate,Mid,0.2661468473303621,0.6950847130309767,0.038768439638661154,Mid,True,11
+3904391684,Store Director,"Retail, Hospitality & Food Service",Director,Senior,0.10649491478172494,0.5580022845946438,0.3355028006236311,Mid,True,5
+3903812403,Food Runner Hale Nalu - Full Time ,"Retail, Hospitality & Food Service",Entry level,Junior,0.5234224856169141,0.44396122152219225,0.032616292860893764,Junior,True,5
+3903845218,General Manager | Waymore's Guest House & Casual Club | Modus by PM Hotel Group,"Retail, Hospitality & Food Service",Executive,Senior,0.02795400490689971,0.028126955619477614,0.9439190394736227,Senior,True,11
+3905340508,Apprentice - Electrical,"Retail, Hospitality & Food Service",Internship,Junior,0.5795974259968868,0.37937311587692396,0.04102945812618912,Junior,True,7
+3899544342,"Store Manager, Tulare Outlet","Retail, Hospitality & Food Service",Mid-Senior level,Mid,0.3005694678079495,0.3859924427105376,0.31343808948151275,Mid,True,1
+3888027831,Line Cook,"Retail, Hospitality & Food Service",Not stated,,0.41561860369070835,0.2557218020367724,0.32865959427251923,Junior,False,4
+3905328747,Retail Store Associate (Bilingual Preferred),"Retail, Hospitality & Food Service",Associate,Mid,0.49306933486272303,0.4197510107931503,0.08717965434412661,Junior,True,4
+3891076774,Private Executive Chef (Fine Dining) ,"Retail, Hospitality & Food Service",Director,Senior,0.7498670255937426,0.06843094491302124,0.18170202949323594,Junior,True,10
+3906258501,Cashier,"Retail, Hospitality & Food Service",Entry level,Junior,0.9567663683044147,0.03379436327442788,0.009439268421157342,Junior,True,8
+3900080277,"SVP, Product Management - Retail & CPG","Retail, Hospitality & Food Service",Executive,Senior,0.15984731703860539,0.34910254861908,0.4910501343423146,Senior,True,13
+3901683620,Summer Intern (Miami),"Retail, Hospitality & Food Service",Internship,Junior,0.6195131818062158,0.2655578964635405,0.11492892173024376,Junior,True,12
+3906252833,"Store Manager II (US) - Scarborough, ME","Retail, Hospitality & Food Service",Mid-Senior level,Mid,0.10531616056104222,0.09603310708250119,0.7986507323564566,Senior,True,37
+3903465988,Sanitation Worker,"Retail, Hospitality & Food Service",Not stated,,0.9070276506244173,0.031082892625490365,0.06188945675009235,Junior,False,9
+3905869377,Inside Sales Representative,Sales & Business Development,Associate,Mid,0.3092835468591603,0.33314477852361496,0.3575716746172247,Senior,True,8
+3906262647,"Director, Global Sales Enablement",Sales & Business Development,Director,Senior,0.04460015693742909,0.18914837999268003,0.7662514630698909,Senior,True,12
+3901696621,Executive Vice President of Business Development - Digital Sales & Lead Generation,Sales & Business Development,Executive,Senior,0.22547942381824534,0.6789078613560402,0.09561271482571435,Mid,True,16
+3884440889,Outside Sales Internship,Sales & Business Development,Internship,Junior,0.5747835159686389,0.32849091622745846,0.09672556780390269,Junior,True,11
+3904969317,Sales Consultant - PartTime,Sales & Business Development,Mid-Senior level,Mid,0.4944394975648719,0.32929056023964737,0.1762699421954808,Junior,True,7
+3904409694,Salesperson,Sales & Business Development,Not stated,,0.524337835444963,0.27170746044122795,0.20395470411380906,Junior,False,3
+3895570385,"Account Manager, Creator Success",Sales & Business Development,Associate,Mid,0.11342184930080437,0.12376273853967228,0.7628154121595233,Senior,True,18
+3889483974,Regional Sales Director,Sales & Business Development,Director,Senior,0.04100772055319652,0.319217167604452,0.6397751118423514,Senior,True,21
+3904000515,Outside Sales Representative | MTS,Sales & Business Development,Entry level,Junior,0.5840692929482313,0.39802448350316816,0.017906223548600546,Junior,True,25
+3902342171,Vice President of Sales- Neuroscience,Sales & Business Development,Executive,Senior,0.0473556524487406,0.10045767582543283,0.8521866717258266,Senior,True,8
+3904986927,"Intern, Business Development - Business Development Management",Sales & Business Development,Internship,Junior,0.1501237648948482,0.6574298280375515,0.1924464070676003,Mid,True,9
+3904722929,Lead Sales Associate,Sales & Business Development,Mid-Senior level,Mid,0.4207093798808949,0.48330255957161644,0.09598806054748864,Mid,True,3
+3889750715,"Area Director of Sales, Lodging",Sales & Business Development,Not stated,,0.17159893557313047,0.34900596005159945,0.47939510437527,Senior,False,5
+3904383842,Account Executive,Sales & Business Development,Associate,Mid,0.4379781031282011,0.2262263891921181,0.3357955076796807,Junior,True,11
+3898172826,"Director of Business Development, Enterprise",Sales & Business Development,Director,Senior,0.17209698797880738,0.1344539025427862,0.6934491094784064,Senior,True,11
+3905327983,Counter Sales Associate,Sales & Business Development,Entry level,Junior,0.579891568835134,0.3806252904749995,0.03948314068986648,Junior,True,9
+3904393232,"Vice President, Sales & Operations Planning",Sales & Business Development,Executive,Senior,0.0030332439624943066,0.08359625271082576,0.9133705033266798,Senior,True,21
+3905381010,"Sales Trainee, Select",Sales & Business Development,Internship,Junior,0.022637828046869434,0.047962495663247534,0.9293996762898831,Senior,True,12
+3888009508,Territory Development Representative,Sales & Business Development,Mid-Senior level,Mid,0.534179373228132,0.28895818038784954,0.1768624463840183,Junior,True,8
+3886470284,Part-Time Beauty Advisor - Sephora,Sales & Business Development,Not stated,,0.7551641932717814,0.14755928664034437,0.09727652008787435,Junior,False,15
+3904572859,BA (ERP) Analyst - Research Informatics,Science & Research,Associate,Mid,0.3055112592777204,0.5835618143656895,0.11092692635659013,Mid,True,7
+3899537174,Chemist & Quality Control Director ,Science & Research,Director,Senior,0.3391313395829562,0.29414320449714876,0.36672545591989497,Senior,True,3
+3905277546,Bio-Process Associate,Science & Research,Entry level,Junior,0.7150088088897096,0.23566910825676096,0.0493220828535293,Junior,True,13
+3889128327,"Vice President - Primary Research, True Global Intelligence",Science & Research,Executive,Senior,0.4733647873479927,0.3375943355342407,0.1890408771177665,Junior,True,15
+3902742083,Science Intern,Science & Research,Internship,Junior,0.5559602093124609,0.22308763144544722,0.2209521592420919,Junior,True,8
+3905657910,Visiting Scholar (Part Time),Science & Research,Mid-Senior level,Mid,0.7648017394721105,0.20883417451716518,0.02636408601072428,Junior,True,19
+3891268693,Radiotracer Synthesis Chemist,Science & Research,Not stated,,0.3528457083890543,0.43365339415883064,0.21350089745211503,Mid,False,17
+3888404802,Laboratory QA Associate II [5434],Science & Research,Associate,Mid,0.47036691802900016,0.5081779915957745,0.02145509037522529,Mid,True,14
+3904724314,Director of Peptide Chemistry and Formulation,Science & Research,Director,Senior,0.2823239193314019,0.2948327583707325,0.4228433222978656,Senior,True,4
+3904095576,"Market Research Intern, EV Charging Vertical Market, Nashville, TN",Science & Research,Entry level,Junior,0.15635846676749168,0.7976949650010223,0.04594656823148593,Mid,True,5
+3901374545,Intern - Chemist/Biologist,Science & Research,Internship,Junior,0.294198178917679,0.4335119424122475,0.2722898786700734,Mid,True,13
+3901360433,Temporary Researcher,Science & Research,Mid-Senior level,Mid,0.9010833128511415,0.06762504378219246,0.03129164336666609,Junior,True,14
+3889122752,Laboratory Supervisor,Science & Research,Not stated,,0.04913287654839492,0.49456010825276103,0.4563070151988441,Mid,False,9
+3905298168,Lab Tech III (Chemistry HPLC) ,Science & Research,Associate,Mid,0.3508448771771528,0.34301808243153525,0.3061370403913119,Junior,True,9
+3895228035,Managing Director of Research & Evaluation,Science & Research,Director,Senior,0.03502962066868651,0.5416540560719602,0.4233163232593533,Mid,True,20
+3904414331,Laboratory Aide,Science & Research,Entry level,Junior,0.7346126569907286,0.1787630419325942,0.08662430107667729,Junior,True,7
+3894402062,Discovery Research Intern,Science & Research,Internship,Junior,0.33693265752213225,0.34366805207354856,0.3193992904043193,Mid,True,5
+3902832526,"Interim Manager, Lab Services",Science & Research,Mid-Senior level,Mid,0.44033344356141124,0.4769701941712661,0.08269636226732269,Mid,True,4
+3884429684,416550 - Postdoctoral Appointee - CSE - Heavy Element Chemistry and Separation Science Group,Science & Research,Not stated,,0.4535953961039715,0.41651107959386385,0.1298935243021646,Junior,False,4
+3900940909,Biologist,Science & Research,Associate,Mid,0.215981239712978,0.5589979300535984,0.2250208302334236,Mid,True,11
+3895490177,Laboratory Director,Science & Research,Director,Senior,0.6335628456019121,0.1795987762332939,0.18683837816479393,Junior,True,15
+3904396402,Senior Cloud Engineer (925437),Software & IT,Associate,Mid,0.07781573953318142,0.8884421904517862,0.03374207001503245,Mid,True,14
+3884822244,"Director, IT Support Engineering",Software & IT,Director,Senior,0.000937667816390401,0.05625997704594667,0.9428023551376629,Senior,True,24
+3901944017,Test Engineer - MainFrame,Software & IT,Entry level,Junior,0.38557255373301247,0.45944860057567044,0.15497884569131715,Mid,True,9
+3905291506,Azure Infra Architect,Software & IT,Executive,Senior,0.576479708579735,0.3663089608192405,0.05721133060102455,Junior,True,6
+3903803233,Cyber Security Intern to Permanent,Software & IT,Internship,Junior,0.7287506583285482,0.15835230612671308,0.1128970355447387,Junior,True,7
+3902340659,Salesforce Release Manager,Software & IT,Mid-Senior level,Mid,0.26804937709224347,0.6022075805971908,0.12974304231056577,Mid,True,10
+3906092894,Senior Solution Architect / Project Manager SAP EWM,Software & IT,Not stated,,0.4368826881530657,0.39169613085594623,0.17142118099098813,Junior,False,13
+3901940057,Information Technology Network Administrator,Software & IT,Associate,Mid,0.035375976403776974,0.6540495964078266,0.3105744271883964,Mid,True,6
+3894996843,Senior Solutions Architect,Software & IT,Director,Senior,0.028622885115396044,0.48212788374977084,0.48924923113483315,Senior,True,36
+3904572894,Data Analytics Developer,Software & IT,Entry level,Junior,0.600683469865009,0.3148947938050265,0.08442173632996457,Junior,True,11
+3901166220,Information Technology Manager @ Remote,Software & IT,Executive,Senior,0.06070683868841312,0.517761532935381,0.4215316283762059,Mid,True,12
+3887934102,"Internship, Software Product Manager, Supply Chain (Fall 2024)",Software & IT,Internship,Junior,0.22030029080524288,0.3616345185212341,0.418065190673523,Senior,True,15
+3904038388,Gen-AI Full Stack Lead Engineer,Software & IT,Mid-Senior level,Mid,0.05075551239884683,0.0746246069082148,0.8746198806929384,Senior,True,13
+3905886139,Senior Systems Administrator,Software & IT,Not stated,,0.28222083280399785,0.6489918010130526,0.06878736618294953,Mid,False,9
+3902828043,Salesforce Marketing Cloud Specialist,Software & IT,Associate,Mid,0.42372859487145553,0.4090690397530919,0.16720236537545263,Junior,True,5
+3899529887,Presales Salesforce Consultant ,Software & IT,Director,Senior,0.22103207258264695,0.4153703985039008,0.36359752891345215,Mid,True,12
+3901952791,Telecom Technical Analyst - Local Only,Software & IT,Entry level,Junior,0.45025355105857845,0.20866850471610007,0.3410779442253214,Junior,True,9
+3904359892,Senior Full Stack React C# .Net Developer - Remote,Software & IT,Executive,Senior,0.042729181658781444,0.7210362792654241,0.23623453907579448,Mid,True,14
+3902949098,Software Developer Intern – Corporate Systems,Software & IT,Internship,Junior,0.6140300447677715,0.12616009329699782,0.25980986193523076,Junior,True,12
+3904949351,API Architect,Software & IT,Mid-Senior level,Mid,0.02078448154876914,0.10734448523516495,0.8718710332160658,Senior,True,20
+3898160825,Architect 3,Software & IT,Not stated,,0.04137748390043247,0.9108738181252837,0.04774869797428382,Mid,False,12
+3902312855,Senior Accountant $90k-120K,Finance & Accounting,Not stated,,0.46817325446712893,0.3981875449750705,0.1336392005578006,Junior,False,12

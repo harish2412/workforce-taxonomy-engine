@@ -1,0 +1,5 @@
+model,postings,accuracy,macro_f1
+Skills only (3 bands),337,0.501,0.504
+Title keywords (3 bands),337,0.694,0.7
+Skills only (Junior vs Senior),219,0.767,0.764
+Majority class (3 bands),337,0.35,

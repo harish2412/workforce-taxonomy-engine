@@ -50,6 +50,7 @@ class LLM:
         self.model = cfg.get("model", "gemini-2.5-flash")
         self.temperature = cfg.get("temperature", 0)
         self.max_retries = cfg.get("max_retries", 5)
+        self.max_tokens = cfg.get("max_tokens", 4096)
         self.cache_dir = ROOT / cfg.get("cache_dir", "outputs/llm_cache")
         self.token_log = ROOT / cfg.get("token_log", "outputs/logs/token_usage.csv")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -104,7 +105,7 @@ class LLM:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         body = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": self.temperature},
+            "generationConfig": {"temperature": self.temperature, "maxOutputTokens": self.max_tokens},
         }
         if system:
             body["systemInstruction"] = {"parts": [{"text": system}]}
@@ -126,11 +127,11 @@ class LLM:
             raise LLMError("ANTHROPIC_API_KEY is not set")
         if json_mode:
             system = (system + "\n\n" if system else "") + "Respond with a single JSON object and nothing else."
-        body = {"model": self.model, "max_tokens": 1024,  # Opus 5.5 rejects temperature
+        body = {"model": self.model, "max_tokens": self.max_tokens,  # Opus 5.5 rejects temperature
                 "messages": [{"role": "user", "content": prompt}]}
         if system:
             body["system"] = system
-        r = requests.post("https://api.anthropic.com/v1/messages", json=body, timeout=120,
+        r = requests.post("https://api.anthropic.com/v1/messages", json=body, timeout=300,
                           headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                                    "content-type": "application/json"})
         if r.status_code in (429, 503, 529):

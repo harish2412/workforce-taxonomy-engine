@@ -1,0 +1,13 @@
+,current (Ward),v2 (LLM-guided)
+groups,25.0,24.0
+domains,8.0,6.0
+single_child_groups,3.0,0.0
+largest_domain_share,0.196,0.252
+group_silhouette,0.152,0.06
+group_esco_purity_l1,0.435,0.405
+group_esco_purity_l1_chance,0.319,0.304
+domain_silhouette,0.086,0.054
+domain_esco_purity_l1,0.282,0.372
+domain_esco_purity_l1_chance,0.24,0.229
+group_coherent_share,0.68,0.875
+domain_coherent_share,0.375,0.833

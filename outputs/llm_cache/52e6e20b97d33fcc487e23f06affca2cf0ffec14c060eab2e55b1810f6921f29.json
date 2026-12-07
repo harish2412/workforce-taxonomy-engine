@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Operations, Facilities & Industrial Work\nMembers:\n- Physical Lifting & Manual Labor Requirements\n- Supply Chain, Inventory & Warehouse Management\n- Industrial Equipment & Facility Maintenance\n- Product Management & Commercialization\n- Electrical & Electronic Engineering\n- Construction & Building Maintenance\n- Retail Store & Facility Settings\n- Workplace Safety & PPE Compliance\n- Real Estate & Property Management\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"over_merged\", \"reason\": \"The group mixes unrelated domains: Product Management & Commercialization and Electrical & Electronic Engineering are professional or strategic disciplines, not operations or facilities work, and Real Estate sits poorly beside warehouse and manual labor skills.\"}"
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Soft Skills & Employment Conditions\nMembers:\n- Employment Terms & HR Practices: Human Resources Management & HR Systems, Prior Role Experience References, Work Schedule Flexibility & Availability, Recruitment & Employment Process Terms\n- Leadership, Collaboration & Relationships: Stakeholder & Partnership Management, Teamwork & Cross-Functional Collaboration, Relationship Building & Management, Team Leadership & Motivation, Leadership & People Management\n- Self-Management & Work Resilience: Independent Work & Self-Direction, Multitasking & Task Prioritization, Fast-Paced & High-Pressure Work, Composure & Adaptability Under Pressure\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"over_merged\", \"reason\": \"It bundles interpersonal and self-management soft skills with employment terms like schedules and recruitment process language, plus HR management as a professional function, which a hiring manager would treat as separate categories.\"}"
+}

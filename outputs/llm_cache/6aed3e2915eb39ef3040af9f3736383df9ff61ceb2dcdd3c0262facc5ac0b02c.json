@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: group\nNode name: Data Analytics & Machine Learning\nMembers:\n- General Data Handling & Analysis\n- Machine Learning & Data Science\n- Quantitative & Statistical Analysis Methods\n- Testing, Evaluation & Reporting\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"Data handling, statistical methods, machine learning, and evaluation/reporting all belong to the analytics and data science workflow a hiring manager would group together, though 'Testing' is borderline if it means software QA.\"}"
+}

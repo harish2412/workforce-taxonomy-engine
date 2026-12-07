@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Operational, Industrial & Applied Trades\nMembers:\n- Chemistry & Laboratory Sciences: Analytical & Synthetic Chemistry Techniques, Polymer Chemistry & Materials Science, Pharmaceutical & Biotech Industry Knowledge, Laboratory Operations & Equipment\n- Hospitality, Food & Events: Culinary Arts & Food Service, Hospitality & Guest Experience, Event Planning & Corporate Events\n- Operations, Facilities & Industrial Work: Physical Lifting & Manual Labor Requirements, Supply Chain, Inventory & Warehouse Management, Industrial Equipment & Facility Maintenance, Product Management & Commercialization, Electrical & Electronic Engineering, Construction & Building Maintenance, Retail Store & Facility Settings, Workplace Safety & PPE Compliance, Real Estate & Property Management\n- Work Environments & Conditions: Work Environment Familiarity, Environmental Science & Regulatory Compliance, Adaptability to Changing Conditions, Tolerance of Weather & Temperature Extremes\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"over_merged\", \"reason\": \"It bundles unrelated fields such as laboratory chemistry, hospitality and events, real estate, product management and electrical engineering under a vague catch-all name.\"}"
+}

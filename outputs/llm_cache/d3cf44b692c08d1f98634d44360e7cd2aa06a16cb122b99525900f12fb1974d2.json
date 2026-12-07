@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-fable-5-2",
+  "tag": "sprint6_hierarchy_judge",
+  "system": "",
+  "prompt": "You are reviewing one node of a skill taxonomy built from job postings.\n\nNode level: domain\nNode name: Digital & Web Technology Skills\nMembers:\n- Digital Tools & Software Proficiency: Basic Computer & PC Skills, System Administration & Configuration, Microsoft Office Suite Proficiency, Visual, Graphic & UX Design, General Digital Technology Use, Web Content & Collaboration Tools, Graphic Design & Media Editing Software, CAD & 3D Design Software\n- Web Markup & Scripting Languages: Front-End Web Languages (HTML, CSS, JavaScript), XML Parsing & XSLT\n\nIs this node coherent (its members clearly belong together under this name) or over-merged\n(it bundles members that a hiring manager would not group together)?\n\nReturn JSON only: {\"verdict\": \"coherent\" or \"over_merged\", \"reason\": \"one short sentence\"}\n",
+  "text": "{\"verdict\": \"coherent\", \"reason\": \"At the broad domain level, general software and digital tool proficiency and web markup/scripting languages both reasonably sit under a digital technology umbrella.\"}"
+}

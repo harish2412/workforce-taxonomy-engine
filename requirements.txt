@@ -10,3 +10,5 @@ requests
 openpyxl
 streamlit
 google-genai
+pyyaml
+joblib
