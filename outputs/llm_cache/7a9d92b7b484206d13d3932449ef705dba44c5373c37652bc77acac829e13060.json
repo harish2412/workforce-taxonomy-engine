@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Launch a monthly peer-teaching huddle where charge nurses walk new graduates through recent falls and medication near-misses\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Schedule monthly huddle sessions around charge nurse and new graduate shift rotations\", \"Compile recent fall and medication near-miss incident reports for case review\", \"Remove patient identifiers from incident cases before sharing them in huddles\", \"Prepare charge nurses to lead case-based teaching discussions\", \"Facilitate huddle walkthroughs of contributing factors and prevention practices with new graduates\", \"Track attendance and collect participant feedback to refine future huddles\"]}"
+}

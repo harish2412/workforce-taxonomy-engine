@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Act as the standing contact for county agencies and nonprofits that refer clients to the program\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Maintain ongoing communication with county agency and nonprofit referral partners about program updates and client needs.\", \"Respond to partner inquiries regarding program eligibility, services, and the referral process.\", \"Track incoming client referrals and provide status updates to referring organizations.\", \"Coordinate case information sharing with referral partners in accordance with confidentiality requirements.\", \"Conduct outreach meetings and presentations to strengthen and expand referral relationships.\", \"Resolve issues and concerns raised by referral partners about client placements or service delivery.\"]}"
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Replace the base's aging switchgear and transformers and keep power lines in service\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Assess the condition and load capacity of existing switchgear and transformers to prioritize replacements\", \"Design replacement electrical distribution equipment layouts and prepare procurement specifications\", \"Schedule planned outages and coordinate temporary power with base facility operators\", \"Install and commission new switchgear and transformers in accordance with safety and electrical codes\", \"Inspect and maintain overhead and underground power lines to prevent service interruptions\", \"Repair power line faults and restore electrical service during outages\"]}"
+}

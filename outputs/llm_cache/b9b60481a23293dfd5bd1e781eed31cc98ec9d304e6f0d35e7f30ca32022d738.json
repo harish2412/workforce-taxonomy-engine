@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tag": "sprint6_decompose",
+  "system": "",
+  "prompt": "You break business initiatives down into the work tasks they involve.\n\nInitiative:\n\"\"\"Build a new-hire onboarding and training program for a 200-person call center\"\"\"\n\nList the 3 to 6 distinct work tasks someone would have to carry out to deliver this initiative.\nWrite each task the way a job posting describes a duty: one short sentence, starting with an action verb,\nnaming what is acted on (for example \"Develop training materials for new employees\").\nCover different parts of the work; do not repeat the same task in other words.\nDo not list skills, tools or qualifications, only tasks.\n\nReturn JSON only, in this shape:\n{\"tasks\": [\"...\", \"...\"]}\n",
+  "text": "{\"tasks\": [\"Assess training needs by analyzing call center roles, performance gaps, and required competencies\", \"Design the onboarding curriculum and schedule covering systems, products, policies, and customer service skills\", \"Develop training materials, call scripts, and role-play scenarios for new agents\", \"Deliver classroom and on-the-job training sessions, including supervised call shadowing and nesting periods\", \"Evaluate new-hire proficiency through assessments, call quality reviews, and performance metrics\", \"Revise the program based on trainee feedback, retention data, and supervisor input\"]}"
+}
