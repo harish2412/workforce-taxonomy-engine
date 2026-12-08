@@ -1,0 +1,632 @@
+job_id,title,item,model_type,reason,evidence,section,level,grounded
+3886879679,Leasing Administrator - Luxury Community,administrative support,task,task (model),Provide admin support to leasing staff.,responsibilities,unspecified,exact
+3886879679,Leasing Administrator - Luxury Community,managing resident paperwork,task,task (model),Managing resident paperwork for new leases and renewals,responsibilities,unspecified,exact
+3886879679,Leasing Administrator - Luxury Community,move-in process,task,task (model),Handling the entire Move-In process.,responsibilities,unspecified,exact
+3886879679,Leasing Administrator - Luxury Community,customer service,skill,duplicate,Strong customer service/ Retail/ Hospitality/ Restaurant or Sales background,requirements,required,exact
+3886879679,Leasing Administrator - Luxury Community,transportation,requirement,requirement (model),A reliable mode of transportation.,requirements,required,exact
+3886879679,Leasing Administrator - Luxury Community,flexible schedule,requirement,requirement (model),Ability to work a flexible schedule including evenings and weekends.,requirements,required,exact
+3886879679,Leasing Administrator - Luxury Community,drug screening,requirement,requirement (model),Candidates extended an offer will be required to undergo a four-panel drug screening that excludes marijuana testing.,other,required,exact
+3884440818,"Assistant Director, Legislation and Governmental Affairs","oversee the analysis of laws, regulations, legislative proposals, policies, procedures, and practices",task,task (model),"Oversee the analysis of laws, regulations, legislative proposals, policies, procedures, and practices.",responsibilities,unspecified,exact
+3884440818,"Assistant Director, Legislation and Governmental Affairs",advise the deputy director on policies and programs on public safety and emergency management,task,task (model),Advise the Deputy Director on policies and programs on public safety and emergency management.,responsibilities,unspecified,exact
+3884440818,"Assistant Director, Legislation and Governmental Affairs","identify, develop, and implement the department's legislative objectives",task,task (model),"Identify, develop, and implement the department's legislative objectives.",responsibilities,unspecified,exact
+3884440818,"Assistant Director, Legislation and Governmental Affairs","prepare draft legislation, present formal testimony, and assist in the presentation of Cal OES’s proposals throughout the legislative process",task,task (model),"prepare draft legislation, present formal testimony, and assist in the presentation of Cal OES’s proposals throughout the legislative process",responsibilities,unspecified,exact
+3884440818,"Assistant Director, Legislation and Governmental Affairs","state and federal laws, policies, and processes governing the state civil service system",skill,not atomic (more than 6 words),"Knowledge of applicable state and federal laws, policies, and processes governing the state civil service system",requirements,required,exact
+3884440818,"Assistant Director, Legislation and Governmental Affairs","$127,500 - $142,008 per year",other,other (model),"Salary: $127,500 - $142,008 per year.",other,unspecified,exact
+3905250230,Executive Assistant and Personal Assistant,manage working by themselves,task,task (model),manage working by themselves,other,unspecified,exact
+3905250230,Executive Assistant and Personal Assistant,"handling everything including real estate, estate matters, paying bills",task,task (model),"handling everything including real estate, estate matters, paying bills and helping with his antique car business too",other,unspecified,exact
+3905250230,Executive Assistant and Personal Assistant,"transfer, deposit and pay bills over $200K",task,task (model),"ability to transfer, deposit and pay bills over $200K",other,required,exact
+3905250230,Executive Assistant and Personal Assistant,minimum of 5 years to this position,requirement,requirement (model),commit a minimum of 5 years to this position,other,required,exact
+3905615068,Coordinator - Competitive Sports & Student Development,intramural sport and sport club programs administration,task,task (model),responsible for the administration of the intramural sport and sport club programs,responsibilities,unspecified,exact
+3905615068,Coordinator - Competitive Sports & Student Development,"develop, schedule, and register participants",task,task (model),"Develop, schedule, and register participants for intramural and club programs",responsibilities,unspecified,exact
+3905615068,Coordinator - Competitive Sports & Student Development,"officiating mechanics and game, conflict & risk management",skill,not atomic (more than 6 words),"Train officiating mechanics and game, conflict & risk management skills",responsibilities,unspecified,exact
+3905615068,Coordinator - Competitive Sports & Student Development,supervise competitive sport contests,task,task (model),Supervise competitive sport contests and provide staff with on-site evaluations,responsibilities,unspecified,exact
+3905615068,Coordinator - Competitive Sports & Student Development,staff supervision,task,task (model),"Hire, manage, train and supervise intramural officials, supervisors",responsibilities,unspecified,exact
+3905615068,Coordinator - Competitive Sports & Student Development,bachelor's degree,requirement,requirement (model),Bachelor’s degree or 4 or more years of work experience required,requirements,required,exact
+3905615068,Coordinator - Competitive Sports & Student Development,work experience,requirement,requirement (model),Bachelor’s degree or 4 or more years of work experience required,requirements,required,exact
+3905615068,Coordinator - Competitive Sports & Student Development,higher education experience,requirement,requirement (model),"Experience working in higher education, recreation, or sports",requirements,required,exact
+3905615068,Coordinator - Competitive Sports & Student Development,recreation experience,requirement,requirement (model),"Experience working in higher education, recreation, or sports",requirements,required,exact
+3905615068,Coordinator - Competitive Sports & Student Development,sports experience,requirement,requirement (model),"Experience working in higher education, recreation, or sports",requirements,required,exact
+3905615068,Coordinator - Competitive Sports & Student Development,American Red Cross CPR/AED/FA certification,requirement,requirement (model),Current American Red Cross CPR/AED/FA certification (or willing to obtain),requirements,required,exact
+3901942382,Front Desk Receptionist,greet patients,task,task (model),"Greet Patients: Welcome patients with a friendly demeanor, check them in, and assist with any initial inquiries.",responsibilities,unspecified,exact
+3901942382,Front Desk Receptionist,phone management,task,task (model),"Phone Management: Answer incoming calls promptly, direct calls to the appropriate departments, and take accurate messages.",responsibilities,unspecified,exact
+3901942382,Front Desk Receptionist,insurance authorization,task,task (model),"Insurance Authorization: Understand and process health, auto, and workers’ compensation insurance claims.",responsibilities,unspecified,exact
+3901942382,Front Desk Receptionist,administrative tasks,task,task (model),"Administrative Tasks: Handle administrative duties such as sending faxes, scanning documents, and maintaining organized files.",responsibilities,unspecified,exact
+3901942382,Front Desk Receptionist,appointment scheduling,task,task (model),"Appointment Scheduling: Efficiently schedule patient appointments, manage calendars, and coordinate with healthcare providers.",responsibilities,unspecified,exact
+3901942382,Front Desk Receptionist,team collaboration,task,task (model),Team Collaboration: Work closely with other staff members to ensure seamless communication and patient care.,responsibilities,unspecified,exact
+3901942382,Front Desk Receptionist,receptionist experience,requirement,requirement (model),Previous receptionist or front desk experience preferred.,preferred,preferred,exact
+3901942382,Front Desk Receptionist,monday to friday 8:00 - 4:00,requirement,requirement (model),Schedule: Monday. Friday 8:00 - 4:00.,other,required,exact
+3901942382,Front Desk Receptionist,401(k),other,other (model),Benefits: 401(k).,other,unspecified,exact
+3901942382,Front Desk Receptionist,dental insurance,other,other (model),Dental insurance.,other,unspecified,exact
+3901942382,Front Desk Receptionist,health insurance,other,other (model),Health insurance.,other,unspecified,exact
+3901942382,Front Desk Receptionist,life insurance,other,other (model),Life insurance.,other,unspecified,exact
+3901942382,Front Desk Receptionist,paid time off,other,other (model),Paid time off.,other,unspecified,exact
+3901942382,Front Desk Receptionist,vision insurance,other,other (model),Vision insurance.,other,unspecified,exact
+3901942382,Front Desk Receptionist,background and drug screening,requirement,requirement (model),Background and drug screening is required.,other,required,exact
+3901942382,Front Desk Receptionist,full-time,requirement,requirement (model),Job Type: Full-time.,other,required,exact
+3901942382,Front Desk Receptionist,from $17.00 per hour,other,other (model),Pay: From $17.00 per hour.,other,required,exact
+3901942382,Front Desk Receptionist,40 hours per week,requirement,requirement (model),Expected hours: 40 per week.,other,required,exact
+3905240463,Customer Service Representative,Account/Customer Service Representative,other,other (model),Account/Customer Service Representative,about,unspecified,exact
+3905240463,Customer Service Representative,manufacturing,other,other (model),manufacturing,about,unspecified,exact
+3905240463,Customer Service Representative,Jefferson Park area of Chicago,other,other (model),Jefferson Park area of Chicago,about,unspecified,exact
+3905240463,Customer Service Representative,3+-month contract to hire,requirement,requirement (model),3+-month contract to hire.,requirements,required,exact
+3905240463,Customer Service Representative,100% onsite,requirement,requirement (model),100% onsite.,requirements,required,exact
+3905240463,Customer Service Representative,"Monday. Friday, 730am – 400pm CST",requirement,requirement (model),"Monday. Friday, 730am – 400pm CST",requirements,required,exact
+3905240463,Customer Service Representative,$20.00/hr,other,other (model),$20.00/hr.,requirements,unspecified,exact
+3905240463,Customer Service Representative,6+ months customer service experience,requirement,requirement (model),6+ months customer service/account management/inside sales experience,requirements,required,exact
+3905240463,Customer Service Representative,background check,requirement,requirement (model),Acceptable background check,requirements,required,exact
+3905240463,Customer Service Representative,drug test,requirement,requirement (model),drug test results,requirements,required,exact
+3905240463,Customer Service Representative,two favorable references,requirement,requirement (model),two favorable references,requirements,required,exact
+3905240463,Customer Service Representative,High School Diploma or GED,requirement,requirement (model),High School Diploma or GED.,preferred,preferred,exact
+3891076576,Director of Client Services,bachelor's degree,requirement,requirement (model),"Bachelor’s degree in business, Marketing, or a related field.",requirements,required,exact
+3891076576,Director of Client Services,travel,requirement,requirement (model),Ability to travel as needed but not more than approximately 10% of the time.,requirements,required,exact
+3902838981,BenefitMall - Benefit Support Specialist (Hybrid),Monitors receipt of new and renewing cases,task,task (model),Monitors receipt of new and renewing cases.,responsibilities,unspecified,exact
+3902838981,BenefitMall - Benefit Support Specialist (Hybrid),Data entry,task,task (model),Handles data entry of new business and renewals in the carrier system.,responsibilities,unspecified,exact
+3902838981,BenefitMall - Benefit Support Specialist (Hybrid),Administrative experience,requirement,requirement (model),A minimum of 2 years related administrative experience.,requirements,required,exact
+3902838981,BenefitMall - Benefit Support Specialist (Hybrid),SalesForce,skill,duplicate,Knowledge of SalesForce.,requirements,required,exact
+3889157118,Customer Service Associate - Temporary,register sales,task,task (model),Registers sales on assigned cash register,responsibilities,unspecified,exact
+3889157118,Customer Service Associate - Temporary,checkout service,task,task (model),"provides customers with courteous, fair, friendly, and efficient checkout service.",responsibilities,unspecified,exact
+3889157118,Customer Service Associate - Temporary,taking inventory,task,task (model),takes inventory,responsibilities,unspecified,exact
+3889157118,Customer Service Associate - Temporary,flexible schedule,requirement,requirement (model),"Requires willingness to work flexible schedule, including evenings and weekend hours.",requirements,required,exact
+3889157118,Customer Service Associate - Temporary,six months of experience in a retail environment,requirement,requirement (model),Prefer six months of experience in a retail environment.,preferred,preferred,exact
+3889157118,Customer Service Associate - Temporary,prior work experience with Walgreens,requirement,requirement (model),Prefer to have prior work experience with Walgreens.,preferred,preferred,exact
+3889157118,Customer Service Associate - Temporary,Customer Service Associate - Temporary,other,other (model),Customer Service Associate - Temporary,other,unspecified,no
+3903478606,Marketing Data Analyst,"retrieving, joining, cleaning and displaying marketing data",task,task (model),"retrieving, joining, cleaning and displaying marketing data for the purpose of generating marketing lead lists",about,unspecified,exact
+3903478606,Marketing Data Analyst,Google Cloud Platform (GCP) BigQuery,skill,duplicate,converting existing SQL queries into GCP BigQuery and SQL Server stored procedures.,responsibilities,unspecified,exact
+3903478606,Marketing Data Analyst,"Bachelor’s Degree in Computational and Data Science, Data Analytics, Economics, or Math",requirement,requirement (model),"Bachelor’s Degree in Computational and Data Science, Data Analytics, Economics, or Math; or BS degree in other field",requirements,required,exact
+3903478606,Marketing Data Analyst,SQL,skill,duplicate,3+ years of experience programming in SQL.,requirements,required,exact
+3903478606,Marketing Data Analyst,Google Cloud Platform (GCP) BigQuery,skill,duplicate,Google Cloud Platform (GCP) BigQuery experience combined with Microsoft SQL Server or commensurate experience preferred.,requirements,preferred,exact
+3903478606,Marketing Data Analyst,Microsoft Power BI,skill,duplicate,2+ years of experience using Microsoft Power BI.,requirements,required,exact
+3901967299,Director Data Management,Reltio,skill,duplicate,"tools such as Reltio, Mulesoft etc",responsibilities,required,exact
+3901967299,Director Data Management,Mulesoft,skill,duplicate,"tools such as Reltio, Mulesoft etc",responsibilities,required,exact
+3901967299,Director Data Management,bachelor's degree,requirement,requirement (model),Bachelor's degree in a related field,requirements,required,exact
+3901967299,Director Data Management,master's degree,requirement,requirement (model),Master's preferred,requirements,preferred,exact
+3901967299,Director Data Management,PMP,requirement,requirement (model),"Relevant certifications in data management or consulting (e.g., PMP, CDMP).",preferred,preferred,exact
+3901967299,Director Data Management,CDMP,requirement,requirement (model),"Relevant certifications in data management or consulting (e.g., PMP, CDMP).",preferred,preferred,exact
+3901967299,Director Data Management,AWS,skill,duplicate,"Experience with cloud-based data solutions (e.g., AWS, Azure, GCP).",preferred,preferred,exact
+3905292579,"VP, Privacy and Data Security",juris doctor degree,requirement,requirement (model),Juris Doctor Degree from an ABA-accredited U.S. law school,requirements,required,exact
+3905292579,"VP, Privacy and Data Security",privacy and/or data security experience,requirement,requirement (model),8+ years of hands-on privacy and/or data security experience,requirements,required,exact
+3905292579,"VP, Privacy and Data Security",privacy and data security laws,skill,duplicate,legal risks under privacy and data security laws.,requirements,required,exact
+3905292579,"VP, Privacy and Data Security",registered in-house counsel,requirement,requirement (model),Registered In-House Counsel is acceptable,requirements,preferred,exact
+3905292579,"VP, Privacy and Data Security",media experience,requirement,requirement (model),Experience working in Media.,preferred,preferred,exact
+3905292579,"VP, Privacy and Data Security",admission to the state bar of california,requirement,requirement (model),Admission to the State Bar of California.,preferred,preferred,exact
+3906230993,Summer Internship 2024 - Data Systems Instrumentation Intern,AA degree in related technology,requirement,requirement (model),AA Degree in related Technology preferred or equivalent work experience.,preferred,preferred,exact
+3905293739,Valuation Consultant I,4-year college or university degree,requirement,requirement (model),A 4-year college or university degree in any discipline,requirements,preferred,exact
+3905293739,Valuation Consultant I,4 years exempt experience,requirement,requirement (model),"a minimum of 4 years exempt experience in credit, collections, sales, marketing, engineering and/or remarketing",requirements,preferred,exact
+3905293739,Valuation Consultant I,Visa Sponsorship,requirement,requirement (model),Visa Sponsorship is not available for this position.,requirements,required,exact
+3905293739,Valuation Consultant I,drug screen,requirement,requirement (model),successful completion of a drug screen.,other,required,exact
+3901938989,Business Analyst II (UI/UX design),Business Analyst experience,requirement,requirement (model),3 years of Business Analyst experience Required Skills/Experience.,requirements,required,exact
+3901938989,Business Analyst II (UI/UX design),UI/UX design,skill,duplicate,UI/UX design experience,preferred,preferred,exact
+3901938989,Business Analyst II (UI/UX design),BS degree,requirement,requirement (model),BS degree preferred.,preferred,preferred,exact
+3906254881,Associate Designer: Open World Events,implement new content,task,task (model),Work with the global design team to implement new content as well as improve existing content.,responsibilities,required,exact
+3906254881,Associate Designer: Open World Events,prototype ideas,task,task (model),Prototype ideas for new content.,responsibilities,required,exact
+3906254881,Associate Designer: Open World Events,Computer Science degree,requirement,requirement (model),A Computer Science or Game Design degree is considered an advantage,requirements,preferred,exact
+3906254881,Associate Designer: Open World Events,Game Design degree,requirement,requirement (model),A Computer Science or Game Design degree is considered an advantage,requirements,preferred,exact
+3906254881,Associate Designer: Open World Events,online portfolio,requirement,requirement (model),An online portfolio with examples of your work.,requirements,required,exact
+3906254881,Associate Designer: Open World Events,prioritize work,task,task (model),Ability to multi-task and prioritize work based on changing schedules,requirements,required,exact
+3905297671,"SVP, Creative & Production",bachelor's degree,requirement,requirement (model),Candidates with a bachelor’s degree or equivalent work experience in a related field are encouraged to apply.,requirements,preferred,exact
+3905297671,"SVP, Creative & Production",10-15 years of experience,requirement,requirement (model),"10-15 years of combined experience in creative leadership roles, with a significant portion in agency settings.",requirements,required,exact
+3905297671,"SVP, Creative & Production",5+ years of experience in retail,requirement,requirement (model),5+ years of experience in retail or consumer-focused environments,requirements,required,exact
+3905297671,"SVP, Creative & Production",flexible schedule,requirement,requirement (model),Able to work a flexible schedule based on department and company needs.,requirements,required,exact
+3904955722,Appian BPM,Appian BPM,skill,job title or company name,minimum 4+ years of Appian BPM experience.,requirements,required,exact
+3904955722,Appian BPM,Appian L2 certification,requirement,requirement (model),Appian L2 certification is mandatory.,requirements,required,exact
+3904955722,Appian BPM,Appian L3 certification,requirement,requirement (model),Preferred L3 certification.,preferred,preferred,exact
+3904955722,Appian BPM,Gather requirements,task,task (model),Gather requirements and analyze stakeholder’s business strategy,responsibilities,unspecified,exact
+3904955722,Appian BPM,Robotic Process Automation,skill,duplicate,Knowledge of Robotic Process Automation (RPA),preferred,preferred,exact
+3869490625,Graphic Designer,Manage design projects,task,task (model),"Manage design projects from inception to completion, ensuring timely delivery of top-notch work in a fast-paced environment.",responsibilities,required,exact
+3869490625,Graphic Designer,Translate concepts into impactful designs,task,task (model),"Translate concepts into impactful designs with minimal guidance, showcasing a strong dedication to design excellence.",responsibilities,required,exact
+3869490625,Graphic Designer,Create multimedia narratives,task,task (model),Create multimedia narratives that captivate audiences and effectively communicate objectives.,responsibilities,required,exact
+3869490625,Graphic Designer,Collaborate closely with the marketing team,task,task (model),"Collaborate closely with the marketing team to develop diverse creative contents for social media, blogs, and websites.",responsibilities,required,exact
+3869490625,Graphic Designer,Coordinate with external parties,task,task (model),Coordinate with external parties to design collaborative marketing materials.,responsibilities,required,exact
+3869490625,Graphic Designer,Design and producing offline event materials,task,task (model),"Take ownership of designing and producing offline event materials, including t-shirts, stickers, and posters, from conceptualization to final production.",responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",preparing curriculum,task,task (model),preparing curriculum,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",grade reporting,task,task (model),grade reporting,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",class prep,task,task (model),class prep,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",student reporting,task,task (model),student reporting,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",parent-teacher conferences,task,task (model),parent-teacher conferences,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",supervision duties,task,task (model),supervision duties,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",classroom substitution,task,task (model),classroom substitution,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",elective teaching,task,task (model),elective teaching,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",office hours,task,task (model),office hours,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",outdoor education,task,task (model),outdoor education/field trips,responsibilities,required,exact
+3894941639,"Lead Learning Specialist, K-5",overtime pay,other,other (model),"non-exempt employees will receive overtime pay, as eligible.",responsibilities,unspecified,exact
+3894941639,"Lead Learning Specialist, K-5",master of arts degree,requirement,requirement (model),Education equivalent to the completion of a Master of Arts (MA) or higher degree,requirements,required,exact
+3894941639,"Lead Learning Specialist, K-5",covid-19 vaccination,requirement,requirement (model),show proof of vaccination including but not limited to COVID-19,other,required,exact
+3894275438,Construction Superintendent- Public School Projects,6 years of experience,requirement,requirement (model),minimum of 6 years of experience,about,required,exact
+3894275438,Construction Superintendent- Public School Projects,trades or foreman role experience,requirement,requirement (model),6+ years of hands-on experience in the trades or foreman role.,requirements,required,exact
+3894275438,Construction Superintendent- Public School Projects,draft schedules creation,task,task (model),create draft schedules for projects or a minimum two-week look ahead.,requirements,required,exact
+3894275438,Construction Superintendent- Public School Projects,background check,requirement,requirement (model),ability to pass a thorough background check,requirements,required,exact
+3894275438,Construction Superintendent- Public School Projects,drug test,requirement,requirement (model),pass a thorough background check and drug test.,requirements,required,exact
+3894275438,Construction Superintendent- Public School Projects,US citizenship,requirement,requirement (model),Must be a US citizen.,requirements,required,exact
+3894275438,Construction Superintendent- Public School Projects,full-time,requirement,requirement (model),Full-time position,other,required,exact
+3901395381,Safety Training Specialist,"development, design, maintenance, implementation, and delivery of EHS training",task,task (model),"development, design, maintenance, implementation, and delivery of EHS training for all Milton CAT/Milton Rents branches.",responsibilities,unspecified,exact
+3901395381,Safety Training Specialist,evaluate and refresh EHS training library,task,task (model),Continually evaluate and refresh EHS training library,responsibilities,unspecified,exact
+3901395381,Safety Training Specialist,Bachelor’s degree,requirement,requirement (model),"Bachelor’s degree in Education, Organizational Development, Project Management, Business, or Safety-related field",requirements,required,exact
+3901395381,Safety Training Specialist,5-7 years of related experience,requirement,requirement (model),5-7 years of related experience or an equivalent combination of education and experience preferred,preferred,preferred,exact
+3901395381,Safety Training Specialist,5-7 of related experience delivering safety content,requirement,requirement (model),5-7 of related experience or an equivalent combination delivering safety content in industrial applications preferred.,preferred,preferred,exact
+3901395381,Safety Training Specialist,50% to 75% travel,requirement,requirement (model),50% to 75% travel; which will be a mix of day travel and overnight travel,other,required,exact
+3901395381,Safety Training Specialist,background checks,requirement,requirement (model),Background checks and drug testing are required as part of our pre-employment process.,other,required,exact
+3901395381,Safety Training Specialist,drug testing,requirement,requirement (model),Background checks and drug testing are required as part of our pre-employment process.,other,required,exact
+3901963570,Customer Investigations Agent,Full time,requirement,requirement (model),Position Type : Full time,other,required,exact
+3901963570,Customer Investigations Agent,No Degree,requirement,requirement (model),Education Desired : No Degree,other,unspecified,exact
+3901963570,Customer Investigations Agent,payment queries,task,task (model),dealing with payment queries on a day-to-day basis,responsibilities,unspecified,exact
+3901963570,Customer Investigations Agent,requesting bank traces,task,task (model),requesting bank traces,responsibilities,unspecified,exact
+3901963570,Customer Investigations Agent,completion of query investigations,task,task (model),Completion of query investigations,responsibilities,unspecified,exact
+3901963570,Customer Investigations Agent,customer queries resolution,task,task (model),Ability to resolve incoming complex customer queries related to settlements to customers,requirements,required,exact
+3901963570,Customer Investigations Agent,one years of experience in an office setting,requirement,requirement (model),Minimum of one years of experience in an office setting,requirements,required,exact
+3901963570,Customer Investigations Agent,finance shared services experience,requirement,requirement (model),finance shared services experience,requirements,required,exact
+3901963570,Customer Investigations Agent,drug test,requirement,requirement (model),you will be required to undergo a drug test,other,required,exact
+3902349101,MCPA Law Enforcement Instructor,curriculum maintenance,task,task (model),maintaining the curriculum,responsibilities,unspecified,exact
+3902349101,MCPA Law Enforcement Instructor,teaching,task,task (model),teaching the Course of Instruction (COI),responsibilities,unspecified,exact
+3902349101,MCPA Law Enforcement Instructor,training program development,task,task (model),developing training programs,responsibilities,unspecified,exact
+3902349101,MCPA Law Enforcement Instructor,lesson plan development,task,task (model),devising lesson plans,responsibilities,unspecified,exact
+3902349101,MCPA Law Enforcement Instructor,annual marksmanship qualifications,requirement,requirement (model),annual marksmanship qualifications,responsibilities,required,exact
+3902349101,MCPA Law Enforcement Instructor,Use of Force certifications,requirement,requirement (model),Use of Force certifications,responsibilities,required,exact
+3902349101,MCPA Law Enforcement Instructor,Travel Requirement,requirement,requirement (model),Travel Requirement: Three (3) Instructors may be required to travel four (4) times annually in support of MTTs.,responsibilities,required,exact
+3902349101,MCPA Law Enforcement Instructor,Associate's Degree,requirement,requirement (model),Associate's Degree in any field.,requirements,required,exact
+3902349101,MCPA Law Enforcement Instructor,DOD law enforcement experience,requirement,requirement (model),A minimum of six (6) years' experience in DOD law enforcement,requirements,required,exact
+3902349101,MCPA Law Enforcement Instructor,instructor experience,requirement,requirement (model),"three (3) years' experience as an instructor, trainer and/or training support.",requirements,required,exact
+3902349101,MCPA Law Enforcement Instructor,Bachelor's Degree in Criminal Justice,requirement,requirement (model),Bachelor's Degree in Criminal Justice or closely related field.,preferred,preferred,exact
+3889776346,Manufacturing Engineer,"bachelor’s degree in mechanical, industrial, electrical, avionics, or manufacturing engineering",requirement,requirement (model),"A bachelor’s degree in mechanical, industrial, electrical, avionics, or manufacturing engineering",preferred,preferred,exact
+3889776346,Manufacturing Engineer,5 years of manufacturing engineering experience,requirement,requirement (model),minimum of 5 years of manufacturing engineering experience,preferred,preferred,exact
+3886884354,Structural Bridge Engineering Manager #24-170,bachelor of science,requirement,requirement (model),Bachelor of Science.,requirements,required,exact
+3886884354,Structural Bridge Engineering Manager #24-170,civil engineering degree,requirement,requirement (model),Civil Engineering.,requirements,required,exact
+3886884354,Structural Bridge Engineering Manager #24-170,10 years experience,requirement,requirement (model),10 years minimum professional experience,requirements,required,exact
+3886884354,Structural Bridge Engineering Manager #24-170,licensed structural engineer,requirement,requirement (model),Licensed Structural Engineer,preferred,preferred,exact
+3886884354,Structural Bridge Engineering Manager #24-170,master of civil engineering,requirement,requirement (model),Master of Civil Engineering preferred.,preferred,preferred,exact
+3886884354,Structural Bridge Engineering Manager #24-170,travel,requirement,requirement (model),Ability to travel 25%.,other,unspecified,exact
+3902750166,Mechanical Engineering Intern,mechanical engineering,requirement,requirement (model),Bachelor's degree in Mechanical Engineering,requirements,required,exact
+3902750166,Mechanical Engineering Intern,DoD secret security clearance,requirement,requirement (model),DOD SECRET SECURITY CLEARANCE,requirements,required,exact
+3902750166,Mechanical Engineering Intern,U.S. citizenship,requirement,requirement (model),U.S. CITIZEN,requirements,required,exact
+3902750166,Mechanical Engineering Intern,mechanical engineering,requirement,requirement (model),Pursuit of advanced degree in Mechanical Engineering,preferred,preferred,exact
+3902750166,Mechanical Engineering Intern,C,skill,evidence not found in posting,C,preferred,preferred,no
+3906264116,Senior Hydraulic Systems Engineer,bachelor's degree,requirement,requirement (model),Bachelor's degree in Mechanical Engineering or a related field.,requirements,required,exact
+3906264116,Senior Hydraulic Systems Engineer,AutoCAD,skill,duplicate,"Proficiency in AutoCAD, and Autodesk Inventor.",requirements,required,exact
+3906264116,Senior Hydraulic Systems Engineer,Autodesk Inventor,skill,duplicate,"Proficiency in AutoCAD, and Autodesk Inventor.",requirements,required,exact
+3905850557,Transition Support Associate,moving accounts and assets,task,task (model),moving accounts and assets,other,unspecified,exact
+3905850557,Transition Support Associate,re-papering accounts,task,task (model),re-papering accounts at various custodians,other,unspecified,exact
+3905850557,Transition Support Associate,Microsoft Excel,skill,duplicate,extensive use of Microsoft Excel for data management and analysis,responsibilities,unspecified,exact
+3905850557,Transition Support Associate,re-papering process,task,task (model),Manage the re-papering process of their accounts,responsibilities,unspecified,exact
+3905850557,Transition Support Associate,Microsoft Excel,skill,duplicate,Advanced proficiency in Microsoft Excel,other,required,exact
+3905850557,Transition Support Associate,bachelor's degree,requirement,requirement (model),Bachelor’s degree preferred,preferred,preferred,exact
+3905850557,Transition Support Associate,SIE,requirement,requirement (model),"Financial certifications (SIE, Series 7) is a plus.",preferred,preferred,exact
+3905850557,Transition Support Associate,Series 7,requirement,requirement (model),"Financial certifications (SIE, Series 7) is a plus.",preferred,preferred,exact
+3906080227,Fund Accountant,cash processing,task,task (model),Cash processing,responsibilities,unspecified,exact
+3906080227,Fund Accountant,bank reconciliations,task,task (model),bank reconciliations,responsibilities,unspecified,exact
+3906080227,Fund Accountant,journal entries,task,task (model),Record journal entries,responsibilities,unspecified,exact
+3906080227,Fund Accountant,financial statements,task,task (model),Prepare financial statements and footnotes,responsibilities,unspecified,exact
+3906080227,Fund Accountant,accounting,requirement,requirement (model),Bachelor’s degree in accounting,preferred,preferred,exact
+3906080227,Fund Accountant,bachelor's degree,requirement,requirement (model),Bachelor’s degree in accounting,preferred,preferred,exact
+3906080227,Fund Accountant,"$60,000-$75,000",other,other (model),"The salary range for this position is $60,000-$75,000",other,unspecified,exact
+3906080227,Fund Accountant,legally authorized to work in the United States,requirement,requirement (model),legally authorized to work in the United States,other,required,exact
+3906080227,Fund Accountant,hybrid schedule,requirement,requirement (model),work a hybrid schedule,other,required,exact
+3906080227,Fund Accountant,fund accountant,other,other (model),Fund Accountant,about,unspecified,exact
+3905337462,Treasury Recon Intern,extract client information from files,task,task (model),Extract client information from files.,responsibilities,unspecified,exact
+3905337462,Treasury Recon Intern,validate service offering,task,task (model),Validate service offering (FSA. COBRA) is active and has activity.,responsibilities,unspecified,exact
+3905337462,Treasury Recon Intern,validate invoice creation,task,task (model),Validate invoice was created for each product offering.,responsibilities,unspecified,exact
+3905337462,Treasury Recon Intern,validate funds collection,task,task (model),Validate the funds were collected.,responsibilities,unspecified,exact
+3905337462,Treasury Recon Intern,maintain files and folders,task,task (model),Maintain accurate files and folders in BOX,responsibilities,unspecified,exact
+3905337462,Treasury Recon Intern,high school education,requirement,requirement (model),Highschool education.,requirements,required,exact
+3905337462,Treasury Recon Intern,Excel,skill,duplicate,Intermediate Excel Experience.,requirements,required,exact
+3905337462,Treasury Recon Intern,technical background,skill,evidence not found in posting,Strong technical and/or PC savvy background is preferred.,preferred,preferred,no
+3900985013,Accountant (140859),assist with AP,task,task (model),Assist with AP,responsibilities,unspecified,exact
+3900985013,Accountant (140859),assist with AR,task,task (model),Assist with AR as needed,responsibilities,unspecified,exact
+3900985013,Accountant (140859),work with outside auditing team,task,task (model),Work with outside auditing team,responsibilities,unspecified,exact
+3900985013,Accountant (140859),2+ years of accounting experience,requirement,requirement (model),2+ years of accounting experience,requirements,required,exact
+3900985013,Accountant (140859),bachelor's degree,requirement,requirement (model),Bachelor’s degree is preferred.,preferred,preferred,exact
+3900985013,Accountant (140859),salary,other,other (model),"Salary/Hourly Rate. $70,000 – $80,000.",other,unspecified,exact
+3905252113,Senior Accountant,maintain and balance accounts,task,task (model),"Maintain and balance accounts by verifying, allocating, and posting transactions and reconciling entries.",responsibilities,unspecified,exact
+3905252113,Senior Accountant,prepare financial reports,task,task (model),"Prepare financial reports by collecting, analyzing, and summarizing account information and trends.",responsibilities,unspecified,exact
+3905252113,Senior Accountant,manage balance sheets and profit/loss statements,task,task (model),Manage balance sheets and profit/loss statements.,responsibilities,unspecified,exact
+3905252113,Senior Accountant,document financial transactions,task,task (model),Document financial transactions.,responsibilities,unspecified,exact
+3905252113,Senior Accountant,"assist with monthly, quarterly and annual closings",task,task (model),"Assist with monthly, quarterly and annual closings.",responsibilities,unspecified,exact
+3905252113,Senior Accountant,prepare information for outsourced tax and audit purposes,task,task (model),Prepare information for outsourced tax and audit purposes.,responsibilities,unspecified,exact
+3905252113,Senior Accountant,comply with financial policies and regulations,task,task (model),Comply with financial policies and regulations.,responsibilities,unspecified,exact
+3905252113,Senior Accountant,3 years of experience as an accountant,requirement,requirement (model),Minimum of 3 years of experience as an accountant preferably with an insurance company.,preferred,preferred,exact
+3905252113,Senior Accountant,bachelor’s degree in accounting or finance,requirement,requirement (model),Bachelor’s degree in Accounting or Finance with 3 years experience,preferred,preferred,exact
+3905392898,"Director, Market Access Health Innovation",ba/bs,requirement,requirement (model),BA/BS from an accredited school required,preferred,required,exact
+3905392898,"Director, Market Access Health Innovation",mba degree,requirement,requirement (model),MBA degree is preferred.,preferred,preferred,exact
+3895524597,Medical Scribe - UNCPN Knightdale Family Medicine,maintain an environment of safety,task,task (model),"Maintains an environment of safety for patients, self and others.",responsibilities,required,exact
+3895524597,Medical Scribe - UNCPN Knightdale Family Medicine,HIPPA,requirement,requirement (model),"Must complete annual HIPPA, patient confidentiality and scribe training requirements",responsibilities,required,exact
+3895524597,Medical Scribe - UNCPN Knightdale Family Medicine,patient confidentiality,requirement,requirement (model),patient confidentiality and scribe training requirements,responsibilities,required,exact
+3895524597,Medical Scribe - UNCPN Knightdale Family Medicine,scribe training,requirement,requirement (model),scribe training requirements,responsibilities,required,exact
+3895524597,Medical Scribe - UNCPN Knightdale Family Medicine,High School diploma,requirement,requirement (model),High School diploma or GED.,requirements,required,exact
+3895524597,Medical Scribe - UNCPN Knightdale Family Medicine,GED,requirement,requirement (model),High School diploma or GED.,requirements,required,exact
+3895524597,Medical Scribe - UNCPN Knightdale Family Medicine,CMA,requirement,requirement (model),Prefer CMA.,requirements,preferred,exact
+3895524597,Medical Scribe - UNCPN Knightdale Family Medicine,CNA,requirement,requirement (model),"Medical terminology education, CNA, CMA or other medical experience preferred.",requirements,preferred,exact
+3903866939,Pharmacy Resident - Ephrata Pharmacy - Day,medication distribution,task,task (model),"Participates in selection, preparation, and timely distribution of medications to ensure optimal patient care.",responsibilities,unspecified,exact
+3903469480,Transplant Cardiologist,heart failure care,task,task (model),"Care for heart failure, pulmonary hypertension, pre- and post-transplant and VAD patients, all forms of both percutaneous and surgically placed mechanical circulatory support.",other,unspecified,exact
+3903469480,Transplant Cardiologist,pulmonary hypertension care,task,task (model),"Care for heart failure, pulmonary hypertension, pre- and post-transplant and VAD patients, all forms of both percutaneous and surgically placed mechanical circulatory support.",other,unspecified,exact
+3903469480,Transplant Cardiologist,pre- and post-transplant care,task,task (model),"Care for heart failure, pulmonary hypertension, pre- and post-transplant and VAD patients, all forms of both percutaneous and surgically placed mechanical circulatory support.",other,unspecified,exact
+3903469480,Transplant Cardiologist,VAD patient care,task,task (model),"Care for heart failure, pulmonary hypertension, pre- and post-transplant and VAD patients, all forms of both percutaneous and surgically placed mechanical circulatory support.",other,unspecified,exact
+3903469480,Transplant Cardiologist,cardiology,requirement,requirement (model),Board certified or board eligible in cardiology in advanced heart failure/cardiac transplant.,other,required,exact
+3903469480,Transplant Cardiologist,advanced heart failure/cardiac transplant,requirement,requirement (model),Board certified or board eligible in cardiology in advanced heart failure/cardiac transplant.,other,required,exact
+3903469480,Transplant Cardiologist,Texas medical license,requirement,requirement (model),Eligible for licensure in Texas,other,required,exact
+3905819529,Quality Assurance Specialist,Bachelor's Degree,requirement,requirement (model),Bachelor's Degree required.,requirements,required,exact
+3905819529,Quality Assurance Specialist,Quality Assurance experience,requirement,requirement (model),"One to two years Quality Assurance (QA) experience in the pharmaceutical, biotechnology, or related industry.",requirements,required,exact
+3905819529,Quality Assurance Specialist,LIMS,skill,duplicate,Experience with LIMS and SAP preferred.,preferred,preferred,exact
+3905819529,Quality Assurance Specialist,SAP,skill,duplicate,Experience with LIMS and SAP preferred.,preferred,preferred,exact
+3887911346,Residential Inspector,Perform field inspections,task,task (model),Perform field inspections during various stages of construction.,responsibilities,required,exact
+3887911346,Residential Inspector,Read and examine plans and specifications,task,task (model),Read and examine plans and specifications when required.,responsibilities,required,exact
+3887911346,Residential Inspector,Report violations and maintain files/records,task,task (model),Report violations and maintain files/records.,responsibilities,required,exact
+3887911346,Residential Inspector,FL DBPR Standard Inspector in Residential,requirement,requirement (model),FL DBPR Standard Inspector in Residential - additional trades a plus!,preferred,preferred,exact
+3887911346,Residential Inspector,High School Diploma,requirement,requirement (model),High School Diploma or equivalent,requirements,required,exact
+3887911346,Residential Inspector,Driver's License,requirement,requirement (model),Valid Driver's License with a good driving record,requirements,required,exact
+3901948172,Human Resources Director,bachelor of arts degree in business administration,requirement,requirement (model),Bachelor of Arts degree in Business Administration with human resources emphasis or equivalent experience.,requirements,required,exact
+3901948172,Human Resources Director,shrm-cp,requirement,requirement (model),SHRM-CP or SHRM-SCP - is preferred.,preferred,preferred,exact
+3901948172,Human Resources Director,shrm-scp,requirement,requirement (model),SHRM-CP or SHRM-SCP - is preferred.,preferred,preferred,exact
+3901948172,Human Resources Director,10+ years of human resources experience,requirement,requirement (model),10+ years of progressively responsible human resources experience,preferred,preferred,exact
+3901948172,Human Resources Director,3 years of management experience,requirement,requirement (model),minimum of 3 years of management experience,preferred,preferred,exact
+3901948172,Human Resources Director,3 years of supervising a team,requirement,requirement (model),3 years of supervising a team,preferred,preferred,exact
+3901948172,Human Resources Director,law firm experience,requirement,requirement (model),Previous law firm experience strongly preferred.,preferred,preferred,exact
+3901948172,Human Resources Director,develop human resource policies and procedures,task,task (model),Develop human resource policies and procedures in support of Firm objectives,responsibilities,unspecified,exact
+3901948172,Human Resources Director,oversee firm benefits,task,task (model),"Oversee Firm benefits including 401K administration, medical benefits",responsibilities,unspecified,exact
+3901948172,Human Resources Director,coordinate training and development of support staff,task,task (model),"Coordinate training and development of support staff for improved performance, personal growth and advancement.",responsibilities,unspecified,exact
+3901948172,Human Resources Director,salary range,other,other (model),"SALARY RANGE/BENEFITS: $135,000 - $160,000.",other,unspecified,exact
+3889702666,Smartstyle Hair Salon - Stylist,cosmetology license,requirement,requirement (model),requires a current cosmetology or barber license.,requirements,required,exact
+3889702666,Smartstyle Hair Salon - Stylist,barber license,requirement,requirement (model),requires a current cosmetology or barber license.,requirements,required,exact
+3886896772,Managing Director of Client Development - Legal Recruiting,b.a./b.s,requirement,requirement (model),B.A./B.S. required.,requirements,required,exact
+3886896772,Managing Director of Client Development - Legal Recruiting,j.d,requirement,requirement (model),J.D. is strongly preferred.,requirements,preferred,exact
+3886896772,Managing Director of Client Development - Legal Recruiting,1-2 years of experience within the legal or sales industries,requirement,requirement (model),1–2 years of experience within the legal or sales industries.,requirements,required,exact
+3886896772,Managing Director of Client Development - Legal Recruiting,staffing experience,requirement,requirement (model),"Staffing experience, specifically with contract attorneys, is a plus.",requirements,preferred,exact
+3902839612,Human Resource  Generalist,managing benefits,task,task (model),"managing benefits, recruitment, and training",responsibilities,required,exact
+3902839612,Human Resource  Generalist,recruitment,task,task (model),"managing benefits, recruitment, and training",responsibilities,required,exact
+3902839612,Human Resource  Generalist,training,task,task (model),"managing benefits, recruitment, and training",responsibilities,required,exact
+3902839612,Human Resource  Generalist,onboarding,task,task (model),facilitating seamless onboarding and offboarding processes,responsibilities,required,exact
+3902839612,Human Resource  Generalist,offboarding,task,task (model),facilitating seamless onboarding and offboarding processes,responsibilities,required,exact
+3902839612,Human Resource  Generalist,payroll,task,task (model),"personnel action entries, payroll, and offering advice on HR matters",responsibilities,required,exact
+3902839612,Human Resource  Generalist,I-9 compliance,requirement,requirement (model),"including I-9 compliance, benefits, payroll, and policies.",responsibilities,required,exact
+3902839612,Human Resource  Generalist,fingerprinting,task,task (model),Perform fingerprinting of new employees.,responsibilities,required,exact
+3902839612,Human Resource  Generalist,employee relations,task,task (model),Performs employee relations functions,responsibilities,required,exact
+3902839612,Human Resource  Generalist,FMLA administration,task,task (model),Administers FMLA and Workers’ Comp.,responsibilities,required,exact
+3902839612,Human Resource  Generalist,Workers’ Comp administration,task,task (model),Administers FMLA and Workers’ Comp.,responsibilities,required,exact
+3902839612,Human Resource  Generalist,overtime,requirement,requirement (model),Ability to work overtime as needed.,responsibilities,required,exact
+3902839612,Human Resource  Generalist,confidentiality maintenance,task,task (model),Maintains strict confidentiality.,responsibilities,required,exact
+3902839612,Human Resource  Generalist,Bachelor’s degree,requirement,requirement (model),Bachelor’s degree or four years of experience in human resources,requirements,required,exact
+3902839612,Human Resource  Generalist,human resources experience,requirement,requirement (model),four years of experience in human resources,requirements,required,exact
+3902839612,Human Resource  Generalist,SHRM-CP,requirement,requirement (model),SHRM-CP/SCP or PHR/SPHR certification,preferred,preferred,exact
+3902839612,Human Resource  Generalist,SHRM-SCP,requirement,requirement (model),SHRM-CP/SCP or PHR/SPHR certification,preferred,preferred,exact
+3902839612,Human Resource  Generalist,PHR,requirement,requirement (model),SHRM-CP/SCP or PHR/SPHR certification,preferred,preferred,exact
+3902839612,Human Resource  Generalist,SPHR,requirement,requirement (model),SHRM-CP/SCP or PHR/SPHR certification,preferred,preferred,exact
+3902839612,Human Resource  Generalist,background investigation,requirement,requirement (model),pending satisfactory completion of a background investigation.,other,required,exact
+3905342386,Litigation Associate,participate in depositions and other hearings,task,task (model),Opportunities to participate in depositions and other hearings.,responsibilities,unspecified,exact
+3905342386,Litigation Associate,"Draft and prepare pleadings, motions, and other legal documents",task,task (model),"Draft and prepare pleadings, motions, and other legal documents.",responsibilities,unspecified,exact
+3905342386,Litigation Associate,Develop legal strategies to resolve cases favorably,task,task (model),Develop legal strategies to resolve cases favorably and cost-effectively for clients.,responsibilities,unspecified,exact
+3905342386,Litigation Associate,California State Bar license,requirement,requirement (model),Licensed and in good standing with the California State Bar.,requirements,required,exact
+3905342386,Litigation Associate,Personal injury litigation experience,requirement,requirement (model),At least one year of experience specializing in personal injury litigation.,requirements,required,exact
+3905342386,Litigation Associate,"Los Angeles, CA",other,other (model),"Reliably commute to or planning to relocate to Los Angeles, CA (90010).",requirements,required,exact
+3886842917,Product Owner- UAT,Agile Certification,requirement,requirement (model),Agile Certification.,preferred,preferred,exact
+3886842917,Product Owner- UAT,Certified Scrum Master,requirement,requirement (model),Certified Scrum Master,preferred,preferred,exact
+3886842917,Product Owner- UAT,Scrum Product Owner,requirement,requirement (model),Scrum Product Owner.,preferred,preferred,exact
+3886842917,Product Owner- UAT,Bachelor's Degree,requirement,requirement (model),"Bachelor’s Degree in Information Technology, Engineering, Business Administration and Management, Finance, Mathematics, Economics, Statistics or related",requirements,required,exact
+3903809546,Compliance Intern,reviewing internal processes,task,task (model),Reviewing internal processes,responsibilities,unspecified,exact
+3903809546,Compliance Intern,identifying areas of opportunity,task,task (model),Identifying areas of opportunity.,responsibilities,unspecified,exact
+3903809546,Compliance Intern,preparing audit checklists,task,task (model),Preparing audit checklists,responsibilities,unspecified,exact
+3903809546,Compliance Intern,performing control testing,task,task (model),Performing control testing,responsibilities,unspecified,exact
+3903809546,Compliance Intern,understanding test results,task,task (model),Understanding test results,responsibilities,unspecified,exact
+3903809546,Compliance Intern,computer science,requirement,requirement (model),Currently pursuing a degree in Computer Science,requirements,required,exact
+3903809546,Compliance Intern,software engineering,requirement,requirement (model),Software Engineering,requirements,required,exact
+3903499891,Senior Contract Associate,contract management,task,task (model),Manages contracts ensuring compliance with company policies,responsibilities,unspecified,exact
+3903499891,Senior Contract Associate,bachelor's degree,requirement,requirement (model),"Ideally a bachelor’s degree in Life Sciences, Business Management, Finance or similar.",requirements,preferred,exact
+3903499891,Senior Contract Associate,work experience,requirement,requirement (model),A minimum of 2-4 years of work experience in a similar industry.,requirements,required,exact
+3903499891,Senior Contract Associate,Salesforce,skill,duplicate,Salesforce experience is desirable but not essential.,preferred,preferred,exact
+3884804188,TEMPORARY LIFE SCIENCE CONTRACTS ATTORNEY,negotiate manufacturing agreements,task,task (model),"Negotiate, draft and edit manufacturing agreements.",responsibilities,unspecified,exact
+3884804188,TEMPORARY LIFE SCIENCE CONTRACTS ATTORNEY,draft manufacturing agreements,task,task (model),"Negotiate, draft and edit manufacturing agreements.",responsibilities,unspecified,exact
+3884804188,TEMPORARY LIFE SCIENCE CONTRACTS ATTORNEY,edit manufacturing agreements,task,task (model),"Negotiate, draft and edit manufacturing agreements.",responsibilities,unspecified,exact
+3884804188,TEMPORARY LIFE SCIENCE CONTRACTS ATTORNEY,life science industry experience,requirement,requirement (model),Demonstrated experience in life science industry required.,requirements,required,exact
+3884804188,TEMPORARY LIFE SCIENCE CONTRACTS ATTORNEY,JD,requirement,requirement (model),JD from an ABA-accredited law school.,requirements,required,exact
+3884804188,TEMPORARY LIFE SCIENCE CONTRACTS ATTORNEY,law license,requirement,requirement (model),Must have an active law license,requirements,required,exact
+3884804188,TEMPORARY LIFE SCIENCE CONTRACTS ATTORNEY,10+ years relevant experience,requirement,requirement (model),10+ years RELEVANT experience via law firm or corporate law department.,requirements,required,exact
+3902867373,Assurance Process & Control Director (PPG),policy development,task,task (model),Collaborates with accountable parties and other members on project workstreams in the development of policies and design of corresponding controls,responsibilities,unspecified,exact
+3902867373,Assurance Process & Control Director (PPG),dashboard development,task,task (model),"Develops dashboard or other tools to provide visibility into wins, delays, and overall results to date",responsibilities,unspecified,exact
+3902867373,Assurance Process & Control Director (PPG),Quality Management,other,other (model),Collaborates and coordinates with Quality Management to ensure proper remediation,responsibilities,unspecified,exact
+3902867373,Assurance Process & Control Director (PPG),training,task,task (model),"Trains, coaches, and supports process and control owners",responsibilities,unspecified,exact
+3902867373,Assurance Process & Control Director (PPG),coaching,task,task (model),"Trains, coaches, and supports process and control owners",responsibilities,unspecified,exact
+3902867373,Assurance Process & Control Director (PPG),Bachelor’s Degree in Accounting,requirement,requirement (model),"Bachelor’s Degree in Accounting, required",requirements,required,exact
+3902867373,Assurance Process & Control Director (PPG),Master of Business Administration,requirement,requirement (model),"Master of Business Administration or Masters in Accounting degree, preferred.",preferred,preferred,exact
+3902867373,Assurance Process & Control Director (PPG),Masters in Accounting degree,requirement,requirement (model),"Master of Business Administration or Masters in Accounting degree, preferred.",preferred,preferred,exact
+3902867373,Assurance Process & Control Director (PPG),accounting experience,requirement,requirement (model),"Ten (10) or more years of accounting experience, required",requirements,required,exact
+3902867373,Assurance Process & Control Director (PPG),supervisory experience,requirement,requirement (model),"Prior supervisory experience, required.",requirements,required,exact
+3902867373,Assurance Process & Control Director (PPG),CPA certification,requirement,requirement (model),"CPA certification, required.",requirements,required,exact
+3884438736,General Manager,operating budget management,task,task (model),Prepare and manage the annual and monthly operating budget of the collision center.,responsibilities,required,exact
+3884438736,General Manager,sales forecasting,task,task (model),"Forecast, target and track monthly sales, profit and expense objectives.",responsibilities,required,exact
+3884438736,General Manager,performance reviews,task,task (model),Deliver formal annual performance reviews and informal monthly performance reviews.,responsibilities,required,exact
+3884438736,General Manager,accounts payable monitoring,task,task (model),Monitor and maintain all A/P and A/R relating to the Collision Center.,responsibilities,required,exact
+3884438736,General Manager,accounts receivable monitoring,task,task (model),Monitor and maintain all A/P and A/R relating to the Collision Center.,responsibilities,required,exact
+3884438736,General Manager,equipment maintenance,task,task (model),"Monitor all maintenance required for all shop equipment, including the paint booth.",responsibilities,required,exact
+3884438736,General Manager,staff training,task,task (model),Provide training for all staff as necessary.,responsibilities,required,exact
+3884438736,General Manager,production meetings,task,task (model),Conduct or coordinate daily production meetings/walks to confirm through-put and delivery dates.,responsibilities,required,exact
+3884438736,General Manager,estimate management,task,task (model),Manage all estimates to ensure labor mix is within established standards.,responsibilities,required,exact
+3884438736,General Manager,store capacity management,task,task (model),Manage store capacity.,responsibilities,required,exact
+3884438736,General Manager,repair facility personnel management,task,task (model),Lead and manage all repair facility personnel.,responsibilities,required,exact
+3884438736,General Manager,post-secondary education,requirement,requirement (model),Post-Secondary Education or equivalent.,requirements,required,exact
+3884438736,General Manager,collision repair experience,requirement,requirement (model),Proven leadership experience in a collision repair environment or similar role.,requirements,required,exact
+3905337176,Student Housing Leasing Manager - The Social 2700,customer service,skill,duplicate,Customer service orientation,responsibilities,unspecified,exact
+3905337176,Student Housing Leasing Manager - The Social 2700,sales,skill,duplicate,Strong sales background,responsibilities,unspecified,exact
+3903846411,"Senior Manager, OPC Security",oversee day-to-day operations of campus security,task,task (model),Oversee day-to-day operations of campus security.,responsibilities,unspecified,exact
+3903846411,"Senior Manager, OPC Security",10 years experience,requirement,requirement (model),10 years experience including 3 years management experience or equivalent.,requirements,required,exact
+3903846411,"Senior Manager, OPC Security",3 years management experience,requirement,requirement (model),3 years management experience or equivalent.,requirements,required,exact
+3903846411,"Senior Manager, OPC Security",COVID-19 vaccination,requirement,requirement (model),present proof that they are fully-vaccinated against COVID-19,other,required,exact
+3888034306,Product Manager - Water Wastewater Inchannel Screening Headworks,Bachelor of Science in Engineering or Business Discipline,requirement,requirement (model),Bachelor of Science in Engineering or Business Discipline.,requirements,required,exact
+3888034306,Product Manager - Water Wastewater Inchannel Screening Headworks,5-7 years of experience working in Product Management or related commercial roles,requirement,requirement (model),Minimum of 5-7 years of experience working in Product Management or related commercial roles.,requirements,required,exact
+3902337849,Industrial Maintenance Technician,"installation, set-up, and repair of all machine and facilities equipment",task,task (model),"installation, set-up, and repair of all machine and facilities equipment including electrical, hydraulic, pneumatic, plumbing, PLC’s, and general mechanical equipment.",responsibilities,required,exact
+3902337849,Industrial Maintenance Technician,follow all Environmental Health and Safety guidelines,task,task (model),Must follow all Environmental Health and Safety (EHS) guidelines.,responsibilities,required,exact
+3902337849,Industrial Maintenance Technician,read and understand electrical schematics and diagrams,task,task (model),Must be able to read and understand electrical schematics and diagrams.,responsibilities,required,exact
+3902337849,Industrial Maintenance Technician,work with voltages ranging from 24 volts to 480 volts,task,task (model),Must be able to work with voltages ranging from 24 volts to 480 volts.,responsibilities,required,exact
+3902337849,Industrial Maintenance Technician,"trouble-shoot, repair, and maintain production equipment",task,task (model),"Must be able to trouble-shoot, repair, and maintain production equipment in a timely manner.",responsibilities,required,exact
+3902337849,Industrial Maintenance Technician,repair and install facilities equipment,task,task (model),"Must be able to repair and install facilities equipment such as HVAC systems, lighting, plumbing, and electrical circuits.",responsibilities,required,exact
+3902337849,Industrial Maintenance Technician,repair mechanical equipment,task,task (model),"Must be able to repair mechanical equipment such as pumps, gearboxes, conveyor systems, chain drive systems, and hydraulic lift tables.",responsibilities,required,exact
+3902337849,Industrial Maintenance Technician,complete work orders,task,task (model),Must be able to complete work orders using Computerized Maintenance Management Systems (CMMS).,responsibilities,required,exact
+3902337849,Industrial Maintenance Technician,Associates degree,requirement,requirement (model),Associates degree in Mechatronics or related field.,preferred,preferred,exact
+3902337849,Industrial Maintenance Technician,3 or more years of related experience,requirement,requirement (model),3 or more years of related experience.,preferred,preferred,exact
+3902337849,Industrial Maintenance Technician,1 - 3 years related experience,requirement,requirement (model),1 - 3 years related experience and/or training; or equivalent combination of education and experience.,requirements,required,exact
+3902337849,Industrial Maintenance Technician,Personal Protective Equipment,requirement,requirement (model),wearing the required Personal Protective Equipment in the proper manner at all times.,requirements,required,exact
+3902337849,Industrial Maintenance Technician,"bend, twist, reach, stoop, kneel or crouch",requirement,requirement (model),Must be able to frequently bend; twist; reach; stoop; kneel or crouch.,requirements,required,exact
+3902337849,Industrial Maintenance Technician,lift 25 pounds/11.5 kilos,requirement,requirement (model),Must be able to lift 25 pounds/11.5 kilos on occasions.,requirements,required,exact
+3902337849,Industrial Maintenance Technician,stand for long periods of time,requirement,requirement (model),Must be able to stand for long periods of time.,requirements,required,exact
+3901673733,Director - Manufacturing,leadership,skill,duplicate,Leadership experience preferred.,preferred,preferred,exact
+3904422347,Quality Technician,testing,task,task (model),Provides accurate and timely test results and assist production with in-process testing.,responsibilities,unspecified,exact
+3904422347,Quality Technician,maintaining quality records,task,task (model),Maintains quality records and procedures.,responsibilities,unspecified,exact
+3904422347,Quality Technician,laboratory testing,task,task (model),Performs standard testing in a lab environment when needed.,responsibilities,unspecified,exact
+3904422347,Quality Technician,calibrations,task,task (model),Maintains records of calibration and repair and perform calibrations on equipment/tools.,responsibilities,unspecified,exact
+3904422347,Quality Technician,High School Diploma,requirement,requirement (model),High School Diploma or equivalent.,requirements,required,exact
+3904422347,Quality Technician,manufacturing environment experience,requirement,requirement (model),1+ Year experience in manufacturing environment.,requirements,required,exact
+3904422347,Quality Technician,Rogers Corporation,other,other (model),Rogers Corporation makes tomorrow's innovations possible.,about,unspecified,exact
+3906227083,Apprentice Instrument Technician I -1st Shift- M-F,high school diploma or equivalent,requirement,requirement (model),High School Diploma or equivalent.,requirements,required,exact
+3906227083,Apprentice Instrument Technician I -1st Shift- M-F,hand metal working experience,requirement,requirement (model),Hand metal working experience.,requirements,required,exact
+3906227083,Apprentice Instrument Technician I -1st Shift- M-F,follow verbal and written manufacturing procedures,task,task (model),Ability to follow verbal and written manufacturing procedures.,requirements,required,exact
+3906227083,Apprentice Instrument Technician I -1st Shift- M-F,authorized to work for any employer in the u.s,requirement,requirement (model),Applicants must be authorized to work for ANY employer in the U.S.,requirements,required,exact
+3903841113,Transducer Technician,"strain gage based transducer theory, operation, construction, testing and measurement",skill,not atomic (more than 6 words),"strain gage based transducer theory, operation, construction, testing and measurement",responsibilities,unspecified,exact
+3903841113,Transducer Technician,Associates degree or 2 yr Vo-Tech certificate or equivalent military training in Electronics/Mechanics/Hydraulics,requirement,requirement (model),Associates degree or 2 yr Vo-Tech certificate or equivalent military training in Electronics/Mechanics/Hydraulics,requirements,required,exact
+3903841113,Transducer Technician,4 yrs assembly or technical experience,requirement,requirement (model),4 yrs assembly or technical experience,requirements,required,exact
+3903841113,Transducer Technician,world travel,requirement,requirement (model),world travel,about,unspecified,exact
+3903841113,Transducer Technician,Manufacture and perform functional tests on standard and custom strain gauge based transducers,task,task (model),Manufacture and perform functional tests on standard and custom strain gauge based transducers,responsibilities,unspecified,exact
+3903841113,Transducer Technician,Maintain manufacturing records and process documentation,task,task (model),Maintain manufacturing records and process documentation,responsibilities,unspecified,exact
+3903841113,Transducer Technician,Build prototypes with limited documentation,task,task (model),Build prototypes with limited documentation,responsibilities,unspecified,exact
+3902359097,Localization Specialist - 173051,Localization Specialist,other,other (model),Contract Localization Specialist role on the team,other,unspecified,exact
+3902359097,Localization Specialist - 173051,48.87-$58.65/hour,other,other (model),Pay Rate: $48.87-$58.65/hour on W2Work Type: Onsite,other,unspecified,exact
+3902359097,Localization Specialist - 173051,"Sunnyvale, CA 94086",other,other (model),"Sunnyvale, CA 94086",other,unspecified,exact
+3902359097,Localization Specialist - 173051,"Plan, scope, execute, and monitor localization projects",task,task (model),"Plan, scope, execute, and monitor localization projects by working with technical writers, information architects, DITA specialists, documentation specialists, e.",responsibilities,unspecified,exact
+3902359097,Localization Specialist - 173051,Lead kickoff and regular meetings,task,task (model),"Lead kickoff and regular meetings with translation suppliers with written communications to prioritize, monitor, and track project status.",responsibilities,unspecified,exact
+3902359097,Localization Specialist - 173051,Manage schedule challenges,task,task (model),"Manage schedule challenges, and queries and mitigate project risks supporting the project timeline.",responsibilities,unspecified,exact
+3902359097,Localization Specialist - 173051,Provide mentorship and training,task,task (model),Provide mentorship and training to peer and team members.,responsibilities,unspecified,exact
+3902359097,Localization Specialist - 173051,Complete documentation control steps,task,task (model),"Complete documentation control steps to release final documentation, including change orders in the document control system.",responsibilities,unspecified,exact
+3902359097,Localization Specialist - 173051,Proofread English source files and translations,task,task (model),Proofread English source files and translations following the style guide and proofreading checklist.,responsibilities,unspecified,exact
+3902359097,Localization Specialist - 173051,bachelor’s degree,requirement,requirement (model),A bachelor’s degree in a related field is preferred.,preferred,preferred,exact
+3902359097,Localization Specialist - 173051,6-8 years of relevant localization experience,requirement,requirement (model),6-8 years of relevant localization experience is required.,requirements,required,exact
+3902359097,Localization Specialist - 173051,written communication,skill,duplicate,Excellent written and verbal communication skills across global and culturally diverse teams are required.,requirements,required,exact
+3902359097,Localization Specialist - 173051,written communication,skill,duplicate,"Demonstrable skills in leadership, communication (written and presentation), and matrix management.",preferred,preferred,exact
+3902359097,Localization Specialist - 173051,equal-opportunity employer,other,other (model),Raise PBC is an equal-opportunity employer encouraging diversity in the workplace.,other,unspecified,exact
+3906098032,Marketing Director,bachelor's degree,requirement,requirement (model),"Bachelor's degree in Marketing, Business, or related field.",requirements,required,exact
+3906098032,Marketing Director,mba,requirement,requirement (model),MBA is a plus.,requirements,preferred,exact
+3906098032,Marketing Director,7+ years of experience in marketing,requirement,requirement (model),"7+ years of experience in marketing, with at least 3 years in a leadership role.",requirements,required,exact
+3894206347,Content Marketing Specialist (Hybrid),2 years of corporate marketing experience,requirement,requirement (model),Minimum of 2 years of experience in corporate marketing,requirements,required,exact
+3894206347,Content Marketing Specialist (Hybrid),"bachelor's degree in business, journalism, English, marketing, communications, advertising, or related field",requirement,requirement (model),"Preferred bachelor’s degree in business, journalism, English, marketing, communications, advertising, or related field.",preferred,preferred,exact
+3905348456,Part time Leasing Professional - Lineage at Willow Creek,One.Site,skill,evidence not found in posting,"(One.Site, Yardi, etc.)",responsibilities,unspecified,no
+3905348456,Part time Leasing Professional - Lineage at Willow Creek,driver's license,requirement,requirement (model),Incumbents must have valid driver’s license,requirements,required,exact
+3886479430,"Senior Manager DTC & Performance Marketing - Cromwell, CT",develop and execute the DTC marketing strategy,task,task (model),Develop and Execute the DTC Marketing Strategy: Lead the development and execution of a comprehensive direct-to-consumer marketing strategy,responsibilities,unspecified,exact
+3886479430,"Senior Manager DTC & Performance Marketing - Cromwell, CT",bachelor's degree,requirement,requirement (model),Bachelor’s degree required,requirements,required,exact
+3886479430,"Senior Manager DTC & Performance Marketing - Cromwell, CT",mba,requirement,requirement (model),MBA preferred,preferred,preferred,exact
+3886479430,"Senior Manager DTC & Performance Marketing - Cromwell, CT",7 years of experience in DTC marketing,requirement,requirement (model),"Minimum 7 years of experience in DTC marketing, performance marketing, and digital marketing roles",requirements,required,exact
+3886479430,"Senior Manager DTC & Performance Marketing - Cromwell, CT",3 years of direct people management experience,requirement,requirement (model),Minimum 3 years of direct people management experience,preferred,preferred,exact
+3902394529,Marketing/Promotions Coordinator,website management,task,task (model),website management,about,unspecified,exact
+3902394529,Marketing/Promotions Coordinator,social media management,task,task (model),social media management,about,unspecified,exact
+3902394529,Marketing/Promotions Coordinator,problem solve,task,task (model),problem solve,responsibilities,unspecified,exact
+3884434396,Operations Research,operations research,skill,job title or company name,training up to two civilian or military analysts in the operations research or defense systems fields,responsibilities,required,exact
+3884434396,Operations Research,us citizen,requirement,requirement (model),Must be a US Citizen.,requirements,required,exact
+3884434396,Operations Research,federal employment suitability,requirement,requirement (model),Must be determined suitable for federal employment.,requirements,required,exact
+3884434396,Operations Research,direct deposit pay program,requirement,requirement (model),Must participate in the direct deposit pay program.,requirements,required,exact
+3884434396,Operations Research,e-verify employment verification check,requirement,requirement (model),successfully pass the E-Verify employment verification check.,requirements,required,exact
+3884434396,Operations Research,security clearance,requirement,requirement (model),obtain and maintain an interim and/or final security clearance,requirements,required,exact
+3884434396,Operations Research,travel,requirement,requirement (model),This position may require travel from normal duty station to CONUS and OCONUS,requirements,required,exact
+3884434396,Operations Research,one year of specialized experience,requirement,requirement (model),demonstrate at least one year of specialized experience at or equivalent to the GS-12 grade level,requirements,required,exact
+3884434396,Operations Research,operations analysis,skill,duplicate,"Providing operations analysis, cost analysis, and strategic resource assessments",requirements,required,exact
+3884434396,Operations Research,operations research degree,requirement,requirement (model),Degree: in operations research,requirements,required,exact
+3905343108,Vice President of Logistics,big and heavy items final mile delivery and ltl consolidation,skill,not atomic (more than 6 words),focus on big and heavy items final mile delivery and LTL consolidation.,responsibilities,required,exact
+3905343108,Vice President of Logistics,10+ years of experience in big and bulky items logistics sales and ltl sales,requirement,requirement (model),"Generally, requires a minimum of 10+ years of experience in big and bulky items logistics sales and LTL sales",requirements,required,exact
+3905343108,Vice President of Logistics,3+ years of experience focus on final mile delivery service,requirement,requirement (model),and 3+ years of experience focus on final mile delivery service.,requirements,required,exact
+3905343108,Vice President of Logistics,"Bachelor's degree in logistics, supply chain management, business administration, or a related field",requirement,requirement (model),"Bachelor's degree in logistics, supply chain management, business administration, or a related field",requirements,required,exact
+3905343108,Vice President of Logistics,Master's degree,requirement,requirement (model),Master's degree preferred.,preferred,preferred,exact
+3905393508,SQES Intern,regulatory compliance documentation,task,task (model),Assist with preparing regulatory compliance documentation.,responsibilities,unspecified,exact
+3905393508,SQES Intern,"collecting safety, quality, and environmental data",task,task (model),"Assist with collecting safety, quality, and environmental data from Matson Navigation, Matson Terminals, and Matson Logistics Warehouse locations.",responsibilities,unspecified,exact
+3905393508,SQES Intern,Schedule and coordinate vessel and shoreside audits,task,task (model),Schedule and coordinate vessel and shoreside audits.,responsibilities,unspecified,exact
+3905393508,SQES Intern,Bachelor’s degree,requirement,requirement (model),Rising Junior or Senior in active pursuit of a Bachelor’s degree.,other,required,exact
+3905393508,SQES Intern,Minimum GPA of 3.0,requirement,requirement (model),Minimum GPA of 3.0 or higher.,other,required,exact
+3905659574,Master Planner (remote),Supplier and Operations scheduling,task,task (model),Supplier and Operations scheduling for areas assigned,responsibilities,unspecified,exact
+3905659574,Master Planner (remote),maintaining appropriate inventory levels,task,task (model),maintaining appropriate inventory levels,responsibilities,unspecified,exact
+3905659574,Master Planner (remote),managing supplier and operations replenishment strategies,task,task (model),managing supplier and operations replenishment strategies,responsibilities,unspecified,exact
+3905659574,Master Planner (remote),tracking performance,task,task (model),tracking performance,responsibilities,unspecified,exact
+3905659574,Master Planner (remote),supplier schedules,task,task (model),Generate in a timely manner supplier schedules,responsibilities,unspecified,exact
+3905659574,Master Planner (remote),"Monitor, track, and report on supplier compliance",task,task (model),"Monitor, track, and report on supplier compliance to delivery due dates",responsibilities,unspecified,exact
+3905659574,Master Planner (remote),Consignment programs,task,task (model),Manage consignment programs for materials and blanket purchasing agreements,responsibilities,unspecified,exact
+3905659574,Master Planner (remote),Bachelor’s degree,requirement,requirement (model),"Bachelor’s degree in business, supply chain or other relevant fields",requirements,required,exact
+3905659574,Master Planner (remote),COVID-19 vaccine,requirement,requirement (model),vaccination status as it relates to the COVID-19 vaccine,requirements,required,exact
+3905659574,Master Planner (remote),four-year degree,requirement,requirement (model),A four-year degree.,preferred,preferred,exact
+3905659574,Master Planner (remote),APICS Certification in CPIM,requirement,requirement (model),APICS Certification in CPIM.,preferred,preferred,exact
+3905300229,Procurement Agent (Experienced),export control compliance,requirement,requirement (model),The position must meet Export Control compliance requirements,responsibilities,required,exact
+3905300229,Procurement Agent (Experienced),us person,requirement,requirement (model),therefore a “US Person” as defined by 22 C.F.R. 120.15 is required.,responsibilities,required,exact
+3905300229,Procurement Agent (Experienced),bachelor's degree,requirement,requirement (model),Bachelor’s degree or higher.,preferred,preferred,exact
+3905300229,Procurement Agent (Experienced),advanced degree,requirement,requirement (model),"Advanced degree (e.g. Bachelor, Master, etc.) preferred",other,preferred,exact
+3904360893,Revenue Analyst,lead and manage,task,task (model),Lead and manage all elements of the Reservations Department,responsibilities,unspecified,exact
+3904360893,Revenue Analyst,analysis of reservations and booking data,task,task (model),assist in analysis of reservations and booking data,responsibilities,unspecified,exact
+3906072897,Associate Repair,set-up of electronic assemblies,task,task (model),"Responsible for the set-up, calibration, testing, troubleshooting and repair of electronic assemblies",responsibilities,unspecified,exact
+3906072897,Associate Repair,calibration of electronic assemblies,task,task (model),"Responsible for the set-up, calibration, testing, troubleshooting and repair of electronic assemblies",responsibilities,unspecified,exact
+3906072897,Associate Repair,testing of electronic assemblies,task,task (model),"Responsible for the set-up, calibration, testing, troubleshooting and repair of electronic assemblies",responsibilities,unspecified,exact
+3906072897,Associate Repair,troubleshooting of electronic assemblies,task,task (model),"Responsible for the set-up, calibration, testing, troubleshooting and repair of electronic assemblies",responsibilities,unspecified,exact
+3906072897,Associate Repair,repair of electronic assemblies,task,task (model),"Responsible for the set-up, calibration, testing, troubleshooting and repair of electronic assemblies",responsibilities,unspecified,exact
+3906072897,Associate Repair,collect and summarize test results,task,task (model),Collects and summarizes test results.,responsibilities,unspecified,exact
+3906072897,Associate Repair,High School Diploma,requirement,requirement (model),High School Diploma or equivalent.,requirements,required,exact
+3906072897,Associate Repair,0-1 year general experience,requirement,requirement (model),0-1 year general experience.,requirements,required,exact
+3906072897,Associate Repair,1 year functional experience,requirement,requirement (model),1 year functional experience strongly desired.,preferred,preferred,exact
+3904073189,On Campus Internship - Quinnipiac University,serve as a liaison,task,task (model),"Serve as a liaison between the CDW Sales team, your University and Fortune 500 technology partners.",responsibilities,unspecified,exact
+3904073189,On Campus Internship - Quinnipiac University,build and maintain relationships,task,task (model),"Network, build and maintain relationships with our existing customers across various departments on your campus.",responsibilities,unspecified,exact
+3904073189,On Campus Internship - Quinnipiac University,research technology trends,task,task (model),Research technology trends and identify opportunities how CDW can be more strategic on Campus.,responsibilities,unspecified,exact
+3904073189,On Campus Internship - Quinnipiac University,educate existing customers,task,task (model),Educate existing customers on the CDW partnership by highlighting the value and expertise offered to the University.,responsibilities,unspecified,exact
+3904073189,On Campus Internship - Quinnipiac University,sophomore or junior,requirement,requirement (model),Sophomore or Junior enrolled in an undergraduate program at the University indicated in job title.,requirements,required,exact
+3904073189,On Campus Internship - Quinnipiac University,15-25 hours/week,requirement,requirement (model),"Availability to work on campus for 15-25 hours/week within standard business hours, year-round.",requirements,required,exact
+3904073189,On Campus Internship - Quinnipiac University,work authorization,requirement,requirement (model),Must be authorized to work for CDW in the United States,requirements,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,surveillance,task,task (model),Performing surveillance and activities checks.,other,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,activities checks,task,task (model),Performing surveillance and activities checks.,other,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,reviewing assignments and supporting documentation,task,task (model),Reviewing assignments and supporting documentation to determine case objectives and client expectations.,other,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,investigation reports,task,task (model),Preparing and dictating detailed investigation reports.,other,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,driver's license,requirement,requirement (model),Valid driver's license.,requirements,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,private investigator's license,requirement,requirement (model),Required private investigator's license per state law.,requirements,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,auto insurance,requirement,requirement (model),"Minimum Auto Insurance in the amount of $100,000 each person/$300,000 each accident bodily injury/$50,000 property damage.",requirements,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,hd camcorder,requirement,requirement (model),HD Camcorder.,requirements,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,covert camera,requirement,requirement (model),Covert Camera.,requirements,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,laptop,requirement,requirement (model),Laptop (required when traveling).,requirements,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,smartphone,requirement,requirement (model),Smartphone.,requirements,required,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,high school/associates degree,requirement,requirement (model),Preferred High School/Associates Degree.,preferred,preferred,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,personal injury style surveillance experience,requirement,requirement (model),At least one year of personal injury style surveillance experience.,preferred,preferred,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,military background,requirement,requirement (model),Military background.,preferred,preferred,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,surveillance investigator experience,requirement,requirement (model),Experience as a Surveillance Investigator.,preferred,preferred,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,tinted windows,requirement,requirement (model),Tinted windows (recommended).,preferred,preferred,exact
+3901457326,Surveillance Investigator (Part Time) No Experience Needed,tripod monopod,requirement,requirement (model),Tripod Monopod (recommended).,preferred,preferred,exact
+3902752294,Locksmith/Commercial Service Tech,"install commercial alarm, fire, CCTV, and Card Access systems",task,task (model),"Installs commercial alarm, fire, CCTV, and Card Access systems.",responsibilities,required,exact
+3902752294,Locksmith/Commercial Service Tech,system operation and functionality instruction,task,task (model),Performs customer instruction on system operation and functionality.,responsibilities,required,exact
+3902752294,Locksmith/Commercial Service Tech,system testing and signal verification,task,task (model),Performs system testing and signal verification.,responsibilities,required,exact
+3902752294,Locksmith/Commercial Service Tech,maintain truck stock and inventory,task,task (model),Maintains the necessary truck stock/inventory (equipment and tools).,responsibilities,required,exact
+3902752294,Locksmith/Commercial Service Tech,"new system installations, upgrades, and additions",task,task (model),"Performs new system installations, upgrades, and additions.",responsibilities,required,exact
+3902752294,Locksmith/Commercial Service Tech,high school diploma/vocational training,requirement,requirement (model),Minimum of High School Diploma/Vocational Training.,requirements,required,exact
+3902752294,Locksmith/Commercial Service Tech,one or more years of experience,requirement,requirement (model),Must have one or more years of experience.,requirements,required,exact
+3902752294,Locksmith/Commercial Service Tech,reading drawings and pulling wires,task,task (model),Must be able to read drawings and pull wires accordingly.,requirements,required,exact
+3902752294,Locksmith/Commercial Service Tech,valid driver's license,requirement,requirement (model),Must have a valid driver's license,requirements,required,exact
+3902752294,Locksmith/Commercial Service Tech,drug screening,requirement,requirement (model),be able to clear a drug screening.,requirements,required,exact
+3902752294,Locksmith/Commercial Service Tech,product certifications and/or licenses,requirement,requirement (model),"Must obtain and retain any specific product certifications and/or licenses that are required by national, state and local codes.",requirements,required,exact
+3902752294,Locksmith/Commercial Service Tech,"full-time, flexible schedule with on call availability",requirement,requirement (model),"Must be able to work a full-time, flexible schedule with “on call availability”",requirements,required,exact
+3902752294,Locksmith/Commercial Service Tech,travel on short notice,requirement,requirement (model),must be able to travel on short notice.,requirements,required,exact
+3888000715,Part Time - Merchandising Service Associate - Plant Service - Flexible,high school or GED,requirement,requirement (model),Education Level: High School or GED.,preferred,preferred,exact
+3888000715,Part Time - Merchandising Service Associate - Plant Service - Flexible,live nursery experience,requirement,requirement (model),6 Months Live nursery experience or Lowe's sales floor experience,preferred,preferred,exact
+3888000715,Part Time - Merchandising Service Associate - Plant Service - Flexible,Lowe's sales floor experience,requirement,requirement (model),6 Months Live nursery experience or Lowe's sales floor experience,preferred,preferred,exact
+3901982354,Food Manufacturer,positive attitude,requirement,requirement (model),A positive attitude,requirements,required,exact
+3901982354,Food Manufacturer,desire to learn,requirement,requirement (model),a strong desire to learn,requirements,required,exact
+3901982354,Food Manufacturer,physical stamina,requirement,requirement (model),Physical stamina to stand for 10-12 hours,requirements,required,exact
+3901682370,Cook,quality and portion control,task,task (model),Quality and portion control,responsibilities,unspecified,exact
+3901682370,Cook,food preparation,task,task (model),Food preparation,responsibilities,unspecified,exact
+3901682370,Cook,creative food presentation,task,task (model),Creative food presentation,responsibilities,unspecified,exact
+3901682370,Cook,maintaining kitchen,task,task (model),Maintaining kitchen,responsibilities,unspecified,exact
+3901682370,Cook,culinary experience,requirement,requirement (model),At least one years’ prior culinary experience in a quality and high-volume establishment,requirements,required,exact
+3901682370,Cook,food handlers’ certification,requirement,requirement (model),Food handlers’ certification.,preferred,preferred,exact
+3904724373,Retail General Manager,maximize the store’s profitability,task,task (model),Maximize the store’s profitability without compromising the patient/customer experience by setting and exceeding organization’s financial and performance goals.,responsibilities,unspecified,exact
+3904724373,Retail General Manager,engage regularly with the doctor,task,task (model),"Engage regularly with the Doctor to touch base on business needs, associates and patient/customer experience.",responsibilities,unspecified,exact
+3904724373,Retail General Manager,prep and plan business for the day,task,task (model),"Prep and plan business for the day by managing incoming traffic, doctor appointments, and scheduled eyewear services.",responsibilities,unspecified,exact
+3904724373,Retail General Manager,"hire, train, coach, develop and support store associates",task,task (model),"Hire, Train, coach, develop and support store associates to perform in their respective roles with excellence to ensure a flawless patient/customer experience.",responsibilities,unspecified,exact
+3904724373,Retail General Manager,remove obstacles and find resolution,task,task (model),Remove obstacles and find resolution in the patient/customer experience when needed.,responsibilities,unspecified,exact
+3904724373,Retail General Manager,"lead, execute and improve all broad operational activities",task,task (model),"Lead, execute and improve all broad operational activities to meet the store's financial and customer experience goals.",responsibilities,unspecified,exact
+3904724373,Retail General Manager,hs diploma or ged,requirement,requirement (model),HS Diploma or GED required,requirements,required,exact
+3904724373,Retail General Manager,bachelor’s degree,requirement,requirement (model),Bachelor’s degree preferred.,requirements,preferred,exact
+3904724373,Retail General Manager,three years of related experience,requirement,requirement (model),Three (3) or more years of related experience required.,requirements,required,exact
+3904724373,Retail General Manager,optical management experience,requirement,requirement (model),Optical management experience preferred.,requirements,preferred,exact
+3904724373,Retail General Manager,state opticians license,requirement,requirement (model),Licensed GMs must have a current State Opticians License.,requirements,required,exact
+3894267747,$10k Sign -On-EXECUTIVE CHEF ( PROVIDENCE ST JOHNS HOSP) SANTA MONICA CA,kitchen operations,task,task (model),overseeing kitchen operations,responsibilities,required,exact
+3894267747,$10k Sign -On-EXECUTIVE CHEF ( PROVIDENCE ST JOHNS HOSP) SANTA MONICA CA,meal preparation,task,task (model),prepare or direct the preparation of meals,responsibilities,required,exact
+3894267747,$10k Sign -On-EXECUTIVE CHEF ( PROVIDENCE ST JOHNS HOSP) SANTA MONICA CA,menu planning,task,task (model),Plans regular and modified menus,responsibilities,required,exact
+3894267747,$10k Sign -On-EXECUTIVE CHEF ( PROVIDENCE ST JOHNS HOSP) SANTA MONICA CA,food preparation,task,task (model),Trains kitchen staff in food preparation,responsibilities,required,exact
+3894267747,$10k Sign -On-EXECUTIVE CHEF ( PROVIDENCE ST JOHNS HOSP) SANTA MONICA CA,a.s. or equivalent experience,requirement,requirement (model),A.S. or equivalent experience,preferred,preferred,exact
+3894267747,$10k Sign -On-EXECUTIVE CHEF ( PROVIDENCE ST JOHNS HOSP) SANTA MONICA CA,ServSafe certification,requirement,requirement (model),Serv. Safe certified,preferred,preferred,exact
+3905609413,Xfinity Retail Sales Consultant,high school diploma / ged,requirement,requirement (model),High School Diploma / GED.,requirements,required,exact
+3905609413,Xfinity Retail Sales Consultant,2-5 years of experience,requirement,requirement (model),2-5 Years.,requirements,required,exact
+3905609413,Xfinity Retail Sales Consultant,salary is $18.00/hour,other,other (model),Salary is $18.00/hour Base + Targeted Commission.,responsibilities,unspecified,exact
+3905202894,Account Sales Director,driving sales revenue,task,task (model),driving sales revenue and managing relationships with specified customers,about,unspecified,exact
+3905202894,Account Sales Director,managing relationships,task,task (model),managing relationships with specified customers within an assigned geographical region,about,unspecified,exact
+3905202894,Account Sales Director,win new accounts,task,task (model),Win new accounts.,responsibilities,unspecified,exact
+3905202894,Account Sales Director,travel,requirement,requirement (model),Travel to customer locations in support of sales efforts.,responsibilities,required,exact
+3905202894,Account Sales Director,enterprise software and services sales and business development experience,requirement,requirement (model),"7+ years of field‐based, face-to-face enterprise software and services sales and business development experience",preferred,preferred,exact
+3905202894,Account Sales Director,bachelor's degree,requirement,requirement (model),Bachelor's Degree with a technical or business focus preferred.,preferred,preferred,exact
+3905202894,Account Sales Director,equal opportunity employer,other,other (model),We are an equal opportunity employer and value diversity at our company.,other,unspecified,exact
+3905202894,Account Sales Director,fully remote position,other,other (model),Fully remote position.,other,unspecified,exact
+3905202894,Account Sales Director,medical and dental insurance,other,other (model),100% Employee paid medical and dental insurance.,other,unspecified,exact
+3905202894,Account Sales Director,stock options,other,other (model),Stock Options,other,unspecified,exact
+3905202894,Account Sales Director,401k plan,other,other (model),401K Plan.,other,unspecified,exact
+3889771697,Head of Licensing & Business Development,overseeing the licensing of products or services,task,task (model),overseeing the licensing of products or services and developing new business opportunities,responsibilities,unspecified,exact
+3889771697,Head of Licensing & Business Development,developing new business opportunities,task,task (model),overseeing the licensing of products or services and developing new business opportunities.,responsibilities,unspecified,exact
+3889771697,Head of Licensing & Business Development,analyze financial data,task,task (model),"Analyze financial data, assess risks, and forecast revenue projections",responsibilities,unspecified,exact
+3889771697,Head of Licensing & Business Development,bachelor's degree,requirement,requirement (model),Bachelor's degree in a related field.,requirements,required,exact
+3889771697,Head of Licensing & Business Development,master’s degree,requirement,requirement (model),A master’s degree in a related field is preferred.,preferred,preferred,exact
+3889771697,Head of Licensing & Business Development,"10+ years’ experience in licensing, business development, and M&A strategy",requirement,requirement (model),"10+ years’ experience in licensing, business development, and M&A strategy.",requirements,required,exact
+3905330722,"Summer 2024 Internship Sales - Austin, TX",bachelor programs,requirement,requirement (model),Juniors and Seniors currently enrolled in Bachelor programs.,requirements,required,exact
+3904362983,Sales Manager (Part Time) - 24H210,high school degree,requirement,requirement (model),High school degree or GED minimum requirement,requirements,required,exact
+3904362983,Sales Manager (Part Time) - 24H210,GED,requirement,requirement (model),High school degree or GED minimum requirement,requirements,required,exact
+3904362983,Sales Manager (Part Time) - 24H210,associates degree,requirement,requirement (model),Associates degree preferred or equivalent combination of education and experience.,preferred,preferred,exact
+3904362983,Sales Manager (Part Time) - 24H210,retail store management,requirement,requirement (model),Minimum of 1 year in retail store management.,requirements,required,exact
+3904362983,Sales Manager (Part Time) - 24H210,1 year of experience,requirement,requirement (model),Minimum of 1 year in retail store management.,requirements,required,exact
+3904362983,Sales Manager (Part Time) - 24H210,age requirement,requirement,requirement (model),Must be at least 18 years old.,requirements,required,exact
+3904362983,Sales Manager (Part Time) - 24H210,lift 40 pounds,requirement,requirement (model),Ability to lift 40 pounds on a regular basis.,requirements,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,compile/process data,task,task (model),Compile/process data,responsibilities,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,prepare summary tables,task,task (model),Prepare summary tables,responsibilities,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,peer review raw data,task,task (model),Peer review raw data,responsibilities,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,order reagents,task,task (model),Order reagents,responsibilities,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,PCR assay development and validation,task,task (model),Participate in PCR assay development and validation,responsibilities,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,run assays independently,task,task (model),Run assays independently,responsibilities,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,prepare buffers,task,task (model),Prepare buffers,responsibilities,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,molecular biology,requirement,requirement (model),"Bachelor's degree in molecular biology, biochemistry, immunology, biotechnology, or related field",requirements,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,biochemistry,requirement,requirement (model),"Bachelor's degree in molecular biology, biochemistry, immunology, biotechnology, or related field",requirements,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,immunology,requirement,requirement (model),"Bachelor's degree in molecular biology, biochemistry, immunology, biotechnology, or related field",requirements,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,biotechnology,requirement,requirement (model),"Bachelor's degree in molecular biology, biochemistry, immunology, biotechnology, or related field",requirements,required,exact
+3904506173,Analyst II/III - Cell & Gene Therapy,scientific laboratory experience,requirement,requirement (model),more than two (2) years' experience in a scientific laboratory environment,requirements,required,exact
+3884941283,Laboratory Director,imaging mass spectrometry,skill,duplicate,imaging mass spectrometry,preferred,preferred,exact
+3884941283,Laboratory Director,LC/MS,skill,duplicate,LC/MS,preferred,preferred,exact
+3884941283,Laboratory Director,oversee day to day operation,task,task (model),oversee day to day operation of the NMR and Drug Metabolism Core,responsibilities,unspecified,exact
+3884941283,Laboratory Director,Bachelor's degree,requirement,requirement (model),Bachelor's degree in a Basic Science or a related field.,requirements,required,exact
+3884941283,Laboratory Director,Five years of relevant experience,requirement,requirement (model),Five years of relevant experience.,requirements,required,exact
+3884941283,Laboratory Director,Ph.D,requirement,requirement (model),"Ph. D. in chemistry, biochemistry, or a related discipline.",preferred,preferred,exact
+3884941283,Laboratory Director,Five years of work related research experience,requirement,requirement (model),Five years of work related research experience after their terminal degree training.,preferred,preferred,exact
+3901676070,Applications Lab Associate I,Execution of designed NGS library preparation and target enrichment experiments,task,task (model),Execution of designed NGS library preparation and target enrichment experiments,responsibilities,required,exact
+3901676070,Applications Lab Associate I,Daily use of traditional molecular biology processes and techniques,task,task (model),Daily use of traditional molecular biology processes and techniques,responsibilities,required,exact
+3901676070,Applications Lab Associate I,Track multiple projects and samples,task,task (model),Track multiple projects and samples,responsibilities,required,exact
+3901676070,Applications Lab Associate I,documentation,task,task (model),"maintain thorough, accurate and detailed, documentation of all work produced including problems and deviations",responsibilities,required,exact
+3901676070,Applications Lab Associate I,"Bachelors/ Associates degree in biology, chemistry, biochemistry",requirement,requirement (model),"Bachelors/ Associates degree in biology, chemistry, biochemistry.",requirements,required,exact
+3901951595,Research and Development Intern,Product Performance Testing and Analysis,task,task (model),Product Performance Testing and Analysis.,responsibilities,unspecified,exact
+3901951595,Research and Development Intern,product quality,requirement,requirement (model),Various tests that ensure product quality based on customer requirements and specifications.,responsibilities,unspecified,exact
+3901951595,Research and Development Intern,Product Optimization,task,task (model),Product Optimization.,responsibilities,unspecified,exact
+3901951595,Research and Development Intern,Gather data and interpret results,task,task (model),Gather data and interpret results and work with internal team to make recommendations.,responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,conduct experiments,task,task (model),"Conduct experiments, maintain records.",responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,maintain records,task,task (model),"Conduct experiments, maintain records.",responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,assist in monitoring mouse colonies' health,task,task (model),Assist in monitoring mouse colonies' health.,responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,stay updated with new procedures from literature,task,task (model),Stay updated with new procedures from literature.,responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,contribute to research publications,task,task (model),Contribute to research publications.,responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,lab maintenance,task,task (model),Help with lab maintenance and stock management.,responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,stock management,task,task (model),Help with lab maintenance and stock management.,responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,assist in training new lab personnel,task,task (model),Assist in training new lab personnel.,responsibilities,unspecified,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,bachelor’s degree in immunology,requirement,requirement (model),"Bachelor’s degree in Immunology, Cell, Molecular biology or related field",requirements,required,exact
+3900959653,Research Associate II - Hematology-Oncology and Immunology,research experience,requirement,requirement (model),"2 years of post-degree research experience, or 1 year with a Master’s degree.",requirements,required,exact
+3903811750,Systems Administrator,troubleshooting computer and telephone communication networks,task,task (model),troubleshooting the computer and telephone communication networks,other,unspecified,exact
+3903811750,Systems Administrator,network resources,task,task (model),Allocate network resources.,responsibilities,unspecified,exact
+3903811750,Systems Administrator,emergency systems,task,task (model),Develop and install emergency systems to back up the main network server.,responsibilities,unspecified,exact
+3903811750,Systems Administrator,network facilities,task,task (model),"Maintain network facilities including PCs, phone system, printers, file servers.",responsibilities,unspecified,exact
+3903811750,Systems Administrator,network maps,task,task (model),Maintain network maps of all sites.,responsibilities,unspecified,exact
+3903811750,Systems Administrator,user access and functions,task,task (model),Control user access and functions.,responsibilities,unspecified,exact
+3903811750,Systems Administrator,stored information security,task,task (model),Ensure security of stored information.,responsibilities,unspecified,exact
+3903811750,Systems Administrator,hardware and software,task,task (model),Assists in the installation of new hardware and software.,responsibilities,unspecified,exact
+3903811750,Systems Administrator,employee usage and adherence monitoring,task,task (model),Monitors employee usage and adherence to company policy.,responsibilities,unspecified,exact
+3903811750,Systems Administrator,equipment repairs,task,task (model),Perform minor equipment repairs.,responsibilities,unspecified,exact
+3903811750,Systems Administrator,Computer Science,requirement,requirement (model),Undergraduate Degree in Computer Science,requirements,required,exact
+3903811750,Systems Administrator,Network certification,requirement,requirement (model),Network certification,preferred,preferred,exact
+3903811750,Systems Administrator,IT experience,requirement,requirement (model),10 or more years of IT experience,requirements,required,exact
+3903811750,Systems Administrator,computer and related electronic data processing equipment operation,skill,not atomic (more than 6 words),Considerable knowledge of the operation and care of computer and related electronic data processing equipment.,requirements,required,exact
+3903811750,Systems Administrator,overtime,requirement,requirement (model),Able to work overtime as needed.,requirements,required,exact
+3903811750,Systems Administrator,work in a fast-paced environment,requirement,requirement (model),Ability to work in a fast-paced environment.,requirements,required,exact
+3903811750,Systems Administrator,Systems Administrator,other,other (model),Job Title: Systems Administrator.,other,unspecified,exact
+3903811750,Systems Administrator,"New York, NY",other,other (model),"Location: New York, NY.",other,unspecified,exact
+3903811750,Systems Administrator,Base salary,other,other (model),"Base salary anticipated to be $85-95k, plus discretionary bonus and outstanding benefits.",other,unspecified,exact
+3903811750,Systems Administrator,Alger,other,other (model),"Working at Alger: Alger is an entrepreneurial, privately owned firm",about,unspecified,exact
+3903811750,Systems Administrator,Equal Opportunity Employer,other,other (model),Alger is proud to be an E-Verify & Equal Opportunity Employer.,other,unspecified,exact
+3903811750,Systems Administrator,www.alger.com,other,other (model),Website: www.alger.com.,other,unspecified,exact
+3905303578,2024 IT Summer Internship Program,no sponsorship for this program,requirement,requirement (model),No sponsorship for this program.,other,required,exact
+3905303578,2024 IT Summer Internship Program,"located in Kansas City, MO",other,other (model),"located in Kansas City, MO.",other,required,exact
+3905303578,2024 IT Summer Internship Program,relocation and housing are not provided,other,other (model),Relocation and housing are not provided for this position.,other,unspecified,exact
+3905303578,2024 IT Summer Internship Program,paid internship program,other,other (model),This will be a Paid Internship Program.,other,unspecified,exact
+3905303578,2024 IT Summer Internship Program,"maintaining hardware, software, and other systems",task,task (model),"Support the IT team in maintaining hardware, software, and other systems.",responsibilities,unspecified,exact
+3905303578,2024 IT Summer Internship Program,contribute to 2024 IT projects and goals,task,task (model),Contribute to 2024 IT projects and goals,responsibilities,unspecified,exact
+3905303578,2024 IT Summer Internship Program,"develop processes, tools, and templates",task,task (model),"Develop processes, tools, and templates",responsibilities,unspecified,exact
+3905303578,2024 IT Summer Internship Program,conduct basic research and data collection,task,task (model),Conduct basic research and data collection,responsibilities,unspecified,exact
+3905303578,2024 IT Summer Internship Program,"maintain records, notes, and files",task,task (model),"Maintain records, notes, and files related to specific projects",responsibilities,unspecified,exact
+3905303578,2024 IT Summer Internship Program,develop presentation materials and reports,task,task (model),Assist in the development of presentation materials and reports,responsibilities,unspecified,exact
+3905303578,2024 IT Summer Internship Program,"communicate, plan and execute ideas & projects",task,task (model),"Communicate, plan and execute ideas & projects",responsibilities,unspecified,exact
+3905303578,2024 IT Summer Internship Program,resolve problems,task,task (model),Help resolve problems,responsibilities,unspecified,exact
+3905303578,2024 IT Summer Internship Program,computer science,requirement,requirement (model),"Computer Science, Information Technology, Mathematics, or Management Information System, etc.",requirements,required,exact
+3905303578,2024 IT Summer Internship Program,information technology,requirement,requirement (model),"Computer Science, Information Technology, Mathematics, or Management Information System, etc.",requirements,required,exact
+3905303578,2024 IT Summer Internship Program,mathematics,requirement,requirement (model),"Computer Science, Information Technology, Mathematics, or Management Information System, etc.",requirements,required,exact
+3905303578,2024 IT Summer Internship Program,management information system,requirement,requirement (model),"Computer Science, Information Technology, Mathematics, or Management Information System, etc.",requirements,required,exact
+3905303578,2024 IT Summer Internship Program,work authorization,requirement,requirement (model),Legally able to work in the United States.,requirements,required,exact
+3906247727,Lead Java Engineer (Hybrid),15-19 years of experience,requirement,requirement (model),15-19 years of experience,about,required,exact
+3901344575,Linux Network and Systems Administrator || C2H,bachelor’s degree in computer science,requirement,requirement (model),Bachelor’s degree in computer science,requirements,required,exact

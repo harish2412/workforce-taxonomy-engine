@@ -74,7 +74,7 @@ def test_process_keeps_only_grounded_skills():
     ]
     kept, rej = G.process(items, POST, "test-model")
     names = [k["statement"] for k in kept]
-    assert names == ["Microsoft Excel", "QuickBooks", "gaap", "accounts payable", "written communication",
+    assert names == ["Microsoft Excel", "QuickBooks", "GAAP", "accounts payable", "written communication",
                      "verbal communication"], names
     reasons = {r["item"]: r["reason"] for r in rej}
     assert reasons["prepare monthly reports"] == "task (model)"
@@ -91,6 +91,34 @@ def test_process_keeps_only_grounded_skills():
     assert all(k["kind"] == "skill" and k["method"] == "llm" for k in kept)
     assert [k["statement_id"] for k in kept][:2] == ["GEM_T1_001", "GEM_T1_002"]
     assert set(kept[0]) >= set(G.COLUMNS)
+
+
+def test_certifications_by_variant():
+    assert G.rule_check("cpr certification", POST.title, POST.company_name).startswith("requirement")
+    assert G.rule_check("cpr certification", POST.title, POST.company_name, keep_certifications=True) is None
+    assert G.rule_check("driver's license", POST.title, POST.company_name, keep_certifications=True).startswith("requirement")
+    kept, rej = G.process([item("CPR", ev="current CPR certification", cat="certification")],
+                          SimpleNamespace(**{**POST.__dict__, "description": POST.description + " Current CPR certification."}),
+                          "m", "v3")
+    assert [k["statement"] for k in kept] == ["CPR"] and kept[0]["variant"] == "v3"
+
+
+def test_sprint2_variant_is_faithful():
+    prompt = G.build_prompt("T", "Some description", "sprint2")
+    assert prompt.endswith("\nSome description") and "{" not in prompt.split("Job description:")[-1]
+    kept, rej = G.process([{"item": "Customer service", "type": "skill", "evidence": "Customer service"},
+                           {"item": "Bachelor's degree", "type": "skill", "evidence": "Bachelor's degree"}],
+                          POST, "m", "sprint2")
+    assert [k["statement"] for k in kept] == ["Customer service", "Bachelor's degree"] and not rej
+
+
+def test_brand_case():
+    assert G.brand_case("drchrono", "Accuracy in DrChrono Appointments") == "DrChrono"
+    assert G.brand_case("sql", "Strong SQL skills") == "SQL"
+    assert G.brand_case("quickbooks", "using QuickBooks Online") == "QuickBooks"
+    assert G.brand_case("customer service", "Customer Service skills") == "customer service"
+    assert G.brand_case("conflict resolution", "CONFLICT RESOLUTION AND MORE") == "conflict resolution"
+    assert G.brand_case("excel", "no match here") == "excel"
 
 
 def test_parse_json_salvage_and_errors():
@@ -141,7 +169,7 @@ def test_retry_on_unparseable_then_success():
             return {"items": [item("gaap", ev="knowledge of GAAP")]}
 
     kept, rej = G.extract_one(Fake(), POST)
-    assert len(calls) == 2 and [k["statement"] for k in kept] == ["gaap"]
+    assert len(calls) == 2 and [k["statement"] for k in kept] == ["GAAP"]
 
 
 if __name__ == "__main__":

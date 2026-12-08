@@ -1,0 +1,491 @@
+method,job_id,precision,recall
+Rule + NLP v2.1,3869490625,0.303,0.722
+Rule + NLP v2.1,3884434396,0.083,0.12
+Rule + NLP v2.1,3884438736,0.222,0.208
+Rule + NLP v2.1,3884440818,0.31,0.452
+Rule + NLP v2.1,3884804188,0.2,0.5
+Rule + NLP v2.1,3884941283,0.438,0.56
+Rule + NLP v2.1,3886479430,0.348,0.571
+Rule + NLP v2.1,3886842917,0.365,0.34
+Rule + NLP v2.1,3886879679,0.217,0.333
+Rule + NLP v2.1,3886884354,0.3,0.3
+Rule + NLP v2.1,3886896772,0.297,0.444
+Rule + NLP v2.1,3887886129,0.333,0.364
+Rule + NLP v2.1,3887911346,0.462,0.5
+Rule + NLP v2.1,3888000715,0.133,0.172
+Rule + NLP v2.1,3888034306,0.29,0.395
+Rule + NLP v2.1,3889157118,0.083,0.286
+Rule + NLP v2.1,3889702666,0.0,0.0
+Rule + NLP v2.1,3889705352,0.286,0.462
+Rule + NLP v2.1,3889771697,0.517,0.636
+Rule + NLP v2.1,3889776346,0.545,0.5
+Rule + NLP v2.1,3891076576,0.435,0.741
+Rule + NLP v2.1,3894206347,0.417,0.52
+Rule + NLP v2.1,3894267747,0.355,0.542
+Rule + NLP v2.1,3894275438,0.5,0.25
+Rule + NLP v2.1,3894891035,0.486,0.696
+Rule + NLP v2.1,3894941639,0.211,0.341
+Rule + NLP v2.1,3895524597,0.429,0.5
+Rule + NLP v2.1,3900959653,0.286,0.545
+Rule + NLP v2.1,3900985013,0.667,0.375
+Rule + NLP v2.1,3901344575,0.647,0.489
+Rule + NLP v2.1,3901354164,0.444,0.5
+Rule + NLP v2.1,3901395381,0.553,0.564
+Rule + NLP v2.1,3901457326,0.286,0.533
+Rule + NLP v2.1,3901673733,0.367,0.422
+Rule + NLP v2.1,3901676070,0.45,0.381
+Rule + NLP v2.1,3901682370,0.273,0.214
+Rule + NLP v2.1,3901938989,0.522,0.579
+Rule + NLP v2.1,3901942382,0.133,0.143
+Rule + NLP v2.1,3901948172,0.302,0.405
+Rule + NLP v2.1,3901951595,0.6,0.25
+Rule + NLP v2.1,3901963570,0.091,0.182
+Rule + NLP v2.1,3901967299,0.582,0.7
+Rule + NLP v2.1,3901982354,0.154,0.4
+Rule + NLP v2.1,3902337849,0.136,0.129
+Rule + NLP v2.1,3902349101,0.5,0.444
+Rule + NLP v2.1,3902359097,0.75,0.406
+Rule + NLP v2.1,3902394529,0.156,0.231
+Rule + NLP v2.1,3902750166,0.461,0.804
+Rule + NLP v2.1,3902752294,0.324,0.611
+Rule + NLP v2.1,3902838981,0.188,0.3
+Rule + NLP v2.1,3902839612,0.227,0.229
+Rule + NLP v2.1,3902867373,0.373,0.543
+Rule + NLP v2.1,3903469480,0.7,0.5
+Rule + NLP v2.1,3903478606,0.5,0.5
+Rule + NLP v2.1,3903499891,0.206,0.269
+Rule + NLP v2.1,3903809546,0.278,0.429
+Rule + NLP v2.1,3903811750,0.162,0.316
+Rule + NLP v2.1,3903813732,0.529,0.708
+Rule + NLP v2.1,3903841113,0.333,0.214
+Rule + NLP v2.1,3903846411,0.267,0.5
+Rule + NLP v2.1,3904073189,0.273,0.6
+Rule + NLP v2.1,3904360893,0.533,0.444
+Rule + NLP v2.1,3904362983,0.216,0.346
+Rule + NLP v2.1,3904422347,0.122,0.375
+Rule + NLP v2.1,3904506173,0.261,0.444
+Rule + NLP v2.1,3904724373,0.286,0.176
+Rule + NLP v2.1,3904955722,0.615,0.625
+Rule + NLP v2.1,3905202894,0.255,0.343
+Rule + NLP v2.1,3905240463,0.5,0.714
+Rule + NLP v2.1,3905250230,0.2,0.2
+Rule + NLP v2.1,3905252113,0.472,0.692
+Rule + NLP v2.1,3905290996,0.079,0.25
+Rule + NLP v2.1,3905292579,0.357,0.175
+Rule + NLP v2.1,3905293739,0.338,0.513
+Rule + NLP v2.1,3905297671,0.258,0.469
+Rule + NLP v2.1,3905300229,0.357,0.652
+Rule + NLP v2.1,3905303578,0.267,0.238
+Rule + NLP v2.1,3905330722,0.333,0.235
+Rule + NLP v2.1,3905337176,0.378,0.387
+Rule + NLP v2.1,3905337462,0.353,0.444
+Rule + NLP v2.1,3905342386,0.444,0.533
+Rule + NLP v2.1,3905343108,0.452,0.655
+Rule + NLP v2.1,3905348456,0.143,0.158
+Rule + NLP v2.1,3905392898,0.407,0.512
+Rule + NLP v2.1,3905393508,0.438,0.5
+Rule + NLP v2.1,3905609413,0.038,0.091
+Rule + NLP v2.1,3905615068,0.273,0.265
+Rule + NLP v2.1,3905659574,0.308,0.407
+Rule + NLP v2.1,3905819529,0.333,0.474
+Rule + NLP v2.1,3905850557,0.333,0.435
+Rule + NLP v2.1,3906072897,0.053,0.167
+Rule + NLP v2.1,3906080227,0.038,0.2
+Rule + NLP v2.1,3906098032,0.36,0.667
+Rule + NLP v2.1,3906227083,0.316,0.462
+Rule + NLP v2.1,3906230993,0.269,0.533
+Rule + NLP v2.1,3906247727,0.25,0.385
+Rule + NLP v2.1,3906254881,0.238,0.238
+Rule + NLP v2.1,3906264116,0.516,0.483
+"Gemini Flash-Lite, Sprint 2 prompt",3869490625,0.889,0.5
+"Gemini Flash-Lite, Sprint 2 prompt",3884434396,0.444,0.2
+"Gemini Flash-Lite, Sprint 2 prompt",3884438736,0.429,0.458
+"Gemini Flash-Lite, Sprint 2 prompt",3884440818,0.64,0.452
+"Gemini Flash-Lite, Sprint 2 prompt",3884804188,0.0,0.0
+"Gemini Flash-Lite, Sprint 2 prompt",3884941283,0.615,0.68
+"Gemini Flash-Lite, Sprint 2 prompt",3886479430,0.667,0.286
+"Gemini Flash-Lite, Sprint 2 prompt",3886842917,0.75,0.415
+"Gemini Flash-Lite, Sprint 2 prompt",3886879679,1.0,0.333
+"Gemini Flash-Lite, Sprint 2 prompt",3886884354,0.786,0.6
+"Gemini Flash-Lite, Sprint 2 prompt",3886896772,0.636,0.333
+"Gemini Flash-Lite, Sprint 2 prompt",3887886129,0.526,1.0
+"Gemini Flash-Lite, Sprint 2 prompt",3887911346,0.647,0.611
+"Gemini Flash-Lite, Sprint 2 prompt",3888000715,0.286,0.31
+"Gemini Flash-Lite, Sprint 2 prompt",3888034306,0.8,0.465
+"Gemini Flash-Lite, Sprint 2 prompt",3889157118,0.333,0.214
+"Gemini Flash-Lite, Sprint 2 prompt",3889702666,0.5,0.5
+"Gemini Flash-Lite, Sprint 2 prompt",3889705352,0.8,0.615
+"Gemini Flash-Lite, Sprint 2 prompt",3889771697,0.778,0.682
+"Gemini Flash-Lite, Sprint 2 prompt",3889776346,0.893,0.658
+"Gemini Flash-Lite, Sprint 2 prompt",3891076576,0.8,0.815
+"Gemini Flash-Lite, Sprint 2 prompt",3894206347,0.867,0.6
+"Gemini Flash-Lite, Sprint 2 prompt",3894267747,0.667,0.542
+"Gemini Flash-Lite, Sprint 2 prompt",3894275438,0.571,0.5
+"Gemini Flash-Lite, Sprint 2 prompt",3894891035,0.917,0.609
+"Gemini Flash-Lite, Sprint 2 prompt",3894941639,0.714,0.341
+"Gemini Flash-Lite, Sprint 2 prompt",3895524597,0.429,0.167
+"Gemini Flash-Lite, Sprint 2 prompt",3900959653,0.643,0.818
+"Gemini Flash-Lite, Sprint 2 prompt",3900985013,0.727,1.0
+"Gemini Flash-Lite, Sprint 2 prompt",3901344575,0.737,0.638
+"Gemini Flash-Lite, Sprint 2 prompt",3901354164,0.636,0.477
+"Gemini Flash-Lite, Sprint 2 prompt",3901395381,0.882,0.41
+"Gemini Flash-Lite, Sprint 2 prompt",3901457326,0.667,0.733
+"Gemini Flash-Lite, Sprint 2 prompt",3901673733,0.913,0.467
+"Gemini Flash-Lite, Sprint 2 prompt",3901676070,0.765,0.667
+"Gemini Flash-Lite, Sprint 2 prompt",3901682370,0.692,0.714
+"Gemini Flash-Lite, Sprint 2 prompt",3901938989,0.857,0.737
+"Gemini Flash-Lite, Sprint 2 prompt",3901942382,0.444,0.286
+"Gemini Flash-Lite, Sprint 2 prompt",3901948172,0.686,0.619
+"Gemini Flash-Lite, Sprint 2 prompt",3901951595,0.286,0.25
+"Gemini Flash-Lite, Sprint 2 prompt",3901963570,0.5,0.364
+"Gemini Flash-Lite, Sprint 2 prompt",3901967299,0.857,0.725
+"Gemini Flash-Lite, Sprint 2 prompt",3901982354,0.667,0.4
+"Gemini Flash-Lite, Sprint 2 prompt",3902337849,0.875,0.742
+"Gemini Flash-Lite, Sprint 2 prompt",3902349101,0.6,0.63
+"Gemini Flash-Lite, Sprint 2 prompt",3902359097,0.786,0.406
+"Gemini Flash-Lite, Sprint 2 prompt",3902394529,0.571,0.564
+"Gemini Flash-Lite, Sprint 2 prompt",3902750166,0.905,0.745
+"Gemini Flash-Lite, Sprint 2 prompt",3902752294,0.643,0.5
+"Gemini Flash-Lite, Sprint 2 prompt",3902838981,0.769,0.6
+"Gemini Flash-Lite, Sprint 2 prompt",3902839612,0.618,0.629
+"Gemini Flash-Lite, Sprint 2 prompt",3902867373,0.767,0.657
+"Gemini Flash-Lite, Sprint 2 prompt",3903469480,0.667,0.429
+"Gemini Flash-Lite, Sprint 2 prompt",3903478606,0.875,0.364
+"Gemini Flash-Lite, Sprint 2 prompt",3903499891,0.647,0.423
+"Gemini Flash-Lite, Sprint 2 prompt",3903809546,0.8,0.571
+"Gemini Flash-Lite, Sprint 2 prompt",3903811750,0.318,0.421
+"Gemini Flash-Lite, Sprint 2 prompt",3903813732,0.679,0.792
+"Gemini Flash-Lite, Sprint 2 prompt",3903841113,0.737,0.571
+"Gemini Flash-Lite, Sprint 2 prompt",3903846411,0.462,0.176
+"Gemini Flash-Lite, Sprint 2 prompt",3904073189,1.0,0.5
+"Gemini Flash-Lite, Sprint 2 prompt",3904360893,0.846,0.667
+"Gemini Flash-Lite, Sprint 2 prompt",3904362983,0.5,0.308
+"Gemini Flash-Lite, Sprint 2 prompt",3904422347,0.667,0.5
+"Gemini Flash-Lite, Sprint 2 prompt",3904506173,0.667,0.63
+"Gemini Flash-Lite, Sprint 2 prompt",3904724373,0.5,0.235
+"Gemini Flash-Lite, Sprint 2 prompt",3904955722,0.857,0.792
+"Gemini Flash-Lite, Sprint 2 prompt",3905202894,0.81,0.514
+"Gemini Flash-Lite, Sprint 2 prompt",3905240463,0.778,1.0
+"Gemini Flash-Lite, Sprint 2 prompt",3905250230,0.6,0.8
+"Gemini Flash-Lite, Sprint 2 prompt",3905252113,0.692,0.769
+"Gemini Flash-Lite, Sprint 2 prompt",3905290996,0.312,0.417
+"Gemini Flash-Lite, Sprint 2 prompt",3905292579,0.786,0.275
+"Gemini Flash-Lite, Sprint 2 prompt",3905293739,0.75,0.436
+"Gemini Flash-Lite, Sprint 2 prompt",3905297671,0.818,0.281
+"Gemini Flash-Lite, Sprint 2 prompt",3905300229,1.0,0.696
+"Gemini Flash-Lite, Sprint 2 prompt",3905303578,0.708,0.81
+"Gemini Flash-Lite, Sprint 2 prompt",3905330722,0.786,0.706
+"Gemini Flash-Lite, Sprint 2 prompt",3905337176,0.605,0.742
+"Gemini Flash-Lite, Sprint 2 prompt",3905337462,0.5,0.444
+"Gemini Flash-Lite, Sprint 2 prompt",3905342386,0.6,0.733
+"Gemini Flash-Lite, Sprint 2 prompt",3905343108,0.769,0.69
+"Gemini Flash-Lite, Sprint 2 prompt",3905348456,0.5,0.421
+"Gemini Flash-Lite, Sprint 2 prompt",3905392898,0.7,0.488
+"Gemini Flash-Lite, Sprint 2 prompt",3905393508,0.818,0.562
+"Gemini Flash-Lite, Sprint 2 prompt",3905609413,0.333,0.455
+"Gemini Flash-Lite, Sprint 2 prompt",3905615068,0.778,0.412
+"Gemini Flash-Lite, Sprint 2 prompt",3905659574,0.63,0.667
+"Gemini Flash-Lite, Sprint 2 prompt",3905819529,0.625,0.684
+"Gemini Flash-Lite, Sprint 2 prompt",3905850557,0.692,0.391
+"Gemini Flash-Lite, Sprint 2 prompt",3906072897,0.5,0.5
+"Gemini Flash-Lite, Sprint 2 prompt",3906080227,0.3,1.0
+"Gemini Flash-Lite, Sprint 2 prompt",3906098032,0.6,0.429
+"Gemini Flash-Lite, Sprint 2 prompt",3906227083,0.588,0.769
+"Gemini Flash-Lite, Sprint 2 prompt",3906230993,0.615,0.733
+"Gemini Flash-Lite, Sprint 2 prompt",3906247727,0.667,0.346
+"Gemini Flash-Lite, Sprint 2 prompt",3906254881,0.8,0.571
+"Gemini Flash-Lite, Sprint 2 prompt",3906264116,0.7,0.517
+"Gemini 3.5-flash-lite, skills-only",3869490625,0.889,0.5
+"Gemini 3.5-flash-lite, skills-only",3884434396,0.5,0.24
+"Gemini 3.5-flash-lite, skills-only",3884438736,0.833,0.417
+"Gemini 3.5-flash-lite, skills-only",3884440818,0.625,0.262
+"Gemini 3.5-flash-lite, skills-only",3884804188,1.0,0.25
+"Gemini 3.5-flash-lite, skills-only",3884941283,0.588,0.4
+"Gemini 3.5-flash-lite, skills-only",3886479430,0.667,0.4
+"Gemini 3.5-flash-lite, skills-only",3886842917,0.833,0.17
+"Gemini 3.5-flash-lite, skills-only",3886879679,0.556,0.333
+"Gemini 3.5-flash-lite, skills-only",3886884354,0.667,0.4
+"Gemini 3.5-flash-lite, skills-only",3886896772,0.571,0.185
+"Gemini 3.5-flash-lite, skills-only",3887886129,0.714,0.545
+"Gemini 3.5-flash-lite, skills-only",3887911346,1.0,0.5
+"Gemini 3.5-flash-lite, skills-only",3888000715,0.421,0.241
+"Gemini 3.5-flash-lite, skills-only",3888034306,0.727,0.186
+"Gemini 3.5-flash-lite, skills-only",3889157118,0.571,0.286
+"Gemini 3.5-flash-lite, skills-only",3889702666,0.0,0.0
+"Gemini 3.5-flash-lite, skills-only",3889705352,1.0,0.462
+"Gemini 3.5-flash-lite, skills-only",3889771697,0.917,0.5
+"Gemini 3.5-flash-lite, skills-only",3889776346,0.882,0.395
+"Gemini 3.5-flash-lite, skills-only",3891076576,0.8,0.519
+"Gemini 3.5-flash-lite, skills-only",3894206347,0.824,0.6
+"Gemini 3.5-flash-lite, skills-only",3894267747,0.786,0.5
+"Gemini 3.5-flash-lite, skills-only",3894275438,0.714,0.625
+"Gemini 3.5-flash-lite, skills-only",3894891035,0.923,0.696
+"Gemini 3.5-flash-lite, skills-only",3894941639,0.889,0.22
+"Gemini 3.5-flash-lite, skills-only",3895524597,1.0,0.167
+"Gemini 3.5-flash-lite, skills-only",3900959653,0.833,0.455
+"Gemini 3.5-flash-lite, skills-only",3900985013,0.857,0.75
+"Gemini 3.5-flash-lite, skills-only",3901344575,0.84,0.447
+"Gemini 3.5-flash-lite, skills-only",3901354164,0.7,0.159
+"Gemini 3.5-flash-lite, skills-only",3901395381,0.917,0.615
+"Gemini 3.5-flash-lite, skills-only",3901457326,0.833,0.4
+"Gemini 3.5-flash-lite, skills-only",3901673733,0.929,0.289
+"Gemini 3.5-flash-lite, skills-only",3901676070,0.714,0.476
+"Gemini 3.5-flash-lite, skills-only",3901682370,0.875,0.571
+"Gemini 3.5-flash-lite, skills-only",3901938989,0.917,0.632
+"Gemini 3.5-flash-lite, skills-only",3901942382,0.4,0.143
+"Gemini 3.5-flash-lite, skills-only",3901948172,0.7,0.19
+"Gemini 3.5-flash-lite, skills-only",3901951595,0.5,0.125
+"Gemini 3.5-flash-lite, skills-only",3901963570,0.5,0.182
+"Gemini 3.5-flash-lite, skills-only",3901967299,0.909,0.5
+"Gemini 3.5-flash-lite, skills-only",3901982354,1.0,0.4
+"Gemini 3.5-flash-lite, skills-only",3902337849,0.733,0.484
+"Gemini 3.5-flash-lite, skills-only",3902349101,0.75,0.37
+"Gemini 3.5-flash-lite, skills-only",3902359097,0.909,0.312
+"Gemini 3.5-flash-lite, skills-only",3902394529,0.812,0.333
+"Gemini 3.5-flash-lite, skills-only",3902750166,1.0,0.373
+"Gemini 3.5-flash-lite, skills-only",3902752294,0.667,0.389
+"Gemini 3.5-flash-lite, skills-only",3902838981,0.706,0.6
+"Gemini 3.5-flash-lite, skills-only",3902839612,0.667,0.229
+"Gemini 3.5-flash-lite, skills-only",3902867373,0.95,0.543
+"Gemini 3.5-flash-lite, skills-only",3903469480,0.75,0.357
+"Gemini 3.5-flash-lite, skills-only",3903478606,0.917,0.295
+"Gemini 3.5-flash-lite, skills-only",3903499891,0.857,0.231
+"Gemini 3.5-flash-lite, skills-only",3903809546,0.714,0.357
+"Gemini 3.5-flash-lite, skills-only",3903811750,0.222,0.105
+"Gemini 3.5-flash-lite, skills-only",3903813732,0.941,0.708
+"Gemini 3.5-flash-lite, skills-only",3903841113,0.4,0.071
+"Gemini 3.5-flash-lite, skills-only",3903846411,0.556,0.147
+"Gemini 3.5-flash-lite, skills-only",3904073189,1.0,0.5
+"Gemini 3.5-flash-lite, skills-only",3904360893,0.909,0.556
+"Gemini 3.5-flash-lite, skills-only",3904362983,0.667,0.154
+"Gemini 3.5-flash-lite, skills-only",3904422347,1.0,0.312
+"Gemini 3.5-flash-lite, skills-only",3904506173,0.875,0.481
+"Gemini 3.5-flash-lite, skills-only",3904724373,0.5,0.059
+"Gemini 3.5-flash-lite, skills-only",3904955722,1.0,0.792
+"Gemini 3.5-flash-lite, skills-only",3905202894,0.727,0.229
+"Gemini 3.5-flash-lite, skills-only",3905240463,0.857,0.857
+"Gemini 3.5-flash-lite, skills-only",3905250230,0.6,0.6
+"Gemini 3.5-flash-lite, skills-only",3905252113,0.773,0.615
+"Gemini 3.5-flash-lite, skills-only",3905290996,0.211,0.417
+"Gemini 3.5-flash-lite, skills-only",3905292579,0.8,0.325
+"Gemini 3.5-flash-lite, skills-only",3905293739,0.9,0.231
+"Gemini 3.5-flash-lite, skills-only",3905297671,0.857,0.188
+"Gemini 3.5-flash-lite, skills-only",3905300229,0.929,0.652
+"Gemini 3.5-flash-lite, skills-only",3905303578,0.818,0.476
+"Gemini 3.5-flash-lite, skills-only",3905330722,1.0,0.235
+"Gemini 3.5-flash-lite, skills-only",3905337176,0.846,0.774
+"Gemini 3.5-flash-lite, skills-only",3905337462,0.75,0.333
+"Gemini 3.5-flash-lite, skills-only",3905342386,0.889,0.667
+"Gemini 3.5-flash-lite, skills-only",3905343108,0.929,0.448
+"Gemini 3.5-flash-lite, skills-only",3905348456,0.875,0.368
+"Gemini 3.5-flash-lite, skills-only",3905392898,0.85,0.419
+"Gemini 3.5-flash-lite, skills-only",3905393508,0.667,0.5
+"Gemini 3.5-flash-lite, skills-only",3905609413,0.333,0.364
+"Gemini 3.5-flash-lite, skills-only",3905615068,0.7,0.206
+"Gemini 3.5-flash-lite, skills-only",3905659574,0.9,0.333
+"Gemini 3.5-flash-lite, skills-only",3905819529,0.8,0.211
+"Gemini 3.5-flash-lite, skills-only",3905850557,0.6,0.261
+"Gemini 3.5-flash-lite, skills-only",3906072897,0.333,0.167
+"Gemini 3.5-flash-lite, skills-only",3906080227,0.5,0.2
+"Gemini 3.5-flash-lite, skills-only",3906098032,0.583,0.619
+"Gemini 3.5-flash-lite, skills-only",3906227083,0.333,0.154
+"Gemini 3.5-flash-lite, skills-only",3906230993,1.0,0.733
+"Gemini 3.5-flash-lite, skills-only",3906247727,0.667,0.308
+"Gemini 3.5-flash-lite, skills-only",3906254881,0.667,0.286
+"Gemini 3.5-flash-lite, skills-only",3906264116,0.727,0.552
+"Gemini 3.5-flash-lite, v3",3869490625,0.769,0.611
+"Gemini 3.5-flash-lite, v3",3884434396,0.667,0.28
+"Gemini 3.5-flash-lite, v3",3884438736,0.467,0.5
+"Gemini 3.5-flash-lite, v3",3884440818,0.875,0.31
+"Gemini 3.5-flash-lite, v3",3884804188,0.5,0.5
+"Gemini 3.5-flash-lite, v3",3884941283,0.44,0.44
+"Gemini 3.5-flash-lite, v3",3886479430,0.667,0.286
+"Gemini 3.5-flash-lite, v3",3886842917,0.789,0.358
+"Gemini 3.5-flash-lite, v3",3886879679,0.615,0.533
+"Gemini 3.5-flash-lite, v3",3886884354,0.75,0.45
+"Gemini 3.5-flash-lite, v3",3886896772,0.688,0.444
+"Gemini 3.5-flash-lite, v3",3887886129,0.6,0.818
+"Gemini 3.5-flash-lite, v3",3887911346,0.75,0.667
+"Gemini 3.5-flash-lite, v3",3888000715,0.294,0.31
+"Gemini 3.5-flash-lite, v3",3888034306,0.842,0.395
+"Gemini 3.5-flash-lite, v3",3889157118,0.286,0.286
+"Gemini 3.5-flash-lite, v3",3889702666,0.333,0.5
+"Gemini 3.5-flash-lite, v3",3889705352,0.938,0.577
+"Gemini 3.5-flash-lite, v3",3889771697,0.824,0.636
+"Gemini 3.5-flash-lite, v3",3889776346,0.84,0.553
+"Gemini 3.5-flash-lite, v3",3891076576,0.857,0.815
+"Gemini 3.5-flash-lite, v3",3894206347,0.824,0.64
+"Gemini 3.5-flash-lite, v3",3894267747,0.588,0.792
+"Gemini 3.5-flash-lite, v3",3894275438,0.75,0.75
+"Gemini 3.5-flash-lite, v3",3894891035,0.923,0.696
+"Gemini 3.5-flash-lite, v3",3894941639,0.692,0.244
+"Gemini 3.5-flash-lite, v3",3895524597,0.538,0.583
+"Gemini 3.5-flash-lite, v3",3900959653,0.25,0.273
+"Gemini 3.5-flash-lite, v3",3900985013,0.545,0.75
+"Gemini 3.5-flash-lite, v3",3901344575,0.758,0.532
+"Gemini 3.5-flash-lite, v3",3901354164,0.567,0.386
+"Gemini 3.5-flash-lite, v3",3901395381,0.893,0.692
+"Gemini 3.5-flash-lite, v3",3901457326,0.571,0.8
+"Gemini 3.5-flash-lite, v3",3901673733,0.75,0.533
+"Gemini 3.5-flash-lite, v3",3901676070,0.737,0.667
+"Gemini 3.5-flash-lite, v3",3901682370,0.667,0.786
+"Gemini 3.5-flash-lite, v3",3901938989,0.929,0.842
+"Gemini 3.5-flash-lite, v3",3901942382,0.333,0.286
+"Gemini 3.5-flash-lite, v3",3901948172,0.727,0.405
+"Gemini 3.5-flash-lite, v3",3901951595,0.833,0.625
+"Gemini 3.5-flash-lite, v3",3901963570,0.3,0.273
+"Gemini 3.5-flash-lite, v3",3901967299,0.862,0.65
+"Gemini 3.5-flash-lite, v3",3901982354,0.6,0.6
+"Gemini 3.5-flash-lite, v3",3902337849,0.696,0.516
+"Gemini 3.5-flash-lite, v3",3902349101,0.905,0.667
+"Gemini 3.5-flash-lite, v3",3902359097,0.667,0.562
+"Gemini 3.5-flash-lite, v3",3902394529,0.667,0.385
+"Gemini 3.5-flash-lite, v3",3902750166,0.875,0.843
+"Gemini 3.5-flash-lite, v3",3902752294,0.64,0.722
+"Gemini 3.5-flash-lite, v3",3902838981,0.636,0.7
+"Gemini 3.5-flash-lite, v3",3902839612,0.63,0.486
+"Gemini 3.5-flash-lite, v3",3902867373,0.758,0.686
+"Gemini 3.5-flash-lite, v3",3903469480,0.857,0.5
+"Gemini 3.5-flash-lite, v3",3903478606,0.842,0.386
+"Gemini 3.5-flash-lite, v3",3903499891,0.556,0.385
+"Gemini 3.5-flash-lite, v3",3903809546,0.636,0.5
+"Gemini 3.5-flash-lite, v3",3903811750,0.346,0.474
+"Gemini 3.5-flash-lite, v3",3903813732,0.75,0.667
+"Gemini 3.5-flash-lite, v3",3903841113,0.6,0.429
+"Gemini 3.5-flash-lite, v3",3903846411,0.571,0.382
+"Gemini 3.5-flash-lite, v3",3904073189,0.6,0.6
+"Gemini 3.5-flash-lite, v3",3904360893,0.917,0.778
+"Gemini 3.5-flash-lite, v3",3904362983,0.5,0.308
+"Gemini 3.5-flash-lite, v3",3904422347,0.5,0.562
+"Gemini 3.5-flash-lite, v3",3904506173,0.75,0.741
+"Gemini 3.5-flash-lite, v3",3904724373,0.571,0.235
+"Gemini 3.5-flash-lite, v3",3904955722,0.708,0.708
+"Gemini 3.5-flash-lite, v3",3905202894,0.833,0.543
+"Gemini 3.5-flash-lite, v3",3905240463,0.636,1.0
+"Gemini 3.5-flash-lite, v3",3905250230,0.5,0.8
+"Gemini 3.5-flash-lite, v3",3905252113,0.553,0.769
+"Gemini 3.5-flash-lite, v3",3905290996,0.417,0.417
+"Gemini 3.5-flash-lite, v3",3905292579,0.731,0.5
+"Gemini 3.5-flash-lite, v3",3905293739,0.8,0.385
+"Gemini 3.5-flash-lite, v3",3905297671,0.867,0.375
+"Gemini 3.5-flash-lite, v3",3905300229,0.923,0.609
+"Gemini 3.5-flash-lite, v3",3905303578,0.684,0.667
+"Gemini 3.5-flash-lite, v3",3905330722,1.0,0.353
+"Gemini 3.5-flash-lite, v3",3905337176,0.622,0.903
+"Gemini 3.5-flash-lite, v3",3905337462,0.75,0.667
+"Gemini 3.5-flash-lite, v3",3905342386,0.556,0.8
+"Gemini 3.5-flash-lite, v3",3905343108,0.667,0.655
+"Gemini 3.5-flash-lite, v3",3905348456,0.562,0.421
+"Gemini 3.5-flash-lite, v3",3905392898,0.75,0.419
+"Gemini 3.5-flash-lite, v3",3905393508,0.8,0.875
+"Gemini 3.5-flash-lite, v3",3905609413,0.375,0.455
+"Gemini 3.5-flash-lite, v3",3905615068,0.6,0.353
+"Gemini 3.5-flash-lite, v3",3905659574,0.619,0.481
+"Gemini 3.5-flash-lite, v3",3905819529,0.556,0.263
+"Gemini 3.5-flash-lite, v3",3905850557,0.733,0.478
+"Gemini 3.5-flash-lite, v3",3906072897,0.8,0.5
+"Gemini 3.5-flash-lite, v3",3906080227,0.158,0.4
+"Gemini 3.5-flash-lite, v3",3906098032,0.375,0.143
+"Gemini 3.5-flash-lite, v3",3906227083,0.615,0.615
+"Gemini 3.5-flash-lite, v3",3906230993,0.647,0.8
+"Gemini 3.5-flash-lite, v3",3906247727,0.533,0.654
+"Gemini 3.5-flash-lite, v3",3906254881,0.8,0.381
+"Gemini 3.5-flash-lite, v3",3906264116,0.731,0.655
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3869490625,0.4,0.778
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3884434396,0.156,0.28
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3884438736,0.312,0.625
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3884440818,0.41,0.571
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3884804188,0.143,0.5
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3884941283,0.5,0.8
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3886479430,0.407,0.629
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3886842917,0.487,0.509
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3886879679,0.357,0.533
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3886884354,0.469,0.6
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3886896772,0.375,0.63
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3887886129,0.406,1.0
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3887911346,0.567,0.667
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3888000715,0.2,0.379
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3888034306,0.407,0.581
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3889157118,0.123,0.429
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3889702666,0.1,0.5
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3889705352,0.424,0.654
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3889771697,0.617,0.818
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3889776346,0.695,0.711
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3891076576,0.563,0.889
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3894206347,0.54,0.64
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3894267747,0.469,0.708
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3894275438,0.545,0.625
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3894891035,0.525,0.783
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3894941639,0.29,0.488
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3895524597,0.429,0.5
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3900959653,0.429,0.818
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3900985013,0.688,1.0
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901344575,0.672,0.745
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901354164,0.507,0.705
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901395381,0.655,0.667
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901457326,0.405,0.8
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901673733,0.5,0.667
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901676070,0.562,0.667
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901682370,0.478,0.714
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901938989,0.647,0.737
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901942382,0.25,0.357
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901948172,0.468,0.714
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901951595,0.3,0.25
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901963570,0.2,0.364
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901967299,0.658,0.8
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3901982354,0.267,0.6
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902337849,0.511,0.742
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902349101,0.532,0.815
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902359097,0.759,0.531
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902394529,0.338,0.59
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902750166,0.595,0.882
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902752294,0.412,0.667
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902838981,0.326,0.7
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902839612,0.397,0.657
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3902867373,0.487,0.714
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3903469480,0.684,0.643
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3903478606,0.561,0.568
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3903499891,0.327,0.5
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3903809546,0.464,0.643
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3903811750,0.241,0.579
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3903813732,0.585,0.875
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3903841113,0.525,0.714
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3903846411,0.292,0.529
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3904073189,0.407,0.6
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3904360893,0.652,0.722
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3904362983,0.277,0.538
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3904422347,0.22,0.562
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3904506173,0.423,0.704
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3904724373,0.333,0.353
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3904955722,0.69,0.833
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905202894,0.418,0.571
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905240463,0.667,1.0
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905250230,0.4,0.8
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905252113,0.544,0.808
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905290996,0.132,0.417
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905292579,0.571,0.3
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905293739,0.429,0.641
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905297671,0.342,0.5
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905300229,0.509,0.783
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905303578,0.526,0.81
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905330722,0.591,0.765
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905337176,0.465,0.742
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905337462,0.375,0.444
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905342386,0.515,0.867
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905343108,0.576,0.828
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905348456,0.234,0.474
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905392898,0.506,0.605
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905393508,0.545,0.688
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905609413,0.114,0.455
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905615068,0.44,0.559
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905659574,0.419,0.704
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905819529,0.395,0.789
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3905850557,0.421,0.565
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3906072897,0.16,0.667
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3906080227,0.118,1.0
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3906098032,0.45,0.762
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3906227083,0.444,0.923
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3906230993,0.385,0.8
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3906247727,0.316,0.538
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3906254881,0.457,0.619
+"Union: Gemini Flash-Lite, Sprint 2 prompt + Rule + NLP",3906264116,0.565,0.655

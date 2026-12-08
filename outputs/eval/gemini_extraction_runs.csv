@@ -1,0 +1,5 @@
+timestamp,source,model,postings,failed,kept,rejected,skills_per_posting,rejected_requirement (model),rejected_task (model),rejected_other (model),rejected_duplicate,rejected_not atomic (more than 6 words),rejected_evidence not found in posting,rejected_job title or company name,variant,"rejected_other (pay, benefits, legal text)","rejected_requirement (degree, licence, years, schedule, travel, physical)"
+2026-12-08T02:15:02+00:00,sample,gemini-3.5-flash-lite,1,0,19,0,19.0,,,,,,,,,,
+2026-12-08T02:17:04+00:00,sample,gemini-3.5-flash-lite,1,0,19,0,19.0,,,,,,,,,,
+2026-12-08T02:35:17+00:00,golden,gemini-3.5-flash-lite,100,0,1046,631,10.5,304.0,249.0,40.0,28.0,5.0,3.0,2.0,,,
+2026-12-08T03:57:26+00:00,golden,gemini-3.5-flash-lite,100,0,1778,603,17.8,376.0,44.0,128.0,39.0,3.0,8.0,2.0,v3,2.0,1.0

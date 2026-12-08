@@ -1,0 +1,58 @@
+method,job_family,postings,precision,recall,f1
+"Gemini Flash-Lite, Sprint 2 prompt",Administrative & Office,5,0.692,0.457,0.55
+"Gemini Flash-Lite, Sprint 2 prompt",Customer Service & Support,5,0.696,0.649,0.672
+"Gemini Flash-Lite, Sprint 2 prompt",Data & Analytics,5,0.777,0.507,0.613
+"Gemini Flash-Lite, Sprint 2 prompt",Design & Creative,5,0.844,0.576,0.685
+"Gemini Flash-Lite, Sprint 2 prompt",Education & Training,5,0.654,0.449,0.532
+"Gemini Flash-Lite, Sprint 2 prompt",Engineering (non-software),5,0.719,0.587,0.647
+"Gemini Flash-Lite, Sprint 2 prompt",Finance & Accounting,5,0.582,0.721,0.644
+"Gemini Flash-Lite, Sprint 2 prompt",Healthcare & Clinical,4,0.605,0.442,0.511
+"Gemini Flash-Lite, Sprint 2 prompt",Human Resources & Recruiting,6,0.602,0.615,0.609
+"Gemini Flash-Lite, Sprint 2 prompt",Legal & Compliance,5,0.559,0.429,0.485
+"Gemini Flash-Lite, Sprint 2 prompt",Management & Executive,5,0.612,0.5,0.55
+"Gemini Flash-Lite, Sprint 2 prompt","Manufacturing, Trades & Maintenance",7,0.762,0.591,0.665
+"Gemini Flash-Lite, Sprint 2 prompt",Marketing & Communications,6,0.665,0.451,0.537
+"Gemini Flash-Lite, Sprint 2 prompt","Operations, Logistics & Supply Chain",5,0.732,0.563,0.637
+"Gemini Flash-Lite, Sprint 2 prompt",Other / Unclassified,5,0.731,0.58,0.647
+"Gemini Flash-Lite, Sprint 2 prompt","Retail, Hospitality & Food Service",5,0.562,0.44,0.494
+"Gemini Flash-Lite, Sprint 2 prompt",Sales & Business Development,5,0.641,0.533,0.582
+"Gemini Flash-Lite, Sprint 2 prompt",Science & Research,5,0.595,0.609,0.602
+"Gemini Flash-Lite, Sprint 2 prompt",Software & IT,5,0.622,0.601,0.611
+Rule + NLP v2.1,Administrative & Office,5,0.227,0.279,0.25
+Rule + NLP v2.1,Customer Service & Support,5,0.298,0.5,0.374
+Rule + NLP v2.1,Data & Analytics,5,0.409,0.484,0.444
+Rule + NLP v2.1,Design & Creative,5,0.387,0.527,0.446
+Rule + NLP v2.1,Education & Training,5,0.371,0.356,0.363
+Rule + NLP v2.1,Engineering (non-software),5,0.38,0.467,0.419
+Rule + NLP v2.1,Finance & Accounting,5,0.373,0.429,0.399
+Rule + NLP v2.1,Healthcare & Clinical,4,0.467,0.496,0.481
+Rule + NLP v2.1,Human Resources & Recruiting,6,0.27,0.324,0.295
+Rule + NLP v2.1,Legal & Compliance,5,0.299,0.414,0.347
+Rule + NLP v2.1,Management & Executive,5,0.306,0.407,0.349
+Rule + NLP v2.1,"Manufacturing, Trades & Maintenance",7,0.315,0.4,0.352
+Rule + NLP v2.1,Marketing & Communications,6,0.362,0.426,0.391
+Rule + NLP v2.1,"Operations, Logistics & Supply Chain",5,0.328,0.467,0.385
+Rule + NLP v2.1,Other / Unclassified,5,0.294,0.471,0.362
+Rule + NLP v2.1,"Retail, Hospitality & Food Service",5,0.24,0.301,0.267
+Rule + NLP v2.1,Sales & Business Development,5,0.272,0.33,0.298
+Rule + NLP v2.1,Science & Research,5,0.407,0.436,0.421
+Rule + NLP v2.1,Software & IT,5,0.371,0.427,0.397
+"Gemini Flash-Lite, Sprint 2 prompt",Administrative & Office,5,0.692,0.457,0.55
+"Gemini Flash-Lite, Sprint 2 prompt",Customer Service & Support,5,0.696,0.649,0.672
+"Gemini Flash-Lite, Sprint 2 prompt",Data & Analytics,5,0.777,0.507,0.613
+"Gemini Flash-Lite, Sprint 2 prompt",Design & Creative,5,0.844,0.576,0.685
+"Gemini Flash-Lite, Sprint 2 prompt",Education & Training,5,0.654,0.449,0.532
+"Gemini Flash-Lite, Sprint 2 prompt",Engineering (non-software),5,0.719,0.587,0.647
+"Gemini Flash-Lite, Sprint 2 prompt",Finance & Accounting,5,0.582,0.721,0.644
+"Gemini Flash-Lite, Sprint 2 prompt",Healthcare & Clinical,4,0.605,0.442,0.511
+"Gemini Flash-Lite, Sprint 2 prompt",Human Resources & Recruiting,6,0.602,0.615,0.609
+"Gemini Flash-Lite, Sprint 2 prompt",Legal & Compliance,5,0.559,0.429,0.485
+"Gemini Flash-Lite, Sprint 2 prompt",Management & Executive,5,0.612,0.5,0.55
+"Gemini Flash-Lite, Sprint 2 prompt","Manufacturing, Trades & Maintenance",7,0.762,0.591,0.665
+"Gemini Flash-Lite, Sprint 2 prompt",Marketing & Communications,6,0.665,0.451,0.537
+"Gemini Flash-Lite, Sprint 2 prompt","Operations, Logistics & Supply Chain",5,0.732,0.563,0.637
+"Gemini Flash-Lite, Sprint 2 prompt",Other / Unclassified,5,0.731,0.58,0.647
+"Gemini Flash-Lite, Sprint 2 prompt","Retail, Hospitality & Food Service",5,0.562,0.44,0.494
+"Gemini Flash-Lite, Sprint 2 prompt",Sales & Business Development,5,0.641,0.533,0.582
+"Gemini Flash-Lite, Sprint 2 prompt",Science & Research,5,0.595,0.609,0.602
+"Gemini Flash-Lite, Sprint 2 prompt",Software & IT,5,0.622,0.601,0.611

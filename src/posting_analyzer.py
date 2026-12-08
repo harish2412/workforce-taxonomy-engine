@@ -180,9 +180,10 @@ def live_extract(cfg: dict, title: str, text: str):
 
     from gemini_extraction import COLUMNS, REJECT_COLUMNS, extract_one, llm_from_config
 
+    ex = cfg.get("extraction_llm", {}) or {}
     llm = llm_from_config(cfg)
     post = SimpleNamespace(job_id="live", title=title or "Untitled role", company_name="", description=text)
-    kept, rejected = extract_one(llm, post)
+    kept, rejected = extract_one(llm, post, ex.get("variant", "strict"))
     return pd.DataFrame(kept, columns=COLUMNS), pd.DataFrame(rejected, columns=REJECT_COLUMNS)
 
 

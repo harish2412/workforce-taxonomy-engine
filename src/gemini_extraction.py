@@ -25,6 +25,12 @@ category, grounded, model); every rejected item goes to a *_rejected.csv file wi
     python src/gemini_extraction.py                           # all 400 sample postings (cached, resumable)
     python src/gemini_extraction.py --dry-run --limit 1       # print the prompt, call nothing
     python src/gemini_extraction.py --map-topics              # GPU: place kept skills in skill topics
+    python src/gemini_extraction.py --variant v3 --source golden                  # bake-off candidate
+    python src/gemini_extraction.py --variant v3 --source golden --model <name>   # another model
+    python src/gemini_extraction.py --list-models             # Gemini models this key can use
+
+Golden runs write data/golden_set/extraction_<variant>_<model>.csv (one file per candidate); sample runs write
+data/extracted/skill_statements_gemini.csv, which the app reads.
 
 Model: the extraction_llm block of config.yaml if present, else Gemini 3.5 Flash-Lite (free tier).
 """
@@ -44,19 +50,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from initiative_engine import ROOT, load_config  # noqa: E402
 from llm import LLM, LLMError  # noqa: E402
 
-PROMPT = ROOT / "prompts/skill_extraction_structured.txt"
-OUT = {"sample": ROOT / "data/extracted/skill_statements_gemini.csv",
-       "golden": ROOT / "data/golden_set/gemini_structured_extraction.csv"}
+VARIANTS = {
+    # strict: capabilities only; duties and certifications are left out
+    "strict": {"prompt": ROOT / "prompts/skill_extraction_structured.txt", "keep_certifications": False},
+    # v3: also abilities that duties describe, in skill form, and certifications the worker holds
+    "v3": {"prompt": ROOT / "prompts/skill_extraction_v3.txt", "keep_certifications": True},
+    # sprint2: the Sprint 2 prompt exactly as it was (a plain list of skill names), run in batch; no rules and
+    # no evidence filter, so its results stay comparable with the Sprint 2 run. Evidence is still located.
+    "sprint2": {"prompt": ROOT / "prompts/skill_extraction_prompt.txt", "keep_certifications": True,
+                "faithful": True},
+}
+PROMPT = VARIANTS["strict"]["prompt"]
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+SAMPLE_OUT = ROOT / "data/extracted/skill_statements_gemini.csv"
+GOLDEN_DIR = ROOT / "data/golden_set"
+LEGACY_GOLDEN = GOLDEN_DIR / "gemini_structured_extraction.csv"   # first strict run, kept for comparison
 RUN_LOG = ROOT / "outputs/eval/gemini_extraction_runs.csv"
 COLUMNS = ["statement_id", "job_id", "title", "company_name", "statement", "statement_norm", "method",
            "trigger_type", "trigger", "section", "confidence", "kind", "raw_span", "sentence",
-           "level", "category", "grounded", "model"]
+           "level", "category", "grounded", "model", "variant"]
 REJECT_COLUMNS = ["job_id", "title", "item", "model_type", "reason", "evidence", "section", "level", "grounded"]
 
 TYPES = ["skill", "task", "requirement", "other"]
 SECTIONS = ["requirements", "preferred", "responsibilities", "about", "other"]
 LEVELS = ["required", "preferred", "unspecified"]
-CATEGORIES = ["knowledge", "technique", "tool", "language", "competency", "none"]
+CATEGORIES = ["knowledge", "technique", "tool", "language", "certification", "competency", "none"]
 MAX_WORDS = 6
 MAX_CHARS = 30000  # longest sample posting is about 15,800 characters
 
@@ -75,11 +93,12 @@ SCHEMA = {
 
 REQUIREMENT_RE = re.compile(
     r"\b(degree|bachelor'?s?|master's|masters? degree|mba|ph\.?d|doctorate|diploma|ged|associate'?s degree|"
-    r"\d+\+?\s*(years?|yrs?)|years? of experience|licen[cs]e[ds]?|certificat(e|ion)s?|certified|"
+    r"\d+\+?\s*(years?|yrs?)|years? of experience|licen[cs]e[ds]?|"
     r"clearance|background check|drug (test|screen)|work authori[sz]ation|visa|citizenship|"
     r"shifts?|weekends?|overtime|on[- ]call|willing(ness)? to (travel|relocate)|travel (up to|required|\d+)|"
     r"\d+\s*% travel|relocat\w*|lift(ing)? (up to )?\d+|\d+\s*(lbs?|pounds)|"
     r"standing|valid driver)\b", re.IGNORECASE)
+CERT_RE = re.compile(r"\b(certificat(e|ion)s?|certified)\b", re.IGNORECASE)
 OTHER_RE = re.compile(
     r"\b(salary|wages?|401\(?k\)?|paid time off|pto|vacation days|equal opportunity|eeo|affirmative action|"
     r"employee discount)\b", re.IGNORECASE)
@@ -107,8 +126,19 @@ def load_postings(source: str) -> pd.DataFrame:
     return p[["job_id", "title", "company_name", "description"]]
 
 
+def slug(model: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", model.lower()).strip("-")
+
+
+def output_path(source: str, variant: str, model: str) -> Path:
+    """Sample runs feed the app (one main file); golden runs keep one file per variant and model for the bake-off."""
+    if source == "sample":
+        return SAMPLE_OUT
+    return GOLDEN_DIR / f"extraction_{variant}_{slug(model)}.csv"
+
+
 def llm_from_config(cfg: dict, model: str | None = None, provider: str | None = None) -> LLM:
-    base = {**cfg.get("llm", {}), "provider": "gemini", "model": "gemini-3.5-flash-lite", "temperature": 0,
+    base = {**cfg.get("llm", {}), "provider": "gemini", "model": DEFAULT_MODEL, "temperature": 0,
             "max_tokens": 8192}
     base.update(cfg.get("extraction_llm", {}) or {})
     if provider:
@@ -118,8 +148,11 @@ def llm_from_config(cfg: dict, model: str | None = None, provider: str | None = 
     return LLM(base)
 
 
-def build_prompt(title: str, description: str) -> str:
-    return PROMPT.read_text().format(title=title, description=description[:MAX_CHARS])
+def build_prompt(title: str, description: str, variant: str = "strict") -> str:
+    template = VARIANTS[variant]["prompt"].read_text(encoding="utf-8")
+    if VARIANTS[variant].get("faithful"):  # Sprint 2 script: prompt, a new line, then the description
+        return template + "\n" + description[:MAX_CHARS]
+    return template.format(title=title, description=description[:MAX_CHARS])
 
 
 # ---------------------------------------------------------------- text helpers
@@ -165,14 +198,14 @@ def ground(item: str, evidence: str, text: str):
     return "no", str(evidence), ""
 
 
-def rule_check(item: str, title: str, company: str) -> str | None:
+def rule_check(item: str, title: str, company: str, keep_certifications: bool = False) -> str | None:
     """Reason to reject an item the model called a skill, or None if it passes."""
     words = item.split()
     if not words or len(words) > MAX_WORDS:
         return "not atomic (more than 6 words)" if words else "empty"
     if len(words) > 1 and words[0].lower() in DUTY_VERBS:
         return "task phrasing (starts with a duty verb)"
-    if REQUIREMENT_RE.search(item):
+    if REQUIREMENT_RE.search(item) or (CERT_RE.search(item) and not keep_certifications):
         return "requirement (degree, licence, years, schedule, travel, physical)"
     if OTHER_RE.search(item):
         return "other (pay, benefits, legal text)"
@@ -180,6 +213,21 @@ def rule_check(item: str, title: str, company: str) -> str | None:
     if k and (k == skill_key(title) or k == skill_key(company)):
         return "job title or company name"
     return None
+
+
+def brand_case(item: str, span: str) -> str:
+    """Restore the posting's own spelling of brand-style names the model lower-cased
+    ("drchrono" -> "DrChrono", "sql" -> "SQL"); ordinary words keep the model's lower case."""
+    m = re.search(re.escape(item), span, re.IGNORECASE) if item else None
+    if not m:
+        return item
+    written = m.group(0)
+    if written == item:
+        return item
+    words = written.split()
+    mixed = any(w not in (w.lower(), w.upper(), w.capitalize()) for w in words)   # DrChrono, QuickBooks
+    acronym = len(words) == 1 and written.isupper() and 2 <= len(written) <= 6     # SQL, SAP, GAAP
+    return written if (mixed or acronym) else item
 
 
 def confidence(grounded: str, section: str, level: str) -> str:
@@ -194,8 +242,14 @@ def _clean(v, allowed, default):
     return v if v in allowed else default
 
 
-def call_model(llm: LLM, post) -> list:
-    prompt = build_prompt(post.title, post.description)
+def call_model(llm: LLM, post, variant: str = "strict") -> list:
+    prompt = build_prompt(post.title, post.description, variant)
+    if VARIANTS[variant].get("faithful"):
+        out = llm.complete_json(prompt, tag="extraction_gemini_sprint2",
+                                schema={"type": "ARRAY", "items": {"type": "STRING"}})
+        names = out if isinstance(out, list) else out.get("skills", []) if isinstance(out, dict) else []
+        return [{"item": n, "type": "skill", "evidence": n, "section": "other", "level": "unspecified",
+                 "category": "none"} for n in names if isinstance(n, str)]
     try:
         out = llm.complete_json(prompt, tag="extraction_gemini_skills", schema=SCHEMA)
     except LLMError as e:
@@ -208,7 +262,7 @@ def call_model(llm: LLM, post) -> list:
     return items if isinstance(items, list) else []
 
 
-def process(items: list, post, model_name: str):
+def process(items: list, post, model_name: str, variant: str = "strict"):
     """Apply the evidence check and the rules. Returns (kept rows, rejected rows)."""
     text = str(post.description)
     kept, rejected, seen = [], [], set()
@@ -224,12 +278,14 @@ def process(items: list, post, model_name: str):
         grounded, raw_span, sentence = ground(item, evidence, text)
 
         reason = None
-        if mtype != "skill":
+        if VARIANTS[variant].get("faithful"):
+            reason = None if item else "empty"
+        elif mtype != "skill":
             reason = f"{mtype} (model)"
         elif grounded == "no":
             reason = "evidence not found in posting"
         else:
-            reason = rule_check(item, post.title, post.company_name)
+            reason = rule_check(item, post.title, post.company_name, VARIANTS[variant]["keep_certifications"])
         if reason is None:
             k = skill_key(item)
             if k in seen:
@@ -241,24 +297,25 @@ def process(items: list, post, model_name: str):
                              "reason": reason, "evidence": evidence, "section": section, "level": level,
                              "grounded": grounded})
             continue
+        item = brand_case(item, raw_span)
         kept.append({"job_id": post.job_id, "title": post.title, "company_name": post.company_name,
                      "statement": item, "statement_norm": norm(item), "method": "llm",
                      "trigger_type": level, "trigger": category, "section": section,
                      "confidence": confidence(grounded, section, level), "kind": "skill",
                      "raw_span": raw_span, "sentence": sentence, "level": level,
                      "category": "other" if category == "none" else category,
-                     "grounded": grounded, "model": model_name})
+                     "grounded": grounded, "model": model_name, "variant": variant})
     for i, r in enumerate(kept, 1):
         r["statement_id"] = f"GEM_{post.job_id}_{i:03d}"
     return kept, rejected
 
 
-def extract_one(llm: LLM, post):
-    return process(call_model(llm, post), post, llm.model)
+def extract_one(llm: LLM, post, variant: str = "strict"):
+    return process(call_model(llm, post, variant), post, llm.model, variant)
 
 
-def run(source="sample", limit=None, job_ids=None, sleep=4.5, model=None, provider=None, dry_run=False,
-        show=False):
+def run(source="sample", limit=None, job_ids=None, sleep=None, model=None, provider=None, dry_run=False,
+        show=False, variant="strict"):
     cfg = load_config()
     llm = llm_from_config(cfg, model, provider)
     posts = load_postings(source)
@@ -271,15 +328,17 @@ def run(source="sample", limit=None, job_ids=None, sleep=4.5, model=None, provid
         posts = posts.head(limit)
     if dry_run:
         p = posts.iloc[0]
-        print(build_prompt(p["title"], p["description"]))
+        print(build_prompt(p["title"], p["description"], variant))
         return None
-    print(f"Extracting skills with {llm.provider}/{llm.model}: {len(posts)} postings from '{source}'")
+    if sleep is None:  # free-tier pace: Flash-Lite allows more requests a minute than larger models
+        sleep = 4.5 if "lite" in llm.model else 7.0
+    print(f"Extracting skills ({variant}) with {llm.provider}/{llm.model}: {len(posts)} postings from '{source}'")
 
     kept_all, rej_all, failed = [], [], []
     for n, post in enumerate(posts.itertuples(index=False), 1):
         hits = llm.cache_hits
         try:
-            kept, rej = extract_one(llm, post)
+            kept, rej = extract_one(llm, post, variant)
         except Exception as e:  # one failure never stops the run; successes are cached, so re-run retries
             failed.append(post.job_id)
             print(f"[{n}/{len(posts)}] {post.job_id} FAILED: {str(e)[:150]}")
@@ -299,10 +358,8 @@ def run(source="sample", limit=None, job_ids=None, sleep=4.5, model=None, provid
 
     kept_df = pd.DataFrame(kept_all, columns=COLUMNS)
     rej_df = pd.DataFrame(rej_all, columns=REJECT_COLUMNS)
-    if not job_ids and not limit:  # a full run replaces the files; partial runs never overwrite them
-        out = OUT[source]
-    else:
-        out = OUT[source].with_name(OUT[source].stem + "_partial.csv")
+    full = output_path(source, variant, llm.model)
+    out = full if not job_ids and not limit else full.with_name(full.stem + "_partial.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
     kept_df.to_csv(out, index=False)
     rej_df.to_csv(out.with_name(out.stem + "_rejected.csv"), index=False)
@@ -321,7 +378,7 @@ def run(source="sample", limit=None, job_ids=None, sleep=4.5, model=None, provid
 
     RUN_LOG.parent.mkdir(parents=True, exist_ok=True)
     row = {"timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": source,
-           "model": llm.model, "postings": len(posts), "failed": len(failed), "kept": len(kept_df),
+           "variant": variant, "model": llm.model, "postings": len(posts), "failed": len(failed), "kept": len(kept_df),
            "rejected": len(rej_df),
            "skills_per_posting": round(len(kept_df) / max(kept_df["job_id"].nunique(), 1), 1),
            **{f"rejected_{k}": int(v) for k, v in rej_df["reason"].value_counts().items()}}
@@ -336,7 +393,7 @@ def map_topics(source: str, min_sim: float):
     from initiative_engine import QueryEmbedder
 
     cfg = load_config()
-    path = OUT[source]
+    path = SAMPLE_OUT if source == "sample" else LEGACY_GOLDEN
     df = pd.read_csv(path)
     s = cfg["skills"]
     emb = np.load(ROOT / s["embeddings_npy"], mmap_mode="r")
@@ -364,22 +421,41 @@ def map_topics(source: str, min_sim: float):
     print(f"Placed {int((df['topic'] >= 0).sum()):,} of {len(df):,} skills in a topic (similarity >= {min_sim}) -> {path}")
 
 
+def list_models():
+    """Gemini models this API key can use for generateContent."""
+    import os
+
+    import requests
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / ".env")
+    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                     params={"key": os.environ.get("GEMINI_API_KEY", ""), "pageSize": 200}, timeout=60)
+    r.raise_for_status()
+    for m in r.json().get("models", []):
+        if "generateContent" in m.get("supportedGenerationMethods", []):
+            print(m["name"].removeprefix("models/"))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", choices=["sample", "golden"], default="sample")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--job-ids", nargs="*")
     ap.add_argument("--show", metavar="JOB_ID", nargs="*", help="print kept and left-out items for these postings")
-    ap.add_argument("--sleep", type=float, default=4.5, help="seconds between uncached calls (free-tier pace)")
+    ap.add_argument("--variant", choices=list(VARIANTS), default="strict")
+    ap.add_argument("--sleep", type=float, default=None, help="seconds between uncached calls (default by model)")
+    ap.add_argument("--list-models", action="store_true")
     ap.add_argument("--model")
     ap.add_argument("--provider")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--map-topics", action="store_true")
     ap.add_argument("--min-sim", type=float, default=0.6)
     a = ap.parse_args()
-    if a.map_topics:
+    if a.list_models:
+        list_models()
+    elif a.map_topics:
         map_topics(a.source, a.min_sim)
     elif a.show is not None:
-        run(a.source, None, a.show or None, a.sleep, a.model, a.provider, show=True)
+        run(a.source, None, a.show or None, a.sleep, a.model, a.provider, show=True, variant=a.variant)
     else:
-        run(a.source, a.limit, a.job_ids, a.sleep, a.model, a.provider, a.dry_run)
+        run(a.source, a.limit, a.job_ids, a.sleep, a.model, a.provider, a.dry_run, variant=a.variant)
