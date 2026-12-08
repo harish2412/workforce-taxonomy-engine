@@ -2,7 +2,7 @@
 import streamlit as st
 
 import app_state
-from posting_analyzer import EXTRACTION_STEPS
+from posting_analyzer import EXTRACTION_STEPS, highlight_text, live_extract
 from ui import (INDIGO, SAFFRON, TEAL, badge, card, esc, header, html_block, path_html, pipeline, section,
                 seniority_html, stats_row, tile_head)
 
@@ -70,25 +70,83 @@ with right:
         html_block(card(path_html([domain], col) + rows, col))
 
 with left:
-    include_low = st.toggle("Include low-confidence statements (the pipeline drops these)", value=False)
-    tab_text, tab_table, tab_how = st.tabs(["Posting with skills highlighted", "Every extracted statement",
-                                            "How extraction works"])
+    options_m = ["Rule + NLP"] + (["Gemini", "Compare both"] if pa.has_gemini(job_id) else [])
+    c_m, c_low = st.columns([2, 3])
+    choice = c_m.radio("Extractor", options_m, horizontal=True)
+    include_low = c_low.toggle("Include low-confidence statements (the pipeline drops these)", value=False)
+    if not pa.has_gemini():
+        st.caption("Gemini results appear here after running `python src/gemini_extraction.py`.")
+    method = "gemini" if choice == "Gemini" else "rule"
+    tab_text, tab_table, tab_how, tab_live = st.tabs(["Posting with skills highlighted", "Every extracted statement",
+                                                      "How extraction works", "Try a new posting"])
     with tab_text:
-        html_block('<div class="wte"><div class="legend"><span><mark>high</mark> trigger phrase</span>'
-                   '<span><mark class="medium">medium</mark> noun phrase in requirements</span>'
-                   + ('<span><mark class="low">low</mark> other noun phrase</span>' if include_low else "")
-                   + "</div></div>")
-        html_block(f'<div class="wte posting">{pa.highlighted_description(job_id, include_low)}</div>')
+        if choice == "Compare both":
+            cmp = pa.compare(job_id)
+            cc1, cc2, cc3 = st.columns(3)
+            for col, key, label, color in ((cc1, "both", "Found by both", TEAL),
+                                           (cc2, "rule_only", "Rule + NLP only", INDIGO),
+                                           (cc3, "gemini_only", "Gemini only", SAFFRON)):
+                with col:
+                    html_block(card(f'<div class="label">{label}</div><div class="big">{len(cmp[key])}</div>'
+                                    + "".join(badge(x) for x in cmp[key][:60]), color))
+            st.caption(f"Kept statements: Rule + NLP {cmp['n_rule']}, Gemini {cmp['n_gemini']}. Two statements "
+                       "count as the same skill when their words match closely.")
+        else:
+            legend = ('<span><mark>high</mark> trigger phrase</span><span><mark class="medium">medium</mark> '
+                      'noun phrase in requirements</span>') if method == "rule" else (
+                      '<span><mark>high</mark> exact evidence, required or preferred</span>'
+                      '<span><mark class="medium">medium</mark> evidence found elsewhere</span>')
+            html_block('<div class="wte"><div class="legend">' + legend
+                       + ('<span><mark class="low">low</mark> weaker evidence</span>' if include_low else "")
+                       + "</div></div>")
+            html_block(f'<div class="wte posting">{pa.highlighted_description(job_id, include_low, method)}</div>')
     with tab_table:
-        table = pa.statements(job_id, include_low=include_low)[
-            ["statement", "how_found", "section", "confidence", "skill_topic", "group", "sentence"]]
-        st.dataframe(table, hide_index=True,
+        m = "gemini" if choice == "Gemini" else "rule"
+        table = pa.statements(job_id, include_low=include_low, method=m)
+        cols = ["statement", "how_found", "section", "confidence", "kind", "skill_topic", "group", "sentence"]
+        st.dataframe(table[[c for c in cols if c in table.columns]], hide_index=True,
                      column_config={"statement": "skill statement", "how_found": "found by",
                                     "skill_topic": "skill topic",
                                     "sentence": st.column_config.TextColumn("source sentence", width="large")})
-        st.caption("By method: " + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in stats["by_method"].items())
-                   + ". By section: " + ", ".join(f"{k} {v}" for k, v in stats["by_section"].items()) + ".")
+        if choice == "Compare both":
+            st.caption("Showing Rule + NLP statements; pick Gemini above to see its table.")
     with tab_how:
+        st.markdown("**Rule + NLP v2.1** (no LLM): every skill traces back to a rule.")
         pipeline(EXTRACTION_STEPS, cols=4, color=TEAL)
-        st.caption("Rule + NLP extractor, version 2.1. No LLM is used, so every skill traces back to a rule. "
-                   "On the 100-posting golden set it reached 80.6% precision and 65.7% recall with semantic matching.")
+        st.markdown("**Gemini, skills only** (`src/gemini_extraction.py`): the model labels everything it finds "
+                    "as skill, task, requirement or other, with an exact quote. Only skills are kept; tasks are "
+                    "Section A's and requirements are conditions, not capabilities. Each quote is searched for in "
+                    "the posting, and rules then remove duty phrasing, degrees, years, schedules, pay, the job "
+                    "title and duplicates. Kept: high confidence when quoted from requirements or marked required "
+                    "or preferred, medium otherwise.")
+        st.caption("Rule + NLP on the 100-posting golden set: 80.6% precision and 65.7% recall with semantic "
+                   "matching. Run `python src/compare_extractors.py` for the side-by-side numbers.")
+    with tab_live:
+        st.caption("Paste any job posting. Gemini extracts its skills live; tasks and requirements are left out, "
+                   "and every skill's quote is checked against the text. Needs internet and the API key; no GPU.")
+        live_title = st.text_input("Job title", key="live_title")
+        live_text = st.text_area("Posting text", height=200, key="live_text")
+        if st.button("Extract skills with Gemini", key="live_go") and live_text.strip():
+            try:
+                with st.spinner("Asking Gemini..."):
+                    live, left_out = live_extract(app_state.config(), live_title, live_text)
+            except Exception as e:
+                st.error(f"Gemini call failed: {str(e)[:200]}")
+            else:
+                reasons = left_out["reason"].astype(str)
+                stats_row([(len(live), "skills kept", SAFFRON, "extract"),
+                           (int(reasons.str.startswith("task").sum()), "tasks left out", TEAL, "tasks"),
+                           (int(reasons.str.startswith("requirement").sum()), "requirements left out", INDIGO,
+                            "layers"),
+                           (int((~reasons.str.startswith(("task", "requirement"))).sum()), "other items left out",
+                            INDIGO, "check")])
+                if live.empty:
+                    st.info("No skills found in this text.")
+                else:
+                    html_block('<div class="wte posting">'
+                               + highlight_text(live_text, list(zip(live["raw_span"], live["confidence"]))) + "</div>")
+                    st.dataframe(live[["statement", "category", "level", "section", "confidence", "raw_span"]],
+                                 hide_index=True, column_config={"statement": "skill", "raw_span": "evidence"})
+                if not left_out.empty:
+                    with st.expander(f"Left out ({len(left_out)}): tasks, requirements and anything unverified"):
+                        st.dataframe(left_out[["item", "reason", "evidence"]], hide_index=True)

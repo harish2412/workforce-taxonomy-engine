@@ -20,8 +20,26 @@ header("Results",
        "What we measured and how. Every number on this page is read from the evaluation files in outputs/, "
        "so it always matches the latest run.")
 
-tab_init, tab_esco, tab_hier, tab_sen, tab_llm = st.tabs(
-    ["Initiative matching", "ESCO agreement", "Hierarchy", "Seniority", "LLM usage"])
+tab_init, tab_ext, tab_esco, tab_hier, tab_sen, tab_llm = st.tabs(
+    ["Initiative matching", "Extraction", "ESCO agreement", "Hierarchy", "Seniority", "LLM usage"])
+
+with tab_ext:
+    sem = load("outputs/eval/extractor_comparison_semantic.csv")
+    lex = load("outputs/eval/extractor_comparison.csv")
+    x = sem if sem is not None else lex
+    if x is None:
+        st.info("Run `python src/gemini_extraction.py --source golden`, then `python src/compare_extractors.py`.")
+    else:
+        mode = "semantic (Qwen cosine ≥ 0.6)" if sem is not None else "lexical (close word match)"
+        st.markdown("Each extractor is scored against the 100-posting golden set. A predicted skill counts as "
+                    f"correct when it matches a golden skill; matching here is **{mode}**.")
+        html_block('<div class="card wte">' + '<div class="label">F1</div>'
+                   + hbars([(r["method"], r["f1"], BLUE if "Gemini" in r["method"] else "#64748B")
+                            for _, r in x.iterrows()], fmt="{:.2f}", vmax=1) + "</div>")
+        st.dataframe(x, hide_index=True)
+        st.caption("Lexical matching is stricter than semantic matching, so its numbers are lower for every method; "
+                   "compare methods within one table, not across tables.")
+
 
 with tab_init:
     g = load("outputs/eval/gold_eval_summary.csv")
