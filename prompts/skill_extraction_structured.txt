@@ -27,9 +27,13 @@ Job title: {title}
 Job posting:
 """{description}"""
 
-Return every item you find, each with:
+List everything you find: the skills, and also the tasks, requirements and other items, each labelled with
+its type. The non-skills are removed afterwards, but they must be listed so the removal can be checked.
+
+Return every item, each with:
 - "item": a short noun phrase of 1 to 6 words; lower case except proper names and acronyms.
   Name the capability, not the activity: "inventory management", not "manage inventory".
+  Correct obvious spelling mistakes in "item" (but never in "evidence").
 - "type": "skill", "task", "requirement", or "other".
 - "evidence": the shortest exact quote from the posting that shows it, copied character for character,
   at most 25 words. Never paraphrase, translate or fix typos in the evidence.

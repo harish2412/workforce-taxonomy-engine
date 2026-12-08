@@ -1,0 +1,4 @@
+Matching: lexical; 98 postings shared by all candidates; rule: precision >= 0.65, then F1.
+Leader: Gemini Flash-Lite, Sprint 2 prompt (F1 0.600); runner-up: Gemini 3.5-flash-lite, v3 (F1 0.599); F1 difference 95% interval -0.029 to +0.028.
+The difference is not clear, so the simpler candidate wins: Gemini Flash-Lite, Sprint 2 prompt.
+SELECTED: Gemini Flash-Lite, Sprint 2 prompt
