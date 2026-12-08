@@ -41,10 +41,10 @@ def _pr(pred: list[str], gold: set[str], k: int):
 
 
 def evaluate(eng: InitiativeEngine, gold: pd.DataFrame, use_llm: bool, alpha: float, ks=(1, 3, 5),
-             dedupe: bool = True):
+             dedupe: bool = True, cooc_weight: float | None = None):
     per = []
     for _, g in gold.iterrows():
-        res = eng.run(g["initiative_name"], use_llm=use_llm, alpha=alpha, dedupe=dedupe,
+        res = eng.run(g["initiative_name"], use_llm=use_llm, alpha=alpha, dedupe=dedupe, cooc_weight=cooc_weight,
                       top_tasks=max(ks), top_skills=max(ks), allow_model=None)
         gt, gs = _split(g["expected_tasks"]), _split(g["expected_skills"])
         row = {"initiative_id": g["initiative_id"], "initiative": g["initiative_name"],
@@ -80,6 +80,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-llm", action="store_true")
     ap.add_argument("--compare", action="store_true")
+    ap.add_argument("--cooc", action="store_true", help="also sweep the co-occurrence weight")
     ap.add_argument("--alpha", type=float, default=None)
     a = ap.parse_args()
 
@@ -92,19 +93,29 @@ if __name__ == "__main__":
 
     base_alpha = cfg["scoring"]["alpha"] if a.alpha is None else a.alpha
     default_llm = bool(cfg["llm"].get("enabled", False)) and not a.no_llm
-    if a.compare:  # (llm, alpha, dedupe)
-        runs = ([(default_llm, base_alpha, True), (default_llm, base_alpha, False), (not default_llm, base_alpha, True)]
-                + [(default_llm, x, True) for x in (0.0, 0.25, 0.75, 1.0) if x != base_alpha])
+    base_cooc = float(cfg["scoring"].get("cooc_weight", 0.0) or 0.0)
+    if a.compare:  # (llm, alpha, dedupe, cooc_weight)
+        runs = ([(default_llm, base_alpha, True, base_cooc), (default_llm, base_alpha, False, base_cooc),
+                 (not default_llm, base_alpha, True, base_cooc)]
+                + [(default_llm, x, True, base_cooc) for x in (0.0, 0.25, 0.75, 1.0) if x != base_alpha])
     else:
-        runs = [(default_llm, base_alpha, True)]
+        runs = [(default_llm, base_alpha, True, base_cooc)]
+    if a.cooc:
+        if eng.cooc is None:
+            print("No co-occurrence matrix found: run `python src/cooccurrence.py --build` first.")
+        else:
+            runs += [(default_llm, x, True, w) for x in (0.25, 0.5) for w in (0.3, 0.5)]
+            runs += [(default_llm, base_alpha, True, w) for w in (0.0, 0.15, 0.3, 0.5) if w != base_cooc]
+            runs = list(dict.fromkeys(runs))
 
     rows, per_main = [], None
-    for use_llm, alpha, dedupe in runs:
-        per, summary = evaluate(eng, gold, use_llm, alpha, dedupe=dedupe)
-        rows.append({"llm_decomposition": use_llm, "alpha": alpha, "dedupe": dedupe, **summary.to_dict()})
+    for use_llm, alpha, dedupe, cw in runs:
+        per, summary = evaluate(eng, gold, use_llm, alpha, dedupe=dedupe, cooc_weight=cw)
+        rows.append({"llm_decomposition": use_llm, "alpha": alpha, "dedupe": dedupe, "cooc_weight": cw,
+                     **summary.to_dict()})
         if per_main is None:
             per_main = per
-        print(f"\nLLM={use_llm} alpha={alpha} dedupe={dedupe}\n{summary.to_string()}")
+        print(f"\nLLM={use_llm} alpha={alpha} dedupe={dedupe} cooc_weight={cw}\n{summary.to_string()}")
     print(f"\nWeak-match threshold: {eng.weak_task_score:.3f} ({eng.weak_source}); "
           f"gold initiatives flagged weak: {int(per_main['weak_match'].sum())} of {len(per_main)}")
 

@@ -137,10 +137,37 @@ class InitiativeEngine:
         self._load_skills()
         self._load_tasks()
         # task x skill affinity in the shared Qwen space
-        self.task_skill = self.task_vecs @ self.skill_vecs.T
+        self.task_skill_sem = self.task_vecs @ self.skill_vecs.T
+        self.cooc = self._load_cooccurrence()
+        self.task_skill = self.affinity(self.cfg["scoring"].get("cooc_weight", 0.0) or 0.0)
         self.skill_skill = self.skill_vecs @ self.skill_vecs.T
         self.weak_task_score, self.weak_source = self._calibrate_weak()
         self.seniority = self._load_seniority()
+
+    # ---------- task-skill affinity ----------
+    def _load_cooccurrence(self):
+        """Projected co-occurrence (src/cooccurrence.py), aligned to this engine's tasks and skills; None if absent."""
+        path = ROOT / self.cfg["scoring"].get("cooccurrence_npz", "outputs/cooccurrence/task_skill_cooccurrence.npz")
+        if not path.exists():
+            return None
+        z = np.load(path, allow_pickle=True)
+        t_pos = {t: i for i, t in enumerate(z["task_ids"].tolist())}
+        s_pos = {s: j for j, s in enumerate(z["skill_ids"].tolist())}
+        ti = [t_pos.get(t) for t in self.tasks["task_id"]]
+        sj = [s_pos.get(s) for s in self.skills["topic_id"]]
+        if any(i is None for i in ti) or any(j is None for j in sj):
+            return None  # built for another task or skill set: ignore rather than misalign
+        return z["jaccard"][np.ix_(ti, sj)]
+
+    def affinity(self, cooc_weight: float = 0.0) -> np.ndarray:
+        """Task x skill affinity: semantic, optionally blended with projected co-occurrence.
+        Co-occurrence is rescaled to the semantic matrix's own range so the two mix on one scale."""
+        sem = self.task_skill_sem
+        if not cooc_weight or self.cooc is None:
+            return sem
+        c = self.cooc / self.cooc.max() if self.cooc.max() > 0 else self.cooc
+        c = sem.min() + c * (sem.max() - sem.min())
+        return (1 - cooc_weight) * sem + cooc_weight * c
 
     # ---------- calibration / extras ----------
     def _calibrate_weak(self):
@@ -297,8 +324,10 @@ class InitiativeEngine:
 
     def run(self, initiative: str, use_llm: bool = True, phrases: list[str] | None = None,
             top_tasks: int | None = None, top_skills: int | None = None, alpha: float | None = None,
-            allow_model: bool | None = None, n_evidence: int = 3, dedupe: bool | None = None) -> dict:
+            allow_model: bool | None = None, n_evidence: int = 3, dedupe: bool | None = None,
+            cooc_weight: float | None = None) -> dict:
         sc = self.cfg["scoring"]
+        ts_aff = self.task_skill if cooc_weight is None else self.affinity(cooc_weight)
         top_tasks = top_tasks or sc["top_tasks"]
         top_skills = top_skills or sc["top_skills"]
         alpha = sc["alpha"] if alpha is None else alpha
@@ -326,7 +355,7 @@ class InitiativeEngine:
         ss = Q @ self.skill_vecs.T
         direct = ss[0] if len(Q) == 1 else 0.5 * ss[0] + 0.5 * ss[1:].max(0)
         w = np.clip(task_score[t_idx] - sc.get("task_weight_floor", 0.0), 1e-6, None)
-        via = (w[:, None] * self.task_skill[t_idx]).sum(0) / w.sum()
+        via = (w[:, None] * ts_aff[t_idx]).sum(0) / w.sum()
         skill_score = alpha * direct + (1 - alpha) * via
         s_idx, hidden = self._select_skills(skill_score, top_skills, dedupe)
 
@@ -338,7 +367,7 @@ class InitiativeEngine:
         skills["score"] = skill_score[s_idx]
         skills["direct"] = direct[s_idx]
         skills["via_tasks"] = via[s_idx]
-        best_task = self.task_skill[t_idx][:, s_idx].argmax(0)
+        best_task = ts_aff[t_idx][:, s_idx].argmax(0)
         skills["linked_task"] = self.tasks.iloc[t_idx]["task"].to_numpy(dtype=object)[best_task]
         skills["evidence"] = [self._skill_evidence(tid, q0, n_evidence) for tid in skills["topic_id"]]
 
@@ -378,11 +407,17 @@ class InitiativeEngine:
         return self.skill_stm.iloc[order][cols].rename(columns={self.skill_text_col: "text"}).to_dict("records")
 
     def task_skill_table(self) -> pd.DataFrame:
-        """Long-form task-skill map (data-contract table): every pair with score and evidence type."""
+        """Long-form task-skill map (data-contract table): top 10 skills per task with score and evidence."""
         rows = []
+        w = self.cfg["scoring"].get("cooc_weight", 0.0) or 0.0
         for i, t in self.tasks.iterrows():
             for j in np.argsort(-self.task_skill[i])[:10]:
-                rows.append({"task_id": t.task_id, "task": t.task, "skill_topic_id": self.skills.topic_id.iloc[j],
-                             "skill": self.skills.skill.iloc[j], "score": float(self.task_skill[i, j]),
-                             "evidence": "semantic: cosine of Qwen3-8B centroids"})
+                row = {"task_id": t.task_id, "task": t.task, "skill_topic_id": self.skills.topic_id.iloc[j],
+                       "skill": self.skills.skill.iloc[j], "score": float(self.task_skill[i, j]),
+                       "semantic": float(self.task_skill_sem[i, j])}
+                if self.cooc is not None:
+                    row["cooccurrence_jaccard"] = float(self.cooc[i, j])
+                row["evidence"] = ("semantic: cosine of Qwen3-8B centroids" if not w or self.cooc is None else
+                                   f"{1 - w:.2f} x semantic + {w:.2f} x projected co-occurrence")
+                rows.append(row)
         return pd.DataFrame(rows)
