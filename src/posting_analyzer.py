@@ -53,6 +53,16 @@ class PostingAnalyzer:
         from initiative_engine import requirement_ids
         self.requirement_ids = requirement_ids(cfg)
 
+        gem_path = ROOT / "data/extracted/skill_statements_gemini.csv"
+        self.gem = None
+        if gem_path.exists():
+            g = pd.read_csv(gem_path)
+            g["job_id"] = pd.to_numeric(g["job_id"], errors="coerce")
+            if "topic" not in g:
+                g["topic"] = np.nan
+            g["topic"] = g["topic"].where(g["topic"] >= 0)
+            self.gem = g
+
         sen = cfg.get("seniority", {})
         self.pred = (pd.read_csv(ROOT / sen["predictions_csv"]).set_index("job_id")
                      if sen.get("predictions_csv") and (ROOT / sen["predictions_csv"]).exists() else None)
@@ -69,16 +79,25 @@ class PostingAnalyzer:
         return p[["job_id", "title", "company_name", "job_family", "experience_level"]]
 
     # ---------- one posting ----------
-    def statements(self, job_id, include_low: bool = False) -> pd.DataFrame:
-        d = self.stm[self.stm["job_id"] == job_id].copy()
+    def statements(self, job_id, include_low: bool = False, method: str = "rule") -> pd.DataFrame:
+        src = self.gem if method == "gemini" else self.stm
+        if src is None:
+            return pd.DataFrame(columns=list(self.stm.columns) + ["skill_topic", "group", "domain", "requirement",
+                                                                 "how_found"])
+        d = src[src["job_id"] == job_id].copy()
         if not include_low:
             d = d[d["confidence"] != "low"]
         d["skill_topic"] = d["topic"].map(lambda t: self.tax["skill_name"].get(int(t)) if pd.notna(t) else None)
         d["group"] = d["topic"].map(lambda t: self.tax["parent_group"].get(int(t)) if pd.notna(t) else None)
         d["domain"] = d["topic"].map(lambda t: self.tax["top_level_domain"].get(int(t)) if pd.notna(t) else None)
         d["requirement"] = d["topic"].map(lambda t: pd.notna(t) and int(t) in self.requirement_ids)
-        d["how_found"] = np.where(d["method"] == "trigger", "trigger: " + d["trigger"].fillna("").astype(str),
-                                  "noun phrase")
+        if method == "gemini":
+            d["how_found"] = ("Gemini: " + d["category"].fillna("").astype(str) + ", "
+                              + d["level"].fillna("").astype(str)
+                              + np.where(d["grounded"] == "exact", "", ", quote paraphrased"))
+        else:
+            d["how_found"] = np.where(d["method"] == "trigger", "trigger: " + d["trigger"].fillna("").astype(str),
+                                      "noun phrase")
         return d
 
     def topic_summary(self, job_id) -> pd.DataFrame:
@@ -108,11 +127,11 @@ class PostingAnalyzer:
                     out["drivers"].append((self.tax["skill_name"].get(cols[j], cols[j]), round(float(contrib[j]), 2)))
         return out
 
-    def highlighted_description(self, job_id, include_low: bool = False) -> str:
+    def highlighted_description(self, job_id, include_low: bool = False, method: str = "rule") -> str:
         """Posting text with every extracted span marked, coloured by confidence (HTML-safe)."""
         post = self.posts[self.posts["job_id"] == job_id].iloc[0]
         text = html.escape(str(post["description"]))
-        d = self.statements(job_id, include_low=include_low)
+        d = self.statements(job_id, include_low=include_low, method=method)
         best = {}
         for span, conf in zip(d["raw_span"].astype(str), d["confidence"]):
             span = span.strip()
@@ -127,10 +146,56 @@ class PostingAnalyzer:
             text = pattern.sub(lambda m: f'<mark class="{best.get(m.group(0).lower(), "low")}">{m.group(0)}</mark>', text)
         return text.replace("$", "&#36;")  # stop Streamlit's markdown reading "$..$" as maths
 
-    def extraction_stats(self, job_id) -> dict:
-        d = self.statements(job_id, include_low=True)
+    def extraction_stats(self, job_id, method: str = "rule") -> dict:
+        d = self.statements(job_id, include_low=True, method=method)
         return {"total": len(d), "kept": int((d["confidence"] != "low").sum()),
                 "mapped": int(d[d["confidence"] != "low"]["skill_topic"].notna().sum()),
-                "by_method": d["method"].value_counts().to_dict(),
+                "by_method": d["method"].value_counts().to_dict() if len(d) else {},
                 "by_section": d["section"].value_counts().to_dict(),
                 "by_confidence": d["confidence"].value_counts().to_dict()}
+
+    # ---------- Rule + NLP vs Gemini ----------
+    def has_gemini(self, job_id=None) -> bool:
+        if self.gem is None:
+            return False
+        return job_id is None or bool((self.gem["job_id"] == job_id).any())
+
+    def compare(self, job_id) -> dict:
+        """Kept statements from both extractors for one posting, split into shared and unique."""
+        from compare_extractors import lexical_match
+        r = list(dict.fromkeys(self.statements(job_id, method="rule")["statement"].astype(str)))
+        g = list(dict.fromkeys(self.statements(job_id, method="gemini")["statement"].astype(str)))
+        g_hit = [any(lexical_match(x, y) for y in r) for x in g]
+        r_hit = [any(lexical_match(y, x) for x in g) for y in r]
+        return {"both": [x for x, h in zip(g, g_hit) if h],
+                "gemini_only": [x for x, h in zip(g, g_hit) if not h],
+                "rule_only": [y for y, h in zip(r, r_hit) if not h],
+                "n_rule": len(r), "n_gemini": len(g)}
+
+
+def live_extract(cfg: dict, title: str, text: str):
+    """Run the skills-only Gemini extractor on pasted text (internet and API key; no GPU).
+    Returns (kept skills, items left out with their reasons) as DataFrames."""
+    from types import SimpleNamespace
+
+    from gemini_extraction import COLUMNS, REJECT_COLUMNS, extract_one, llm_from_config
+
+    llm = llm_from_config(cfg)
+    post = SimpleNamespace(job_id="live", title=title or "Untitled role", company_name="", description=text)
+    kept, rejected = extract_one(llm, post)
+    return pd.DataFrame(kept, columns=COLUMNS), pd.DataFrame(rejected, columns=REJECT_COLUMNS)
+
+
+def highlight_text(text: str, spans: list[tuple[str, str]]) -> str:
+    """HTML-safe text with each (span, confidence) marked."""
+    out = html.escape(str(text))
+    best = {}
+    for span, conf in spans:
+        k = html.escape(str(span).strip()).lower()
+        if len(k) >= 3 and CONF_RANK.get(conf, 0) > CONF_RANK.get(best.get(k), 0):
+            best[k] = conf
+    if best:
+        keys = sorted(best, key=len, reverse=True)[:300]
+        pattern = re.compile("|".join(re.escape(k) for k in keys), re.IGNORECASE)
+        out = pattern.sub(lambda m: f'<mark class="{best.get(m.group(0).lower(), "low")}">{m.group(0)}</mark>', out)
+    return out.replace("$", "&#36;")

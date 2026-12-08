@@ -58,11 +58,16 @@ class LLM:
         self.cache_hits = 0
 
     # ---------- public ----------
-    def complete(self, prompt: str, system: str = "", json_mode: bool = False, tag: str = "misc") -> str:
-        key = hashlib.sha256(
-            json.dumps([self.provider, self.model, system, prompt, json_mode]).encode()
-        ).hexdigest()
-        path = self.cache_dir / f"{key}.json"
+    def _cache_path(self, prompt, system, json_mode, schema):
+        parts = [self.provider, self.model, system, prompt, json_mode]
+        if schema is not None:  # only added when used, so earlier cache entries keep their keys
+            parts.append(schema)
+        return self.cache_dir / f"{hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()}.json"
+
+    def complete(self, prompt: str, system: str = "", json_mode: bool = False, tag: str = "misc",
+                 schema: dict | None = None) -> str:
+        """schema: optional JSON schema (Gemini responseSchema format); ignored by other providers."""
+        path = self._cache_path(prompt, system, json_mode, schema)
         if path.exists():
             self.cache_hits += 1
             return json.loads(path.read_text())["text"]
@@ -72,7 +77,7 @@ class LLM:
         for _ in range(self.max_retries):
             try:
                 if self.provider == "gemini":
-                    text, pin, pout = self._gemini(prompt, system, json_mode)
+                    text, pin, pout = self._gemini(prompt, system, json_mode, schema)
                 elif self.provider == "anthropic":
                     text, pin, pout = self._anthropic(prompt, system, json_mode)
                 elif self.provider in OPENAI_COMPAT:
@@ -92,13 +97,18 @@ class LLM:
         self._log(tag, pin, pout)
         return text
 
-    def complete_json(self, prompt: str, system: str = "", tag: str = "misc"):
-        raw = self.complete(prompt, system=system, json_mode=True, tag=tag)
-        cleaned = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-        return json.loads(cleaned)
+    def complete_json(self, prompt: str, system: str = "", tag: str = "misc", schema: dict | None = None):
+        """Parsed JSON. A response that cannot be parsed is removed from the cache (so a re-run asks again)
+        and raises LLMError; a response cut off mid-list is salvaged up to its last complete item."""
+        raw = self.complete(prompt, system=system, json_mode=True, tag=tag, schema=schema)
+        try:
+            return parse_json(raw)
+        except ValueError as e:
+            self._cache_path(prompt, system, True, schema).unlink(missing_ok=True)
+            raise LLMError(f"Unparseable JSON from {self.model}: {e}") from e
 
     # ---------- backends ----------
-    def _gemini(self, prompt, system, json_mode):
+    def _gemini(self, prompt, system, json_mode, schema=None):
         key = os.environ.get("GEMINI_API_KEY")
         if not key:
             raise LLMError("GEMINI_API_KEY is not set")
@@ -111,13 +121,23 @@ class LLM:
             body["systemInstruction"] = {"parts": [{"text": system}]}
         if json_mode:
             body["generationConfig"]["responseMimeType"] = "application/json"
-        r = requests.post(url, params={"key": key}, json=body, timeout=120)
-        if r.status_code in (429, 503):
+        if schema is not None:
+            body["generationConfig"]["responseSchema"] = schema
+        r = requests.post(url, params={"key": key}, json=body, timeout=180)
+        if r.status_code == 400 and schema is not None and "schema" in r.text.lower():
+            body["generationConfig"].pop("responseSchema")  # model or API version without schema support
+            r = requests.post(url, params={"key": key}, json=body, timeout=180)
+        if r.status_code in (429, 500, 503):
             raise _RateLimited(r.text[:200])
         if r.status_code != 200:
             raise LLMError(f"Gemini {r.status_code}: {r.text[:300]}")
         data = r.json()
-        text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"] if not p.get("thought"))
+        cands = data.get("candidates") or []
+        parts = (cands[0].get("content") or {}).get("parts") if cands else None
+        if not parts:  # blocked or empty: raise before anything is cached
+            reason = cands[0].get("finishReason") if cands else data.get("promptFeedback", {})
+            raise LLMError(f"Gemini returned no content ({reason})")
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         usage = data.get("usageMetadata", {})
         return text, usage.get("promptTokenCount", 0), usage.get("candidatesTokenCount", 0)
 
@@ -180,6 +200,26 @@ class LLM:
 
 class _RateLimited(Exception):
     pass
+
+
+def parse_json(raw: str):
+    """json.loads after removing code fences; if the text was cut off inside a list, keep the
+    complete items before the cut. Raises ValueError when nothing usable is left."""
+    text = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    cut = text.rfind("}")
+    while cut > 0:
+        head = text[:cut + 1]
+        for tail in ("]}", "]", "}", ""):
+            try:
+                return json.loads(head + tail)
+            except json.JSONDecodeError:
+                continue
+        cut = text.rfind("}", 0, cut)
+    raise ValueError(f"not valid JSON (starts: {text[:80]!r})")
 
 
 def token_summary(log_path: Path | None = None):
