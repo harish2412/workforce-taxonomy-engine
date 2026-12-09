@@ -8,12 +8,17 @@ Qwen3-Embedding-8B vectors. Every candidate is scored on:
   stability    mean ARI between the full-data partition and re-runs on 5 random 80% subsets
   persistence  share of topics that reappear in a subset re-run (best Jaccard >= 0.5), averaged
   silhouette   cosine, on a 5,000-statement sample
-Selection rule: among candidates with coverage of at least 95%, under 10% tiny topics and stability of at least
-0.5, take the most stable partition: the highest mean of stability ARI and persistence (ties: higher silhouette).
-The first version of this rule took the highest silhouette, as the k-means sweep did. On the skill sweep every
-candidate passed the gates and Leiden's silhouette rose steadily with the topic count (0.031 at 20 topics, 0.102 at
-200), so that rule only picked the top of the grid. Stability, the property Leiden was adopted for, has a clear
-peak instead. Both picks are recorded in the choice file, and the change is reported.
+Selection rule (one-standard-deviation rule), the same on both sides: among candidates with coverage of at least
+95%, under 10% tiny topics and stability of at least 0.5, score each by the mean of stability ARI and persistence,
+find the best score, and take the SMALLEST topic count whose score is within one standard deviation of the
+best candidate's re-run ARI (stability_ari_sd). Differences smaller than that are run-to-run noise, so the
+simpler taxonomy wins. The standard deviation is used rather than the standard error (sd / sqrt(5)) because
+each candidate is a single Leiden partition, and neighbouring grid points differ by more than the standard error
+(task side: 0.613 at 121 topics, 0.556 at 130), so the standard error understates the noise.
+History: the first rule took the highest silhouette, as the k-means sweep did, but Leiden's silhouette rises
+steadily with the topic count, so it only picked the top of the grid. The second rule took the highest stability
+score; on the Gemini skill sweep that also landed on the grid edge (200 topics, 0.708) by a margin (0.012 over 130
+topics) smaller than one re-run standard deviation (0.023). All three picks are recorded in the choice file.
 
     python src/leiden_sweep.py --side task            # own task statements (5,480)
     python src/leiden_sweep.py --side skill_gemini    # Gemini v3 skill statements (the final skill taxonomy)
@@ -83,9 +88,12 @@ def choose(df):
     df = df.assign(stability_score=(df["stability_ari"] + df["persistence"]) / 2)
     ok = df[(df["coverage"] >= MIN_COVERAGE) & (df["tiny_share"] < MAX_TINY_SHARE) & (df["stability_ari"] >= MIN_ARI)]
     base = ok if len(ok) else df
-    pick = base.sort_values(["stability_score", "silhouette"], ascending=False).iloc[0]
+    best = base.sort_values(["stability_score", "silhouette"], ascending=False).iloc[0]
+    sd = float(best["stability_ari_sd"])
+    threshold = float(best["stability_score"]) - sd
+    pick = base[base["stability_score"] >= threshold].sort_values("topics").iloc[0]
     by_silhouette = base.sort_values(["silhouette", "stability_ari"], ascending=False).iloc[0]
-    return pick, bool(len(ok)), ok["target"].tolist(), int(by_silhouette["topics"])
+    return pick, bool(len(ok)), ok["target"].tolist(), int(by_silhouette["topics"]), int(best["topics"]), threshold
 
 
 def main(side, targets=None, choose_only=False):
@@ -111,13 +119,14 @@ def main(side, targets=None, choose_only=False):
 
 
 def finish(side, df, out):
-    pick, rule_met, passing, sil_pick = choose(df)
+    pick, rule_met, passing, sil_pick, max_pick, threshold = choose(df)
     n = int(pick["topics"])
     choice = {"side": side, "method": "Leiden", "topics": n, "resolution": float(pick["resolution"]), "knn": KNN,
               "rule_met": rule_met, "passing_targets": passing, "silhouette": float(pick["silhouette"]),
               "stability_ari": float(pick["stability_ari"]), "persistence": float(pick["persistence"]),
-              "rule": "max mean(stability ARI, persistence) among gated candidates",
-              "silhouette_rule_pick": sil_pick, "labels": str(labels_path(side, n).relative_to(ROOT))}
+              "stability_score": float((pick["stability_ari"] + pick["persistence"]) / 2),
+              "rule": "smallest topic count whose mean(stability ARI, persistence) is within one re-run SD of the best",
+              "threshold": round(threshold, 4), "max_stability_pick": max_pick, "silhouette_rule_pick": sil_pick, "labels": str(labels_path(side, n).relative_to(ROOT))}
     (ROOT / f"outputs/eval/leiden_choice_{side}.json").write_text(json.dumps(choice, indent=2))
     if side == "task":
         lab = np.load(labels_path(side, n))
@@ -128,9 +137,10 @@ def finish(side, df, out):
                                       "source": "leiden_sweep"}))
     print(f"\nPassing the gates (coverage >= {MIN_COVERAGE:.0%}, tiny < {MAX_TINY_SHARE:.0%}, ARI >= {MIN_ARI}): "
           f"{passing or 'none'}")
-    print(f"Chosen: {n} topics, the most stable (resolution {pick['resolution']:.3f}; ARI {pick['stability_ari']:.3f}, "
+    print(f"Best stability score at {max_pick} topics; within one SD means a score of at least {threshold:.3f}")
+    print(f"Chosen: {n} topics, the smallest within one SD of the best (resolution {pick['resolution']:.3f}; ARI {pick['stability_ari']:.3f}, "
           f"persistence {pick['persistence']:.3f}, silhouette {pick['silhouette']:.4f}); "
-          f"the silhouette rule would pick {sil_pick}"
+          f"the max-stability rule would pick {max_pick}, the silhouette rule {sil_pick}"
           + ("" if rule_met else "  [no candidate passed every gate: best silhouette overall]"))
     print(f"Saved {out} and outputs/eval/leiden_choice_{side}.json")
 
