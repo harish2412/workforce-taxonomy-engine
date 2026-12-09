@@ -114,7 +114,8 @@ class Tables:
                     f"create table {name} (\n" + ",\n".join(defs) + f",\n  primary key ({', '.join(self.keys[name])})\n);",
                     f"alter table {name} enable row level security;",
                     f'create policy "public read" on {name} for select to anon, authenticated using (true);',
-                    f"grant select on {name} to anon, authenticated;", ""]
+                    f"grant select on {name} to anon, authenticated;",
+                    f"grant select, insert, update, delete on {name} to service_role;", ""]
             rows = [clean({k: v for k, v in r.items()}) for r in df.to_dict("records")]
             (OUT / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False))
             print(f"  {name}: {len(df):,} rows, {len(df.columns)} columns")

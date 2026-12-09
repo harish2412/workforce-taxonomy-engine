@@ -22,6 +22,7 @@ create table skill_topics (
 alter table skill_topics enable row level security;
 create policy "public read" on skill_topics for select to anon, authenticated using (true);
 grant select on skill_topics to anon, authenticated;
+grant select, insert, update, delete on skill_topics to service_role;
 
 drop table if exists task_topics cascade;
 create table task_topics (
@@ -47,6 +48,7 @@ create table task_topics (
 alter table task_topics enable row level security;
 create policy "public read" on task_topics for select to anon, authenticated using (true);
 grant select on task_topics to anon, authenticated;
+grant select, insert, update, delete on task_topics to service_role;
 
 drop table if exists hierarchy cascade;
 create table hierarchy (
@@ -61,6 +63,7 @@ create table hierarchy (
 alter table hierarchy enable row level security;
 create policy "public read" on hierarchy for select to anon, authenticated using (true);
 grant select on hierarchy to anon, authenticated;
+grant select, insert, update, delete on hierarchy to service_role;
 
 drop table if exists task_skill_mapping cascade;
 create table task_skill_mapping (
@@ -76,6 +79,7 @@ create table task_skill_mapping (
 alter table task_skill_mapping enable row level security;
 create policy "public read" on task_skill_mapping for select to anon, authenticated using (true);
 grant select on task_skill_mapping to anon, authenticated;
+grant select, insert, update, delete on task_skill_mapping to service_role;
 
 drop table if exists postings cascade;
 create table postings (
@@ -98,6 +102,7 @@ create table postings (
 alter table postings enable row level security;
 create policy "public read" on postings for select to anon, authenticated using (true);
 grant select on postings to anon, authenticated;
+grant select, insert, update, delete on postings to service_role;
 
 drop table if exists posting_tasks cascade;
 create table posting_tasks (
@@ -112,6 +117,7 @@ create table posting_tasks (
 alter table posting_tasks enable row level security;
 create policy "public read" on posting_tasks for select to anon, authenticated using (true);
 grant select on posting_tasks to anon, authenticated;
+grant select, insert, update, delete on posting_tasks to service_role;
 
 drop table if exists posting_skills cascade;
 create table posting_skills (
@@ -129,6 +135,7 @@ create table posting_skills (
 alter table posting_skills enable row level security;
 create policy "public read" on posting_skills for select to anon, authenticated using (true);
 grant select on posting_skills to anon, authenticated;
+grant select, insert, update, delete on posting_skills to service_role;
 
 drop table if exists initiatives cascade;
 create table initiatives (
@@ -148,6 +155,7 @@ create table initiatives (
 alter table initiatives enable row level security;
 create policy "public read" on initiatives for select to anon, authenticated using (true);
 grant select on initiatives to anon, authenticated;
+grant select, insert, update, delete on initiatives to service_role;
 
 drop table if exists gold_eval cascade;
 create table gold_eval (
@@ -181,6 +189,7 @@ create table gold_eval (
 alter table gold_eval enable row level security;
 create policy "public read" on gold_eval for select to anon, authenticated using (true);
 grant select on gold_eval to anon, authenticated;
+grant select, insert, update, delete on gold_eval to service_role;
 
 drop table if exists gold_eval_summary cascade;
 create table gold_eval_summary (
@@ -211,6 +220,7 @@ create table gold_eval_summary (
 alter table gold_eval_summary enable row level security;
 create policy "public read" on gold_eval_summary for select to anon, authenticated using (true);
 grant select on gold_eval_summary to anon, authenticated;
+grant select, insert, update, delete on gold_eval_summary to service_role;
 
 drop table if exists test_query_results cascade;
 create table test_query_results (
@@ -230,6 +240,7 @@ create table test_query_results (
 alter table test_query_results enable row level security;
 create policy "public read" on test_query_results for select to anon, authenticated using (true);
 grant select on test_query_results to anon, authenticated;
+grant select, insert, update, delete on test_query_results to service_role;
 
 drop table if exists clustering_comparison cascade;
 create table clustering_comparison (
@@ -256,6 +267,7 @@ create table clustering_comparison (
 alter table clustering_comparison enable row level security;
 create policy "public read" on clustering_comparison for select to anon, authenticated using (true);
 grant select on clustering_comparison to anon, authenticated;
+grant select, insert, update, delete on clustering_comparison to service_role;
 
 drop table if exists leiden_sweeps cascade;
 create table leiden_sweeps (
@@ -278,6 +290,7 @@ create table leiden_sweeps (
 alter table leiden_sweeps enable row level security;
 create policy "public read" on leiden_sweeps for select to anon, authenticated using (true);
 grant select on leiden_sweeps to anon, authenticated;
+grant select, insert, update, delete on leiden_sweeps to service_role;
 
 drop table if exists extractor_comparison cascade;
 create table extractor_comparison (
@@ -297,6 +310,7 @@ create table extractor_comparison (
 alter table extractor_comparison enable row level security;
 create policy "public read" on extractor_comparison for select to anon, authenticated using (true);
 grant select on extractor_comparison to anon, authenticated;
+grant select, insert, update, delete on extractor_comparison to service_role;
 
 drop table if exists seniority_summary cascade;
 create table seniority_summary (
@@ -309,6 +323,7 @@ create table seniority_summary (
 alter table seniority_summary enable row level security;
 create policy "public read" on seniority_summary for select to anon, authenticated using (true);
 grant select on seniority_summary to anon, authenticated;
+grant select, insert, update, delete on seniority_summary to service_role;
 
 drop table if exists seniority_by_family cascade;
 create table seniority_by_family (
@@ -320,6 +335,7 @@ create table seniority_by_family (
 alter table seniority_by_family enable row level security;
 create policy "public read" on seniority_by_family for select to anon, authenticated using (true);
 grant select on seniority_by_family to anon, authenticated;
+grant select, insert, update, delete on seniority_by_family to service_role;
 
 drop table if exists seniority_skill_signals cascade;
 create table seniority_skill_signals (
@@ -335,6 +351,7 @@ create table seniority_skill_signals (
 alter table seniority_skill_signals enable row level security;
 create policy "public read" on seniority_skill_signals for select to anon, authenticated using (true);
 grant select on seniority_skill_signals to anon, authenticated;
+grant select, insert, update, delete on seniority_skill_signals to service_role;
 
 drop table if exists internal_mobility cascade;
 create table internal_mobility (
@@ -353,6 +370,7 @@ create table internal_mobility (
 alter table internal_mobility enable row level security;
 create policy "public read" on internal_mobility for select to anon, authenticated using (true);
 grant select on internal_mobility to anon, authenticated;
+grant select, insert, update, delete on internal_mobility to service_role;
 
 drop table if exists metrics cascade;
 create table metrics (
@@ -364,6 +382,7 @@ create table metrics (
 alter table metrics enable row level security;
 create policy "public read" on metrics for select to anon, authenticated using (true);
 grant select on metrics to anon, authenticated;
+grant select, insert, update, delete on metrics to service_role;
 
 drop table if exists meta cascade;
 create table meta (
@@ -374,3 +393,4 @@ create table meta (
 alter table meta enable row level security;
 create policy "public read" on meta for select to anon, authenticated using (true);
 grant select on meta to anon, authenticated;
+grant select, insert, update, delete on meta to service_role;
