@@ -48,9 +48,23 @@ def clean(v):
     return v
 
 
+# Postgres reserved words that can't be bare column names; renamed so the frontend never needs quoted identifiers
+RESERVED = {"all", "analyse", "analyze", "and", "any", "array", "as", "asc", "both", "case", "cast", "check",
+            "collate", "column", "constraint", "create", "current_date", "current_role", "current_time",
+            "current_timestamp", "current_user", "default", "deferrable", "desc", "distinct", "do", "else", "end",
+            "except", "false", "fetch", "for", "foreign", "from", "grant", "group", "having", "in", "initially",
+            "intersect", "into", "lateral", "leading", "limit", "localtime", "localtimestamp", "not", "null",
+            "offset", "on", "only", "or", "order", "placing", "primary", "references", "returning", "select",
+            "session_user", "some", "symmetric", "table", "then", "to", "trailing", "true", "union", "unique",
+            "user", "using", "variadic", "when", "where", "window", "with"}
+RENAME = {"group": "group_name", "order": "sort_order", "user": "user_name", "desc": "description_text",
+          "end": "end_value", "table": "table_name", "column": "column_name"}
+
+
 def snake(c) -> str:
     c = re.sub(r"[^0-9a-zA-Z]+", "_", str(c)).strip("_").lower()
-    return c if not c[:1].isdigit() else f"c_{c}"
+    c = c if not c[:1].isdigit() else f"c_{c}"
+    return RENAME.get(c, f"{c}_value") if c in RESERVED else c
 
 
 def read(path, **kw):
