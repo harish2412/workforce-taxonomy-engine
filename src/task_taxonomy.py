@@ -37,6 +37,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from initiative_engine import load_config  # noqa: E402
+from hierarchy_review import review  # noqa: E402
 from llm import LLM  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,9 +51,13 @@ CHOSEN = OUT / "chosen_k.json"
 TOPICS = OUT / "task_topics.csv"
 HIER = OUT / "task_hierarchy.csv"
 HIER_CHECK = ROOT / "outputs/review/task_hierarchy_check.csv"
+NAMES_CHECK = ROOT / "outputs/review/task_topic_names_check.csv"
 EXPORT = ROOT / "data/own_tasks"
 
 MODEL = "claude-opus-5-5"
+REVIEWER = "claude-fable-5-2"  # a different model reviews the proposed hierarchy
+ARCHIVE = ROOT / "outputs/archive"
+NO_PRIOR = "There is no earlier version of this hierarchy; choose new group and domain names."
 K_RANGE = list(range(20, 201, 10))
 SEEDS = [1, 2, 3]
 TINY = 10
@@ -227,6 +232,16 @@ def name(k=None, model=MODEL, workers=8):
     topics = pd.DataFrame(rows).sort_values("cluster")
     OUT.mkdir(parents=True, exist_ok=True)
     topics.to_csv(TOPICS, index=False)
+    ex = {}
+    for c in topics["cluster"]:
+        idx = np.where(labels == c)[0]
+        ex[c] = " | ".join(texts[idx[np.argsort(-(X[idx] @ unit(X[idx].mean(0))))[:3]]])
+    sheet = topics[["topic_id", "name", "quality_rating", "size", "job_families", "reason"]].copy()
+    sheet.insert(4, "examples", topics["cluster"].map(ex))
+    sheet["human_ok"], sheet["better_name"], sheet["human_note"] = "", "", ""
+    NAMES_CHECK.parent.mkdir(parents=True, exist_ok=True)
+    sheet.to_csv(NAMES_CHECK, index=False)
+    print(f"Human check of names and ratings: {NAMES_CHECK}")
     print(f"\nSaved {len(topics)} topics -> {TOPICS}\n" + topics["quality_rating"].value_counts().to_string())
     if len(topics) < len(prompts):
         print(f"{len(prompts) - len(topics)} topics failed: run `name` again (finished ones are cached)")
@@ -237,7 +252,39 @@ def centroids(meta, X, labels):
     return {tid(int(c)): unit(X[labels == c].mean(0)) for c in np.unique(labels)}
 
 
-def hierarchy(model=MODEL):
+def prior_names(prior: Path | None) -> str:
+    """Earlier group and domain names, offered for reuse where they still fit."""
+    if prior is None or not Path(prior).exists():
+        return NO_PRIOR
+    old = pd.read_csv(prior)
+    lines = [f"- {d}: {', '.join(sorted(g['l2_name'].unique()))}" for d, g in old.groupby("l3_name")]
+    return ("An earlier version of this taxonomy used the domains and groups below. Reuse a name when the group "
+            "you form covers the same work; create a new name only where these leaves genuinely do not fit the "
+            "earlier structure.\n" + "\n".join(lines))
+
+
+def latest_archive_hierarchy() -> Path | None:
+    found = sorted(ARCHIVE.glob("own_tasks_*/task_hierarchy.csv"), key=lambda p: p.stat().st_mtime)
+    return found[-1] if found else None
+
+
+def archive(name: str):
+    """Copy the current taxonomy (outputs and engine inputs) to outputs/archive/own_tasks_<name>/ before a rebuild."""
+    import shutil
+    dest = ARCHIVE / f"own_tasks_{name}"
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in list(OUT.glob("*.csv")) + list(OUT.glob("*.json")) + list(EXPORT.glob("*.csv")) + [HIER_CHECK]:
+        if f.exists():
+            shutil.copy2(f, dest / (f"engine_{f.name}" if f.parent == EXPORT else f.name))
+    k = chosen_k() if CHOSEN.exists() else None
+    if k:
+        lab = labels_path(k)
+        if lab.exists():
+            shutil.copy2(lab, dest / "labels.npy")
+    print(f"Archived the current task taxonomy to {dest}")
+
+
+def hierarchy(model=MODEL, reviewer=REVIEWER, prior=None):
     k = chosen_k()
     topics = pd.read_csv(TOPICS)
     leaves = topics[topics["status"] != "noise"].copy()
@@ -246,8 +293,10 @@ def hierarchy(model=MODEL):
     table = "\n".join(f"{r.cluster} | {r.name} | {str(r.description)[:160]} | {r.quality_rating} | {r.size} | "
                       f"{r.job_families}" for r in leaves.itertuples())
     g = max(6, round(len(leaves) / 4))
+    prior = prior or latest_archive_hierarchy()
     prompt = (ROOT / "prompts/task_hierarchy.txt").read_text(encoding="utf-8").format(
-        n_leaves=len(leaves), leaves=table, n_domains="6 to 8", n_groups=f"{max(4, g - 4)} to {g + 4}")
+        n_leaves=len(leaves), leaves=table, n_domains="6 to 8", n_groups=f"{max(4, g - 4)} to {g + 4}",
+        prior_names=prior_names(prior))
     out = make_llm(model).complete_json(prompt, tag="task_hierarchy")
 
     by_cluster = leaves.set_index("cluster")
@@ -275,6 +324,14 @@ def hierarchy(model=MODEL):
         h = pd.concat([h, pd.DataFrame([{**ref, "cluster": leaf, "placed_by": "nearest group (model left it out)"}])])
 
     h = h.merge(leaves[["cluster", "topic_id", "name", "description", "quality_rating", "size"]], on="cluster")
+    verdicts = renames = pd.DataFrame()
+    if reviewer:
+        h, verdicts, renames = review(make_llm(reviewer), h, "work tasks", "work", leaf_col="cluster")
+        print(f"Review by {reviewer}: {len(h.attrs['moves'])} leaves moved, "
+              f"{(verdicts['verdict'] == 'mixed').sum() if len(verdicts) else 0} of {h['l2_name'].nunique()} groups "
+              f"called mixed, {len(renames)} renames suggested")
+        verdicts.to_csv(OUT / "task_hierarchy_review.csv", index=False)
+        renames.to_csv(OUT / "task_hierarchy_renames.csv", index=False)
     h = h.sort_values(["l3_id", "l2_id", "cluster"]).reset_index(drop=True)
     h["group_size"] = h.groupby("l2_id")["cluster"].transform("size")
     gcent = {gid: unit(np.mean([cent[t] for t in grp["topic_id"]], 0)) for gid, grp in h.groupby("l2_id")}
@@ -292,6 +349,13 @@ def hierarchy(model=MODEL):
     check = h[["l3_name", "l2_name", "topic_id", "name", "sim_own_group", "nearest_other_group",
                "sim_nearest_other", "placed_by"]].copy()
     check["closer_to_other_group"] = h["sim_nearest_other"] > h["sim_own_group"]
+    if len(verdicts):
+        v = verdicts.drop_duplicates("group").set_index("group")
+        check["review_group_verdict"] = check["l2_name"].map(v["verdict"]).fillna("")
+        check["review_group_note"] = check["l2_name"].map(v["note"]).fillna("")
+    if len(renames):
+        r = renames[renames["level"] == "group"].drop_duplicates("old").set_index("old")
+        check["suggested_group_name"] = check["l2_name"].map(r["new"]).fillna("")
     check["flag"] = ""
     check["move_to_group"] = ""
     HIER_CHECK.parent.mkdir(parents=True, exist_ok=True)
@@ -318,9 +382,14 @@ def apply_check():
             h.loc[mask, c] = g[c]
         h.loc[mask, "placed_by"] = "human check"
         moved += 1
+    names = pd.read_csv(NAMES_CHECK, dtype=str).fillna("") if NAMES_CHECK.exists() else pd.DataFrame()
+    renamed = 0
+    for r in (names[names["better_name"].str.strip() != ""].itertuples() if len(names) else []):
+        h.loc[h["topic_id"] == r.topic_id, "name"] = r.better_name.strip()
+        renamed += 1
     h["group_size"] = h.groupby("l2_id")["topic_id"].transform("size")
     h.to_csv(HIER, index=False)
-    print(f"Applied {moved} moves -> {HIER}")
+    print(f"Applied {moved} moves and {renamed} topic renames -> {HIER}")
 
 
 # ---------------------------------------------------------------- engine inputs
@@ -360,14 +429,18 @@ def export():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["embed", "sweep", "cluster", "use-leiden", "name", "hierarchy", "apply-check", "export"])
+    ap.add_argument("step", choices=["embed", "sweep", "cluster", "use-leiden", "archive", "name", "hierarchy", "apply-check", "export"])
     ap.add_argument("--k", type=int)
     ap.add_argument("--ks", type=int, nargs="*", help="k values for the sweep (default 20..200 by 10)")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--reviewer", default=REVIEWER, help="model that reviews the hierarchy ('' to skip)")
+    ap.add_argument("--prior", type=Path, help="earlier task_hierarchy.csv whose names to reuse "
+                    "(default: the newest archive)")
+    ap.add_argument("--archive-name", default="previous")
     a = ap.parse_args()
     {"embed": embed, "sweep": lambda: sweep(a.ks), "cluster": lambda: cluster(a.k), "use-leiden": lambda: use_leiden(a.k),
-     "name": lambda: name(a.k, a.model, a.workers), "hierarchy": lambda: hierarchy(a.model),
+     "name": lambda: name(a.k, a.model, a.workers), "hierarchy": lambda: hierarchy(a.model, a.reviewer, a.prior), "archive": lambda: archive(a.archive_name),
      "apply-check": apply_check, "export": export}[a.step]()
 
 

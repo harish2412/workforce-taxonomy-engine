@@ -28,6 +28,13 @@ from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _skill_paths():
+    """The skill taxonomy in use (config.yaml skills: labels_npy, taxonomy_csv), so a rebuild needs no code change."""
+    import yaml
+    s = yaml.safe_load(open(ROOT / "config.yaml"))["skills"]
+    return ROOT / s["labels_npy"], ROOT / s["taxonomy_csv"]
 OUT = ROOT / "outputs/seniority"
 
 BANDS = {"Internship": "Junior", "Entry level": "Junior", "Associate": "Mid",
@@ -42,7 +49,7 @@ TITLE_RULES = [  # baseline: seniority words in the job title only
 def posting_topic_matrix():
     s = pd.read_csv(ROOT / "data/extracted/skill_statements_sample.csv")
     u = pd.read_csv(ROOT / "data/processed/unique_statements_cleaned.csv")
-    lab = np.load(ROOT / "data/processed/topic_labels_k100_refined.npy")
+    lab = np.load(_skill_paths()[0])
     lookup = {str(t).strip().lower(): int(l) for t, l in zip(u["statement"], lab)}
     key = s["statement"].astype(str).str.strip().str.lower().map(lookup)
     key = key.fillna(s["statement_norm"].astype(str).str.strip().str.lower().map(lookup))
@@ -67,7 +74,7 @@ def title_baseline(titles: pd.Series) -> np.ndarray:
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    tax = pd.read_csv(ROOT / "outputs/skill_taxonomy_k100_final.csv")
+    tax = pd.read_csv(_skill_paths()[1])
     name = dict(zip(tax["skill_id"], tax["skill_name"]))
     group = dict(zip(tax["skill_id"], tax["parent_group"]))
 
@@ -95,6 +102,19 @@ def main():
     clf_js = LogisticRegression(max_iter=5000, C=0.5, class_weight="balanced")
     pred_js = cross_val_predict(clf_js, Xtr[js], y[js], cv=cv)
 
+    # does the skill signal hold once job family is controlled for?
+    fam = pd.get_dummies(train["job_family"]).to_numpy(float)
+    def cv_eval(M, yy):
+        pr = cross_val_predict(LogisticRegression(max_iter=5000, C=0.5, class_weight="balanced"), M, yy, cv=cv)
+        return (pr == yy).mean(), f1_score(yy, pr, average="macro"), pr
+    fam_acc, fam_f1, _ = cv_eval(fam, y)
+    both_acc, both_f1, _ = cv_eval(np.c_[Xtr, fam], y)
+    famjs_acc, famjs_f1, _ = cv_eval(fam[js], y[js])
+    per_family = (pd.DataFrame({"job_family": train["job_family"].to_numpy()[js], "correct": pred_js == y[js]})
+                  .groupby("job_family").agg(junior_senior_postings=("correct", "size"), accuracy=("correct", "mean"))
+                  .sort_values("accuracy", ascending=False).round(3))
+    per_family.to_csv(OUT / "by_family.csv")
+
     summary = pd.DataFrame([
         {"model": "Skills only (3 bands)", "postings": len(y), "accuracy": (pred == y).mean(),
          "macro_f1": f1_score(y, pred, average="macro")},
@@ -104,6 +124,10 @@ def main():
          "accuracy": (pred_js == y[js]).mean(), "macro_f1": f1_score(y[js], pred_js, average="macro")},
         {"model": "Majority class (3 bands)", "postings": len(y),
          "accuracy": pd.Series(y).value_counts(normalize=True).max(), "macro_f1": np.nan},
+        {"model": "Job family only (3 bands)", "postings": len(y), "accuracy": fam_acc, "macro_f1": fam_f1},
+        {"model": "Skills + job family (3 bands)", "postings": len(y), "accuracy": both_acc, "macro_f1": both_f1},
+        {"model": "Job family only (Junior vs Senior)", "postings": int(js.sum()), "accuracy": famjs_acc,
+         "macro_f1": famjs_f1},
     ]).round(3)
     summary.to_csv(OUT / "summary.csv", index=False)
     pd.DataFrame(confusion_matrix(y, pred, labels=ORDER), index=[f"true {b}" for b in ORDER],
@@ -145,6 +169,8 @@ def main():
           pd.Series(Xtr.sum(1)).groupby(y).mean().round(1).to_dict())
     print("\nStrongest senior signals:\n" + signals.head(6)[["skill", "postings", "lift_senior", "lift_junior"]].to_string(index=False))
     print("\nStrongest junior signals:\n" + signals.sort_values("lift_junior", ascending=False).head(6)[["skill", "postings", "lift_junior", "lift_senior"]].to_string(index=False))
+    print("\nJunior vs Senior accuracy within each job family (skills-only model, cross-validated):\n"
+          + per_family.to_string())
     print(f"\nSaved -> {OUT}")
 
 

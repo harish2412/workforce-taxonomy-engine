@@ -205,10 +205,11 @@ if __name__ == "__main__":
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--percentile", type=float, default=25.0)
     ap.add_argument("--direct", action="store_true", help="same-corpus tasks: read task topics per posting")
-    ap.add_argument("--weight", type=float, default=0.3, help="cooc_weight for the blended column (--direct)")
+    ap.add_argument("--weight", type=float, default=None,
+                    help="cooc_weight for the blended column (--direct; default: scoring.cooc_weight in config.yaml)")
     a = ap.parse_args()
     if a.direct:
-        build_direct(a.weight)
+        build_direct(a.weight if a.weight is not None else (load_config()["scoring"].get("cooc_weight") or 0.3))
     if a.embed:
         embed()
     if a.build:

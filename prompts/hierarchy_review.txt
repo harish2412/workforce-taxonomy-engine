@@ -1,0 +1,23 @@
+You are reviewing a proposed hierarchy for a taxonomy of {kind} learned from job postings. Another model built
+it; your job is an independent second opinion.
+
+The hierarchy, one leaf per line (leaf id | leaf name | group | domain):
+
+{rows}
+
+The groups and domains:
+
+{groups}
+
+Check every group:
+1. Do its leaves describe one kind of {kind_singular} a manager would recognise as one area? Verdict
+   "coherent" or "mixed"; for "mixed" say in a few words what does not belong.
+2. Is any leaf clearly in the wrong group, i.e. it obviously belongs in another EXISTING group listed above?
+   Propose a move only when the current placement is clearly wrong, not when two groups would both be
+   reasonable. Never invent a new group, never move a leaf into a group that is not listed above.
+3. Is any group or domain name misleading for its members? Suggest a better name only then (at most 6 words).
+
+Return JSON only:
+{{"group_verdicts": [{{"group": "...", "verdict": "coherent", "note": ""}}],
+  "moves": [{{"leaf_id": 12, "to_group": "...", "reason": "..."}}],
+  "renames": [{{"level": "group", "old": "...", "new": "...", "reason": "..."}}]}}

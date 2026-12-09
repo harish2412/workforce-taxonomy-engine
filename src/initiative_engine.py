@@ -445,6 +445,6 @@ class InitiativeEngine:
                 if self.cooc is not None:
                     row["cooccurrence_jaccard"] = float(self.cooc[i, j])
                 row["evidence"] = ("semantic: cosine of Qwen3-8B centroids" if not w or self.cooc is None else
-                                   f"{1 - w:.2f} x semantic + {w:.2f} x projected co-occurrence")
+                                   f"{1 - w:.2f} x semantic + {w:.2f} x co-occurrence in shared postings")
                 rows.append(row)
         return pd.DataFrame(rows)

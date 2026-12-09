@@ -16,6 +16,7 @@ Rules:
    customer communication) belongs in cross-functional groups rather than being split by industry.
 4. Names are specific and short (at most 6 words). Avoid "General", "Other", "Miscellaneous".
 5. Each group and domain gets a one-sentence description of what unites its members.
+6. {prior_names}
 
 Return JSON only, in this shape:
 {{"domains": [{{"name": "...", "description": "...",
