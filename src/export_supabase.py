@@ -1,11 +1,13 @@
-"""Precompute everything the React demo shows and load it into Supabase (no GPU at demo time).
+"""Everything the React demo shows, precomputed and loaded into Supabase: the single source of truth.
 
-    python src/export_supabase.py --dump      # build outputs/supabase/*.json from the current config (no network)
-    python src/export_supabase.py --load      # upload those files; needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
-                                              # in the environment (Explorer shell only; never in a file or the repo)
---dump runs the engine on every ready-to-run initiative (config demo_initiatives, the gold set and the test query
-set) using cached embeddings, so it needs no GPU once those are cached. --load replaces the rows of each table.
-The tables are created by supabase/schema.sql; the frontend reads them with the anon key (docs/SUPABASE.md).
+    python src/export_supabase.py --dump      # build outputs/supabase/<table>.json and supabase/schema.sql (no network)
+    # Supabase dashboard -> SQL Editor: run supabase/schema.sql (drops and recreates the tables, read-only access)
+    python src/export_supabase.py --load      # upload; needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the shell
+                                              # (Explorer only; never in a file, the repo or the frontend)
+--dump reads the current config.yaml (the final taxonomies) and every evaluation output, and runs the engine on
+every ready-made initiative (demo, gold set, test set) from cached embeddings, so it needs no GPU. The schema is
+generated from the data itself, so it always matches what is loaded; outputs/supabase/columns.csv lists every
+column with its type, for docs/SUPABASE.md. Tables whose source file is missing are skipped and listed.
 """
 from __future__ import annotations
 
@@ -13,6 +15,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,110 +29,290 @@ from initiative_engine import InitiativeEngine, MissingEmbedding, load_config  #
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs/supabase"
-TABLES = ["meta", "skill_topics", "task_topics", "task_skill_mapping", "examples", "metrics"]
-KEYS = {"meta": "key", "skill_topics": "id", "task_topics": "id", "task_skill_mapping": "task_id",
-        "examples": "id", "metrics": "key"}
+SCHEMA = ROOT / "supabase/schema.sql"
+JSON_COLS = {"phrases", "tasks", "skills", "seniority", "evidence"}
 
 
 def clean(v):
     """JSON-safe values: numpy scalars to Python, NaN to None."""
     if isinstance(v, dict):
-        return {k: clean(x) for k, x in v.items()}
+        return {str(k): clean(x) for k, x in v.items()}
     if isinstance(v, (list, tuple)):
         return [clean(x) for x in v]
+    if v is pd.NA or v is pd.NaT:
+        return None
     if isinstance(v, np.generic):
         v = v.item()
-    if isinstance(v, float) and math.isnan(v):
+    if isinstance(v, float) and (math.isnan(v) or math.isinf(v)):
         return None
     return v
 
 
-def initiatives(cfg) -> pd.DataFrame:
-    rows = [{"id": f"D{i:02d}", "initiative": t, "source": "demo"} for i, t in enumerate(cfg.get("demo_initiatives", []), 1)]
-    gold = pd.read_csv(ROOT / cfg["gold_set"]["csv"])
-    rows += [{"id": f"G{int(r.initiative_id):02d}", "initiative": r.initiative_name, "source": "gold set"}
-             for r in gold.itertuples()]
-    tq = ROOT / "data/eval/test_queries.csv"
-    if tq.exists():
-        rows += [{"id": r.query_id, "initiative": r.initiative, "source": "test set"} for r in pd.read_csv(tq).itertuples()]
-    return pd.DataFrame(rows).drop_duplicates("initiative")
+def snake(c) -> str:
+    c = re.sub(r"[^0-9a-zA-Z]+", "_", str(c)).strip("_").lower()
+    return c if not c[:1].isdigit() else f"c_{c}"
+
+
+def read(path, **kw):
+    p = ROOT / path
+    return pd.read_csv(p, **kw) if p.exists() else None
+
+
+class Tables:
+    def __init__(self):
+        self.tables, self.keys, self.skipped = {}, {}, []
+
+    def add(self, name, df, key, note=""):
+        if df is None or (isinstance(df, pd.DataFrame) and df.empty):
+            self.skipped.append(f"{name} ({note or 'no data'})")
+            return
+        df = df.copy()
+        df.columns = [snake(c) for c in df.columns]
+        key = [snake(k) for k in ([key] if isinstance(key, str) else key)]
+        df = df.drop_duplicates(key)
+        self.tables[name], self.keys[name] = df, key
+
+    def sql_type(self, s: pd.Series) -> str:
+        if s.name in JSON_COLS or s.map(lambda v: isinstance(v, (list, dict))).any():
+            return "jsonb"
+        if pd.api.types.is_bool_dtype(s):
+            return "boolean"
+        if pd.api.types.is_integer_dtype(s):
+            return "bigint"
+        if pd.api.types.is_float_dtype(s):
+            return "double precision"
+        return "text"
+
+    def write(self):
+        OUT.mkdir(parents=True, exist_ok=True)
+        SCHEMA.parent.mkdir(parents=True, exist_ok=True)
+        sql = ["-- Generated by src/export_supabase.py --dump. Run in the Supabase SQL editor before --load.",
+               "-- Drops and recreates every table; row-level security allows the anon role to SELECT only.", ""]
+        cols = []
+        for name, df in self.tables.items():
+            defs = []
+            for c in df.columns:
+                t = self.sql_type(df[c])
+                defs.append(f"  {c} {t}")
+                cols.append({"table": name, "column": c, "type": t,
+                             "example": next((str(v)[:80] for v in df[c] if clean(v) is not None), "")})
+            sql += [f"drop table if exists {name} cascade;",
+                    f"create table {name} (\n" + ",\n".join(defs) + f",\n  primary key ({', '.join(self.keys[name])})\n);",
+                    f"alter table {name} enable row level security;",
+                    f'create policy "public read" on {name} for select to anon, authenticated using (true);', ""]
+            rows = [clean({k: v for k, v in r.items()}) for r in df.to_dict("records")]
+            (OUT / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False))
+            print(f"  {name}: {len(df):,} rows, {len(df.columns)} columns")
+        SCHEMA.write_text("\n".join(sql))
+        pd.DataFrame(cols).to_csv(OUT / "columns.csv", index=False)
+        (OUT / "keys.json").write_text(json.dumps(self.keys))
+        if self.skipped:
+            print("Skipped (source file missing): " + "; ".join(self.skipped))
+        print(f"Saved {OUT} and {SCHEMA}")
 
 
 def dump():
     cfg = load_config()
     eng = InitiativeEngine(cfg)
+    T = Tables()
     sk, tk = eng.skills, eng.tasks
     req = set(getattr(eng, "excluded_skill_ids", set()))
-    skill_rows = [{"id": int(r.topic_id), "name": r.skill, "description": r.description, "group_name": r.group,
-                   "domain": r.domain, "status": r.status, "is_requirement": int(r.topic_id) in req,
-                   "size": int(r.size), "esco_nearest": r.esco_nearest} for r in sk.itertuples()]
-    tax = pd.read_csv(ROOT / cfg["tasks"]["taxonomy_csv"]).set_index("task_id")
-    task_rows = []
-    for r in tk.itertuples():
-        t = tax.loc[r.task_id] if r.task_id in tax.index else {}
-        task_rows.append({"id": str(r.task_id), "name": r.task, "description": t.get("description", ""),
-                          "group_name": t.get("l2_name", ""), "domain": t.get("l3_name", ""),
-                          "status": t.get("status", ""), "size": int(r.size),
-                          "postings": t.get("postings"), "job_families": t.get("job_families", ""),
-                          **{f"example_{i}": t.get(f"example_{i}", "") for i in (1, 2, 3)}})
-    shared = {}
-    mp = ROOT / "outputs/own_tasks/task_skill_mapping.csv"  # src/cooccurrence.py --direct
-    if mp.exists():
-        mm = pd.read_csv(mp, dtype={"task_topic_id": str})
-        shared = {(a, int(b)): int(c) for a, b, c in zip(mm["task_topic_id"], mm["skill_topic_id"],
-                                                          mm["shared_posting_count"])}
-    mapping = []
-    for i, t in enumerate(tk.itertuples()):
-        for rank, j in enumerate(np.argsort(-eng.task_skill[i])[:10], 1):
-            sid = int(sk["topic_id"].iloc[j])
-            mapping.append({"task_id": str(t.task_id), "skill_id": sid, "semantic": float(eng.task_skill_sem[i, j]),
-                            "cooccurrence": float(eng.cooc[i, j]) if eng.cooc is not None else None,
-                            "shared_postings": shared.get((str(t.task_id), sid)),
-                            "affinity": float(eng.task_skill[i, j]), "rank": rank})
 
-    examples, skipped = [], []
-    for q in initiatives(cfg).itertuples():
+    # ---- skill side
+    stax = read(cfg["skills"]["taxonomy_csv"])
+    esco = read(cfg["skills"].get("esco_eval_csv") or "", ) if cfg["skills"].get("esco_eval_csv") else None
+    skills = pd.DataFrame({"id": sk["topic_id"].astype(int), "name": sk["skill"], "description": sk["description"],
+                           "group_name": sk["group"], "domain": sk["domain"], "status": sk["status"],
+                           "is_requirement": sk["topic_id"].isin(req), "statements": sk["size"]})
+    if stax is not None and "quality_rating" in stax:
+        skills["quality"] = skills["id"].map(dict(zip(stax["skill_id"], stax["quality_rating"])))
+    excluded = stax[stax["skill_id"].isin(req)] if stax is not None else None  # requirement topics, kept for browsing
+    if excluded is not None and len(excluded):
+        skills = pd.concat([skills, pd.DataFrame({
+            "id": excluded["skill_id"].astype(int), "name": excluded["skill_name"],
+            "description": excluded["short_description"], "group_name": excluded["parent_group"],
+            "domain": excluded["top_level_domain"], "status": excluded["status"], "is_requirement": True,
+            "statements": excluded["statement_count"]})], ignore_index=True)
+    if esco is not None:
+        e = esco.set_index("topic")
+        for src, dst in [("coverage_0.7", "esco_coverage"), ("mean_similarity", "esco_mean_similarity"),
+                         ("purity_l1", "esco_purity_l1"), ("top_esco_group_l1", "esco_top_group"),
+                         ("nearest_esco_skills", "esco_nearest_skills")]:
+            if src in e:
+                skills[dst] = skills["id"].map(e[src])
+    T.add("skill_topics", skills, "id")
+
+    # ---- task side
+    ttax = read(cfg["tasks"]["taxonomy_csv"], dtype={"task_id": str})
+    onet = read("outputs/own_tasks/task_onet_coverage.csv")
+    tasks = pd.DataFrame({"id": tk["task_id"].astype(str), "name": tk["task"], "description": tk["description"],
+                          "group_name": tk["group"], "domain": tk["area"], "status": tk["status"],
+                          "statements": tk["size"]})
+    if ttax is not None:
+        t = ttax.set_index("task_id")
+        for c in ["postings", "job_families", "example_1", "example_2", "example_3"]:
+            if c in t:
+                tasks[c] = tasks["id"].map(t[c])
+    if onet is not None:
+        o = onet.set_index("topic_id")
+        for src, dst in [("coverage_0.7", "onet_coverage"), ("mean_similarity", "onet_mean_similarity"),
+                         ("top_gwa", "onet_top_gwa"), ("top_gwa_example_dwa", "onet_top_gwa_example"),
+                         ("nearest_onet_tasks", "onet_nearest_tasks")]:
+            if src in o:
+                tasks[dst] = tasks["id"].map(o[src])
+    T.add("task_topics", tasks, "id")
+
+    # ---- hierarchy (both sides): one row per domain and group
+    rows = []
+    for side, df, gcol, dcol in [("skill", skills, "group_name", "domain"), ("task", tasks, "group_name", "domain")]:
+        for d, g in df.groupby(dcol):
+            rows.append({"side": side, "level": "domain", "name": d, "parent": None, "topics": len(g)})
+            for grp, gg in g.groupby(gcol):
+                rows.append({"side": side, "level": "group", "name": grp, "parent": d, "topics": len(gg)})
+    for side, path in [("skill", "outputs/skill_leiden/skill_hierarchy.csv"), ("task", "outputs/own_tasks/task_hierarchy.csv")]:
+        h = read(path)
+        if h is not None:
+            desc = {**dict(zip(h["l2_name"], h.get("l2_description", ""))), **dict(zip(h["l3_name"], h.get("l3_description", "")))}
+            for r in rows:
+                if r["side"] == side:
+                    r["description"] = desc.get(r["name"], "")
+    T.add("hierarchy", pd.DataFrame(rows), ["side", "level", "name"])
+
+    # ---- task-skill mapping: every pair, at the configured weight
+    shared = {}
+    mp = read("outputs/own_tasks/task_skill_mapping.csv", dtype={"task_topic_id": str})
+    if mp is not None:
+        shared = {(a, int(b)): int(c) for a, b, c in zip(mp["task_topic_id"], mp["skill_topic_id"], mp["shared_posting_count"])}
+    m = []
+    for i, t in enumerate(tk.itertuples()):
+        for rank, j in enumerate(np.argsort(-eng.task_skill[i]), 1):
+            sid = int(sk["topic_id"].iloc[j])
+            m.append({"task_id": str(t.task_id), "skill_id": sid, "rank": rank,
+                      "semantic": float(eng.task_skill_sem[i, j]),
+                      "cooccurrence": float(eng.cooc[i, j]) if eng.cooc is not None else None,
+                      "shared_postings": shared.get((str(t.task_id), sid)), "affinity": float(eng.task_skill[i, j])})
+    T.add("task_skill_mapping", pd.DataFrame(m), ["task_id", "skill_id"])
+
+    # ---- postings and what each contains
+    posts = read("data/raw/sample_postings.csv")
+    pred = read("outputs/seniority/predictions.csv")
+    if posts is not None:
+        p = posts[[c for c in ["job_id", "title", "company_name", "job_family", "experience_level", "formatted_work_type",
+                               "location", "description"] if c in posts]].copy()
+        if pred is not None:
+            pr = pred.set_index("job_id")
+            for c in [c for c in pred.columns if c.startswith("p_")] + ["predicted", "band", "n_skill_topics"]:
+                if c in pr:
+                    p[("seniority_" + c) if not c.startswith("seniority") else c] = p["job_id"].map(pr[c])
+        T.add("postings", p, "job_id")
+    tstm = read(cfg["tasks"]["statements_csv"], dtype={"posting_id": str})
+    if tstm is not None:
+        g = read("outputs/eval/grounding_tasks.csv")
+        ok = dict(zip(g["statement_id"], g["status"].isin(["exact", "normalized"]))) if g is not None else {}
+        T.add("posting_tasks", pd.DataFrame({
+            "statement_id": tstm["statement_id"], "job_id": pd.to_numeric(tstm["posting_id"], errors="coerce").astype("Int64"),
+            "task_id": tstm["task_id"].astype(str), "task_text": tstm["text"], "quote": tstm.get("evidence"),
+            "grounded": tstm["statement_id"].map(ok) if ok else None}), "statement_id")
+    links = read(cfg["skills"]["postings_csv"], dtype={"job_id": str}) if cfg["skills"].get("postings_csv") else None
+    if links is not None:
+        u = pd.read_csv(ROOT / cfg["skills"]["statements_csv"])
+        lab = dict(zip(u["statement_id"], np.load(ROOT / cfg["skills"]["labels_npy"])))
+        T.add("posting_skills", pd.DataFrame({
+            "mention_id": links["mention_id"], "statement_id": links["statement_id"],
+            "job_id": pd.to_numeric(links["job_id"], errors="coerce").astype("Int64"),
+            "skill_id": links["statement_id"].map(lab).astype("Int64"), "skill_text": links["text"],
+            "quote": links["quote"], "section": links["section"], "level": links.get("level"),
+            "category": links.get("category")}), "mention_id")
+
+    # ---- ready-made initiatives
+    inits = [{"id": f"D{i:02d}", "initiative": t, "source": "demo"} for i, t in enumerate(cfg.get("demo_initiatives", []), 1)]
+    gold = pd.read_csv(ROOT / cfg["gold_set"]["csv"])
+    inits += [{"id": f"G{int(r.initiative_id):02d}", "initiative": r.initiative_name, "source": "gold set"}
+              for r in gold.itertuples()]
+    tq = read("data/eval/test_queries.csv")
+    if tq is not None:
+        inits += [{"id": r.query_id, "initiative": r.initiative, "source": "test set", "expected_status": r.expected_status}
+                  for r in tq.itertuples()]
+    ex, skipped = [], []
+    seen = set()
+    for q in inits:
+        if q["initiative"] in seen:
+            continue
+        seen.add(q["initiative"])
         try:
             try:
-                res = eng.run(q.initiative, use_llm=True, allow_model=False)
-            except MissingEmbedding:  # phrases not cached: initiative only
-                res = eng.run(q.initiative, use_llm=False, allow_model=False)
+                res = eng.run(q["initiative"], use_llm=True, allow_model=False)
+            except MissingEmbedding:  # decomposition phrases not cached: initiative only
+                res = eng.run(q["initiative"], use_llm=False, allow_model=False)
         except MissingEmbedding:
-            skipped.append(q.id)
+            skipped.append(q["id"])
             continue
         t, s = res["tasks"], res["skills"]
-        examples.append({
-            "id": q.id, "initiative": q.initiative, "source": q.source,
-            "status": query_status(t["score"].head(5).to_numpy(), eng.weak_task_score),
-            "weak_match": bool(res["weak_match"]), "top_task_score": float(res["top_task_score"]),
-            "phrases": res["phrases"],
-            "tasks": [{"id": str(r.task_id), "name": r.task, "score": float(r.score), "evidence": r.evidence}
-                      for r in t.itertuples()],
-            "skills": [{"id": int(r.topic_id), "name": r.skill, "score": float(r.score), "direct": float(r.direct),
-                        "via_tasks": float(r.via_tasks), "linked_task": r.linked_task, "group": r.group,
-                        "domain": r.domain, "evidence": r.evidence} for r in s.itertuples()],
-            "seniority": res.get("seniority")})
+        ex.append({**{k: v for k, v in q.items()},
+                   "status": query_status(t["score"].head(5).to_numpy(), eng.weak_task_score),
+                   "weak_match": bool(res["weak_match"]), "top_task_score": float(res["top_task_score"]),
+                   "phrases": res["phrases"],
+                   "tasks": [{"rank": k + 1, "task_id": str(r.task_id), "name": r.task, "score": float(r.score),
+                              "evidence": r.evidence} for k, r in enumerate(t.itertuples())],
+                   "skills": [{"rank": k + 1, "skill_id": int(r.topic_id), "name": r.skill, "score": float(r.score),
+                               "direct": float(r.direct), "via_tasks": float(r.via_tasks), "linked_task": r.linked_task,
+                               "evidence": r.evidence} for k, r in enumerate(s.itertuples())],
+                   "seniority": res.get("seniority")})
+    T.add("initiatives", pd.DataFrame(ex), "id")
+
+    # ---- evaluations
+    per = read("outputs/eval/gold_eval_per_initiative.csv")
+    T.add("gold_eval", per, [c for c in ["initiative_id", "llm_decomposition", "alpha", "cooc_weight"] if per is not None and c in per] or ["initiative_id"],
+          "outputs/eval/gold_eval_per_initiative.csv")
+    T.add("gold_eval_summary", read("outputs/eval/gold_eval_summary.csv"),
+          ["llm_decomposition", "alpha", "dedupe", "cooc_weight"], "outputs/eval/gold_eval_summary.csv")
+    T.add("test_query_results", read("outputs/eval/test_queries_results.csv"), "query_id", "evaluate_test_queries.py")
+    T.add("clustering_comparison", read("outputs/eval/clustering_method_comparison.csv"), ["side", "method"])
+    sweeps = [read(f"outputs/eval/leiden_sweep_{s}.csv") for s in ["task", "skill_gemini", "skill"]]
+    sw = [d.assign(side=s) for d, s in zip(sweeps, ["task", "skill (Gemini v3)", "skill (Rule + NLP)"]) if d is not None]
+    T.add("leiden_sweeps", pd.concat(sw, ignore_index=True) if sw else None, ["side", "target"])
+    T.add("extractor_comparison", pd.concat([d.assign(matching=m) for d, m in
+                                             [(read("outputs/eval/extractor_comparison.csv"), "lexical"),
+                                              (read("outputs/eval/extractor_comparison_semantic.csv"), "semantic")]
+                                             if d is not None], ignore_index=True)
+          if any(read(p) is not None for p in ["outputs/eval/extractor_comparison.csv",
+                                               "outputs/eval/extractor_comparison_semantic.csv"]) else None,
+          ["method", "matching"])
+
+    # ---- seniority and internal mobility
+    T.add("seniority_summary", read("outputs/seniority/summary.csv"), "model", "src/seniority.py")
+    T.add("seniority_by_family", read("outputs/seniority/by_family.csv"), "job_family", "src/seniority.py")
+    T.add("seniority_skill_signals", read("outputs/seniority/topic_signals.csv"), "skill_id", "src/seniority.py")
+    T.add("internal_mobility", read("outputs/seniority/mobility_by_family.csv"), ["job_family", "skill_id"],
+          "src/internal_mobility.py")
+
+    # ---- headline numbers and build facts
     metrics = []
-    gs = ROOT / "outputs/eval/gold_eval_summary.csv"
-    if gs.exists():
-        row = pd.read_csv(gs).iloc[0]
-        for k in ["task_P@1", "task_R@3", "task_hit@3", "skill_P@1", "skill_R@5"]:
-            if k in row:
-                metrics.append({"key": k, "value": float(row[k]), "label": k.replace("_", " "), "section": "gold set"})
-    meta = [{"key": "built_at", "value": datetime.now(timezone.utc).isoformat(timespec="seconds")},
-            {"key": "task_taxonomy", "value": cfg["tasks"]["taxonomy_csv"]},
-            {"key": "skill_taxonomy", "value": cfg["skills"]["taxonomy_csv"]},
-            {"key": "cooc_weight", "value": str(cfg["scoring"].get("cooc_weight", 0))},
-            {"key": "weak_threshold", "value": f"{eng.weak_task_score:.4f}"}]
-    OUT.mkdir(parents=True, exist_ok=True)
-    for name, rows in [("meta", meta), ("skill_topics", skill_rows), ("task_topics", task_rows),
-                       ("task_skill_mapping", mapping), ("examples", examples), ("metrics", metrics)]:
-        (OUT / f"{name}.json").write_text(json.dumps(clean(rows), ensure_ascii=False))
-        print(f"  {name}: {len(rows):,} rows")
+    gs = read("outputs/eval/gold_eval_summary.csv")
+    if gs is not None:
+        w = float(cfg["scoring"].get("cooc_weight", 0) or 0)
+        mask = gs["alpha"] == cfg["scoring"]["alpha"]
+        if "llm_decomposition" in gs:
+            mask &= ~gs["llm_decomposition"].astype(bool)
+        if "cooc_weight" in gs:
+            mask &= gs["cooc_weight"].fillna(0) == w
+        row = (gs[mask] if mask.any() else gs).iloc[0]
+        metrics += [{"key": k, "value": float(row[k]), "section": "gold set"} for k in gs.columns
+                    if "@" in k and pd.notna(row[k])]
+    metrics.append({"key": "weak_threshold", "value": float(eng.weak_task_score), "section": "engine"})
+    T.add("metrics", pd.DataFrame(metrics), "key")
+    T.add("meta", pd.DataFrame([
+        {"key": "built_at", "value": datetime.now(timezone.utc).isoformat(timespec="seconds")},
+        {"key": "skill_taxonomy", "value": cfg["skills"]["taxonomy_csv"]},
+        {"key": "skill_statements", "value": cfg["skills"]["statements_csv"]},
+        {"key": "task_taxonomy", "value": cfg["tasks"]["taxonomy_csv"]},
+        {"key": "cooc_weight", "value": str(cfg["scoring"].get("cooc_weight", 0))},
+        {"key": "alpha", "value": str(cfg["scoring"]["alpha"])},
+        {"key": "skipped_initiatives", "value": " ".join(skipped)}]), "key")
+    T.write()
     if skipped:
-        print(f"Skipped {len(skipped)} initiatives with no cached embedding: {' '.join(skipped)} "
-              "(embed them on a GPU node with src/precompute.py --embed or evaluate_test_queries.py --embed)")
-    print(f"Saved {OUT}")
+        print(f"Initiatives with no cached embedding (not in Supabase): {' '.join(skipped)}; embed them on a GPU "
+              "node (src/precompute.py --embed, src/evaluate_test_queries.py --embed), then --dump again.")
 
 
 def load():
@@ -138,20 +321,19 @@ def load():
     url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if not url or not key:
         sys.exit("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in this shell first (read -s, then export).")
+    keys = json.loads((OUT / "keys.json").read_text())
     h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
          "Prefer": "resolution=merge-duplicates,return=minimal"}
-    for name in ["task_skill_mapping", "examples", "metrics", "meta", "task_topics", "skill_topics"]:  # children first
-        r = requests.delete(f"{url}/rest/v1/{name}?{KEYS[name]}=not.is.null", headers=h, timeout=60)
-        if r.status_code >= 300:
-            sys.exit(f"Clearing {name} failed ({r.status_code}): {r.text[:200]}")
-    for name in TABLES:
+    for name, k in keys.items():
         rows = json.loads((OUT / f"{name}.json").read_text())
         for i in range(0, len(rows), 500):
-            r = requests.post(f"{url}/rest/v1/{name}", headers=h, data=json.dumps(rows[i:i + 500]), timeout=120)
+            r = requests.post(f"{url.rstrip('/')}/rest/v1/{name}?on_conflict={','.join(k)}", headers=h,
+                              data=json.dumps(rows[i:i + 500]), timeout=120)
             if r.status_code >= 300:
-                sys.exit(f"Loading {name} failed ({r.status_code}): {r.text[:300]}")
+                sys.exit(f"Loading {name} failed ({r.status_code}): {r.text[:300]}\n"
+                         "Did you run supabase/schema.sql from this same --dump first?")
         print(f"  {name}: {len(rows):,} rows loaded")
-    print("Done. Check in the Supabase Table Editor, then share only the URL and the anon key with the frontend.")
+    print("Done. Check row counts in the Table Editor; give the frontend only the URL and the anon key.")
 
 
 if __name__ == "__main__":

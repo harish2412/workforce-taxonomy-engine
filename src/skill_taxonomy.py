@@ -1,9 +1,11 @@
 """Full Leiden rebuild of the skill taxonomy: name, build the hierarchy, review, export (Harish, Dec 9 addendum).
 
-Same 4,974 skill statements and Qwen3-Embedding-8B vectors as the k-means taxonomy; only the clustering changes.
-The k-means taxonomy (outputs/skill_taxonomy_k100_final.csv) stays untouched as the fallback.
+Built on the Gemini v3 statements (--source gemini, the default); --source rulenlp runs the same steps on the
+Rule + NLP statements for the ablation. The k-means Rule + NLP taxonomy (outputs/skill_taxonomy_k100_final.csv)
+stays untouched as the fallback.
 
-    python src/leiden_sweep.py --side skill            # choose the topic count (CPU, about 45 minutes)
+    python src/build_gemini_statements.py [--embed]  # Gemini v3 statement table, then embeddings (GPU)
+    python src/leiden_sweep.py --side skill_gemini     # choose the topic count (CPU, about 45 minutes)
     python src/skill_taxonomy.py name                  # Claude names and rates every topic, and marks requirements
     python src/skill_taxonomy.py hierarchy             # Claude proposes domains/groups reusing the k-means names,
                                                        # a second model reviews it; writes the human check sheet
@@ -31,15 +33,27 @@ from hierarchy_review import review  # noqa: E402
 from task_taxonomy import STATUS, cluster_text, make_llm, top_keywords, unit  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-STATEMENTS = ROOT / "data/processed/unique_statements_cleaned.csv"
-EMB = ROOT / "data/processed/embeddings.npy"
-CHOICE = ROOT / "outputs/eval/leiden_choice_skill.json"
-OUT = ROOT / "outputs/skill_leiden"
+SOURCES = {  # statements, embeddings, sweep choice, output folder
+    "gemini": ("data/processed/gemini_unique_statements.csv", "data/processed/gemini_embeddings.npy",
+               "outputs/eval/leiden_choice_skill_gemini.json", "outputs/skill_leiden"),
+    "rulenlp": ("data/processed/unique_statements_cleaned.csv", "data/processed/embeddings.npy",
+                "outputs/eval/leiden_choice_skill.json", "outputs/skill_leiden_rulenlp"),
+}
+STATEMENTS, EMB, CHOICE, OUT = (ROOT / p for p in SOURCES["gemini"])
 TOPICS = OUT / "skill_topics.csv"
 HIER = OUT / "skill_hierarchy.csv"
 TAX = OUT / "skill_taxonomy.csv"
 ESCO_TOPICS = OUT / "topics.csv"
 FINAL_LABELS = ROOT / "data/processed/skill_leiden_labels.npy"
+
+
+def configure(source: str):
+    """Point every path at one statement source (gemini = final, rulenlp = ablation)."""
+    global STATEMENTS, EMB, CHOICE, OUT, TOPICS, HIER, TAX, ESCO_TOPICS, FINAL_LABELS
+    STATEMENTS, EMB, CHOICE, OUT = (ROOT / p for p in SOURCES[source])
+    TOPICS, HIER, TAX, ESCO_TOPICS = OUT / "skill_topics.csv", OUT / "skill_hierarchy.csv", OUT / "skill_taxonomy.csv", OUT / "topics.csv"
+    FINAL_LABELS = ROOT / ("data/processed/skill_leiden_labels.npy" if source == "gemini"
+                           else "data/processed/skill_leiden_rulenlp_labels.npy")
 NAMES_CHECK = ROOT / "outputs/review/skill_topic_names_check.csv"
 HIER_CHECK = ROOT / "outputs/review/skill_hierarchy_check.csv"
 PRIOR = ROOT / "outputs/topics/hierarchy_k100_v2_final.csv"
@@ -48,10 +62,11 @@ REQ_DOMAIN = "Job Requirements & Work Conditions"
 
 
 def choice(n=None):
+    side = "skill_gemini" if "gemini" in CHOICE.name else "skill"
     if n:
-        return n, ROOT / f"data/processed/skill_leiden_labels_n{n}.npy"
+        return n, ROOT / f"data/processed/{side}_leiden_labels_n{n}.npy"
     if not CHOICE.exists():
-        sys.exit("Run `python src/leiden_sweep.py --side skill` first (or pass --n).")
+        sys.exit(f"Run `python src/leiden_sweep.py --side {side}` first (or pass --n).")
     c = json.loads(CHOICE.read_text())
     return int(c["topics"]), ROOT / c["labels"]
 
@@ -59,6 +74,8 @@ def choice(n=None):
 def load(n=None):
     k, path = choice(n)
     texts = pd.read_csv(STATEMENTS)["statement"].astype(str).to_numpy()
+    if not EMB.exists():
+        sys.exit(f"{EMB} missing: run `python src/build_gemini_statements.py --embed` on a GPU node.")
     X = unit(np.load(EMB))
     lab = np.load(path)
     assert len(texts) == len(X) == len(lab), "statements, embeddings and labels don't line up"
@@ -96,6 +113,9 @@ def name(n=None, model=MODEL, workers=8):
                          "size": int(len(idx)), "keywords": ", ".join(keywords[c]),
                          "examples": " | ".join(texts[order])})
             print(f"[{len(rows)}/{len(prompts)}] {c} {rows[-1]['name']} ({q}, {kind})")
+    if not rows:
+        sys.exit("Every naming call failed (see the FAILED lines above); nothing was written. Fix the cause "
+                 "(often: ANTHROPIC_API_KEY not set in this shell) and run `name` again.")
     topics = pd.DataFrame(rows).sort_values("topic_id")
     OUT.mkdir(parents=True, exist_ok=True)
     topics.to_csv(TOPICS, index=False)
@@ -123,6 +143,8 @@ def prior_names(prior: Path) -> str:
 def hierarchy(n=None, model=MODEL, reviewer=REVIEWER, prior=PRIOR):
     k, texts, X, lab = load(n)
     topics = pd.read_csv(TOPICS)
+    if set(topics["topic_id"]) != set(np.unique(lab).tolist()):
+        sys.exit(f"{TOPICS} does not match the current partition: run `name` first.")
     leaves = topics[topics["status"] != "noise"].copy()
     cent = {int(c): unit(X[lab == c].mean(0)) for c in leaves["topic_id"]}
     req = sorted(leaves.loc[leaves["kind"] == "requirement", "topic_id"].astype(int))
@@ -264,8 +286,12 @@ def export(n=None):
     print(f"Exported {len(tax)} skill topics ({len(req)} requirement topics, "
           f"{int((final < 0).sum())} statements in noise topics left out) -> {TAX}")
     print("ESCO evaluation of the new topics:\n"
-          f"  python src/evaluate_esco.py --labels {FINAL_LABELS.relative_to(ROOT)} --topics {ESCO_TOPICS.relative_to(ROOT)} --tag leiden")
+          f"  python src/evaluate_esco.py --labels {FINAL_LABELS.relative_to(ROOT)} --topics {ESCO_TOPICS.relative_to(ROOT)} "
+          f"--emb {EMB.relative_to(ROOT)} --statements {STATEMENTS.relative_to(ROOT)} --tag leiden")
     print("To switch the engine, set in config.yaml under skills:\n"
+          f"  statements_csv: {STATEMENTS.relative_to(ROOT)}\n"
+          f"  embeddings_npy: {EMB.relative_to(ROOT)}\n"
+          "  postings_csv: data/processed/gemini_statement_postings.csv\n"
           f"  labels_npy: {FINAL_LABELS.relative_to(ROOT)}\n"
           f"  taxonomy_csv: {TAX.relative_to(ROOT)}\n"
           "  hierarchy_override_csv: null\n"
@@ -274,16 +300,31 @@ def export(n=None):
           "  exclude_requirement_branch: false")
 
 
+def ablation_topics(n=None):
+    """Rule + NLP with Leiden, for the ablation: labels and a placeholder topics file so evaluate_esco.py can score
+    coverage and purity without naming (names do not affect those numbers)."""
+    k, texts, X, lab = load(n)
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.save(FINAL_LABELS, lab)
+    pd.DataFrame({"topic": sorted(set(lab.tolist())), "name": [f"topic {t}" for t in sorted(set(lab.tolist()))],
+                  "status": "keep"}).to_csv(ESCO_TOPICS, index=False)
+    print(f"{k} topics -> {FINAL_LABELS} and {ESCO_TOPICS}\n"
+          f"  python src/evaluate_esco.py --labels {FINAL_LABELS.relative_to(ROOT)} --topics {ESCO_TOPICS.relative_to(ROOT)} "
+          f"--emb {EMB.relative_to(ROOT)} --statements {STATEMENTS.relative_to(ROOT)} --tag leiden_rulenlp")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["name", "hierarchy", "apply-check", "export"])
+    ap.add_argument("step", choices=["name", "hierarchy", "apply-check", "export", "ablation-topics"])
+    ap.add_argument("--source", choices=list(SOURCES), default="gemini")
     ap.add_argument("--n", type=int, help="use this Leiden topic count instead of the sweep's choice")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--reviewer", default=REVIEWER)
     ap.add_argument("--prior", type=Path, default=PRIOR)
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
-    {"name": lambda: name(a.n, a.model, a.workers), "hierarchy": lambda: hierarchy(a.n, a.model, a.reviewer, a.prior),
+    configure(a.source)
+    {"ablation-topics": lambda: ablation_topics(a.n), "name": lambda: name(a.n, a.model, a.workers), "hierarchy": lambda: hierarchy(a.n, a.model, a.reviewer, a.prior),
      "apply-check": apply_check, "export": lambda: export(a.n)}[a.step]()
 
 

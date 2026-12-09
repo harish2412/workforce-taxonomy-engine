@@ -229,6 +229,9 @@ def name(k=None, model=MODEL, workers=8):
                          "job_families": "; ".join(f"{f} ({n})" for f, n in fam.head(3).items() if f),
                          "keywords": ", ".join(keywords[c])})
             print(f"[{len(rows)}/{len(prompts)}] {tid(int(c))} {rows[-1]['name']} ({q})")
+    if not rows:
+        sys.exit("Every naming call failed (see the FAILED lines above); nothing was written. Fix the cause "
+                 "(often: ANTHROPIC_API_KEY not set in this shell) and run `name` again.")
     topics = pd.DataFrame(rows).sort_values("cluster")
     OUT.mkdir(parents=True, exist_ok=True)
     topics.to_csv(TOPICS, index=False)
@@ -287,9 +290,13 @@ def archive(name: str):
 def hierarchy(model=MODEL, reviewer=REVIEWER, prior=None):
     k = chosen_k()
     topics = pd.read_csv(TOPICS)
+    lab = np.load(labels_path(k))
+    if set(topics["cluster"]) != set(np.unique(lab).tolist()):
+        sys.exit(f"{TOPICS} names {len(topics)} topics but the current partition has {len(np.unique(lab))}: "
+                 "run `name` first (it was probably made for an earlier partition).")
     leaves = topics[topics["status"] != "noise"].copy()
     meta, X = pd.read_csv(META), unit(np.load(EMB))
-    cent = centroids(meta, X, np.load(labels_path(k)))
+    cent = centroids(meta, X, lab)
     table = "\n".join(f"{r.cluster} | {r.name} | {str(r.description)[:160]} | {r.quality_rating} | {r.size} | "
                       f"{r.job_families}" for r in leaves.itertuples())
     g = max(6, round(len(leaves) / 4))

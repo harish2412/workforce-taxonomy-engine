@@ -59,7 +59,30 @@ def check_tasks(cfg, desc: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def check_skills_linked(cfg, desc: dict) -> pd.DataFrame:
+    """Gemini statement table: every mention carries its posting and quote; the quote must be in that posting."""
+    uniq = pd.read_csv(ROOT / cfg["skills"]["statements_csv"])
+    links = pd.read_csv(ROOT / cfg["skills"]["postings_csv"], dtype={"job_id": str})
+    links["found"] = [norm(q) in norm(desc.get(j, "")) for q, j in zip(links["quote"].fillna(""), links["job_id"])]
+    rows = []
+    by = {k: g for k, g in links.groupby("statement_id")}
+    for u in uniq.itertuples():
+        g = by.get(u.statement_id)
+        if g is None:
+            rows.append({"statement": u.statement, "n_postings": 0, "n_grounded": 0, "grounded": False})
+            continue
+        ok = g[g["found"]]
+        ex = (ok if len(ok) else g).iloc[0]
+        rows.append({"statement": u.statement, "n_postings": int(g["job_id"].nunique()),
+                     "n_grounded": int(ok["job_id"].nunique()), "grounded": bool(len(ok)), "job_id": ex["job_id"],
+                     "posting_title": ex["title"], "agency": ex["company_name"], "sentence": ex["sentence"],
+                     "quote": ex["quote"]})
+    return pd.DataFrame(rows)
+
+
 def check_skills(cfg, desc: dict) -> pd.DataFrame:
+    if cfg["skills"].get("postings_csv") and (ROOT / cfg["skills"]["postings_csv"]).exists():
+        return check_skills_linked(cfg, desc)
     uniq = pd.read_csv(ROOT / cfg["skills"]["statements_csv"])
     col = next(c for c in ["statement", "text", "skill", "skill_statement", "clean_statement"] if c in uniq.columns)
     src = pd.read_csv(SKILL_SOURCES, dtype={"job_id": str})

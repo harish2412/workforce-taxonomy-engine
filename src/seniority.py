@@ -47,6 +47,21 @@ TITLE_RULES = [  # baseline: seniority words in the job title only
 
 
 def posting_topic_matrix():
+    """Posting x skill topic presence. With skills.postings_csv in config.yaml (the Gemini statement table), every
+    mention already carries its posting; otherwise Rule + NLP mentions are matched to their unique statement."""
+    import yaml
+    cfg = yaml.safe_load(open(ROOT / "config.yaml"))["skills"]
+    if cfg.get("postings_csv") and (ROOT / cfg["postings_csv"]).exists():
+        links = pd.read_csv(ROOT / cfg["postings_csv"], dtype={"job_id": str})
+        u = pd.read_csv(ROOT / cfg["statements_csv"])
+        lab = dict(zip(u["statement_id"], np.load(_skill_paths()[0])))
+        links["topic"] = links["statement_id"].map(lab)
+        mapped = links[links["topic"].notna() & (links["topic"] >= 0)].copy()
+        mapped["topic"] = mapped["topic"].astype(int)
+        mapped["job_id"] = pd.to_numeric(mapped["job_id"], errors="coerce")
+        mapped = mapped[mapped["job_id"].notna()].astype({"job_id": "int64"})
+        X = pd.crosstab(mapped["job_id"], mapped["topic"]).clip(upper=1)
+        return X, mapped, len(links)
     s = pd.read_csv(ROOT / "data/extracted/skill_statements_sample.csv")
     u = pd.read_csv(ROOT / "data/processed/unique_statements_cleaned.csv")
     lab = np.load(_skill_paths()[0])
