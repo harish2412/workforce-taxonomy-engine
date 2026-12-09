@@ -61,7 +61,19 @@ class PostingAnalyzer:
             if "topic" not in g:
                 g["topic"] = np.nan
             g["topic"] = g["topic"].where(g["topic"] >= 0)
+            # The final skill taxonomy is built on these Gemini statements: map every mention to its unique
+            # statement's topic (mention -> statement_id -> row of statements_csv -> label). The topic column saved
+            # by gemini_extraction.py is the nearest topic of the earlier Rule + NLP taxonomy, so it is replaced.
+            if s.get("postings_csv") and (ROOT / s["postings_csv"]).exists():
+                links = pd.read_csv(ROOT / s["postings_csv"], usecols=["statement_id", "mention_id"])
+                by_stmt = dict(zip(u["statement_id"], lab)) if "statement_id" in u else {}
+                by_mention = {m: by_stmt.get(sid, -1) for m, sid in zip(links["mention_id"], links["statement_id"])}
+                t = g["statement_id"].map(by_mention)
+                g["topic"] = t.where(t >= 0)
             self.gem = g
+        # The final taxonomy uses Gemini statements, so the page shows Gemini by default; Rule + NLP stays for
+        # comparison (its statements map to a topic only where the same text was also extracted by Gemini).
+        self.default_method = "gemini" if self.gem is not None and s.get("postings_csv") else "rule"
 
         sen = cfg.get("seniority", {})
         self.pred = (pd.read_csv(ROOT / sen["predictions_csv"]).set_index("job_id")
@@ -100,8 +112,8 @@ class PostingAnalyzer:
                                       "noun phrase")
         return d
 
-    def topic_summary(self, job_id) -> pd.DataFrame:
-        d = self.statements(job_id)
+    def topic_summary(self, job_id, method: str | None = None) -> pd.DataFrame:
+        d = self.statements(job_id, method=method or self.default_method)
         d = d[d["skill_topic"].notna()]
         return (d.groupby(["domain", "group", "skill_topic"], dropna=False)
                  .agg(statements=("statement", "count"),
@@ -118,7 +130,7 @@ class PostingAnalyzer:
                "probs": probs, "cross_validated": bool(r["cross_validated"]), "drivers": []}
         if self.model is not None:
             cols = self.model["columns"]
-            present = set(self.statements(job_id)["topic"].dropna().astype(int))
+            present = set(self.statements(job_id, method=self.default_method)["topic"].dropna().astype(int))
             x = np.array([1.0 if c in present else 0.0 for c in cols])
             ci = list(self.model["classes"]).index(out["predicted"])
             contrib = self.model["model"].coef_[ci] * x
@@ -146,8 +158,8 @@ class PostingAnalyzer:
             text = pattern.sub(lambda m: f'<mark class="{best.get(m.group(0).lower(), "low")}">{m.group(0)}</mark>', text)
         return text.replace("$", "&#36;")  # stop Streamlit's markdown reading "$..$" as maths
 
-    def extraction_stats(self, job_id, method: str = "rule") -> dict:
-        d = self.statements(job_id, include_low=True, method=method)
+    def extraction_stats(self, job_id, method: str | None = None) -> dict:
+        d = self.statements(job_id, include_low=True, method=method or self.default_method)
         return {"total": len(d), "kept": int((d["confidence"] != "low").sum()),
                 "mapped": int(d[d["confidence"] != "low"]["skill_topic"].notna().sum()),
                 "by_method": d["method"].value_counts().to_dict() if len(d) else {},

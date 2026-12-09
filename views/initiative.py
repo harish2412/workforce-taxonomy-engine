@@ -63,11 +63,19 @@ st.markdown(f"### {esc(initiative)}")
 if res["llm_error"]:
     st.warning("The Claude step was skipped, so results use the initiative text alone.")
 
+# Coverage status, the same rule the test set is scored with (src/evaluate_test_queries.py): count the top-5 tasks
+# at or above the weak-match threshold. 0 -> outside what the postings cover, 1 -> partly covered, 2+ -> supported.
+n_strong = int((res["tasks"]["score"].head(5) >= res["weak_threshold"]).sum())
+STATUS = {"supported": ("supported", TEAL, "two or more of the top tasks are strong matches"),
+          "partial": ("partly covered", SAFFRON, "only one of the top tasks is a strong match"),
+          "out_of_scope": ("outside our postings", SAFFRON, "none of the top tasks is a strong match")}
+status = "out_of_scope" if n_strong == 0 else "partial" if n_strong == 1 else "supported"
+label, color, why = STATUS[status]
+
 s1, s2, s3 = st.columns(3)
 with s1:
-    good = not res["weak_match"]
     html_block(card(tile_head("target", TEAL, "Best task match") + score_bar(res["top_task_score"], TEAL)
-                    + badge("good match" if good else "weak match", TEAL if good else SAFFRON)))
+                    + badge(label, color) + f'<div class="meta">{why} (score ≥ {res["weak_threshold"]:.3f})</div>'))
 with s2:
     sen = res.get("seniority")
     if sen:
@@ -81,11 +89,13 @@ with s3:
                     + (f'<div class="meta">{hidden} near-duplicate skill{"s" if hidden != 1 else ""} hidden</div>'
                        if hidden else "")))
 
-if res["weak_match"]:
+if status == "out_of_scope":
     st.info(f"The best task scores {res['top_task_score']:.3f}, below the {res['weak_threshold']:.3f} threshold. "
-            "Section A's tasks come from federal job families (healthcare, HR and management, equipment and IT, "
-            "legal work, finance and compliance), so this initiative is probably outside what they cover. "
-            "Skills are still matched directly to the initiative.")
+            "The tasks come from the duties in our 400 LinkedIn postings, so this initiative is probably outside "
+            "the work they describe. Skills are still matched directly to the initiative, but treat them with care.")
+elif status == "partial":
+    st.info("Only one of the top tasks is a strong match, so the postings cover part of this initiative. "
+            "Check the lower-ranked tasks and skills before relying on them.")
 if res["phrases"]:
     html_block('<div class="wte"><div class="label">Claude broke it into these task phrases</div>'
                + "".join(badge(p, INDIGO) for p in res["phrases"]) + "</div>")
@@ -95,7 +105,7 @@ with left:
     section("Tasks involved", TEAL)
     for i, t in res["tasks"].iterrows():
         desc = f'<div class="desc">{esc(t["description"])}</div>' if isinstance(t["description"], str) else ""
-        body = (desc + f'<div class="facts"><span><b>{t["size"]}</b> statements from USAJobs postings</span></div>'
+        body = (desc + f'<div class="facts"><span><b>{t["size"]}</b> duty statements from the job postings</span></div>'
                 + evidence_html(t["evidence"]))
         html_block(result_card(i + 1, t["task"], [t["area"], t["group"]], TEAL, t["score"], body))
 with right:
