@@ -1,0 +1,6 @@
+method,postings,skills_per_posting,precision,precision_ci,recall,recall_ci,f1,f1_ci,eligible
+"Gemini 3.5-flash-lite, v3",98,18.0,0.971,0.96-0.98,0.963,0.95-0.97,0.967,0.96-0.97,True
+"Union: Gemini 3.5-flash-lite, v3 + Rule + NLP",98,46.7,0.861,0.84-0.88,0.993,0.99-1.00,0.922,0.91-0.94,True
+"Gemini Flash-Lite, Sprint 2 prompt",98,17.3,0.94,0.92-0.96,0.905,0.88-0.92,0.922,0.91-0.94,True
+"Gemini 3.5-flash-lite, skills-only",98,10.6,0.966,0.94-0.99,0.847,0.82-0.88,0.902,0.88-0.92,True
+Rule + NLP v2.1,98,31.8,0.814,0.78-0.84,0.938,0.92-0.96,0.871,0.85-0.89,True
