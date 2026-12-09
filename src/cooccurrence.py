@@ -11,7 +11,7 @@ topic when it is as close as Section A's own statements usually are to that topi
 task topics (projected) and skill topics (extracted), and co-occurrence is the Jaccard of their posting sets.
 The engine can blend it with the semantic signal (scoring.cooc_weight in config.yaml).
 
-Works for whichever task taxonomy config.yaml points at (Team 2 today, Team 1 later).
+Works for whichever task taxonomy config.yaml points at (same-corpus tasks; Section A Team 2 as a comparison).
 
     python src/cooccurrence.py --direct --weight 0.3   # same-corpus tasks (config tasks: data/own_tasks/...)
     python src/cooccurrence.py --embed          # GPU (Explorer): split and embed posting sentences, once
