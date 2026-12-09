@@ -374,7 +374,8 @@ def hierarchy(model=MODEL, reviewer=REVIEWER, prior=None):
 
 
 def apply_check():
-    """Apply the human check: rows with move_to_group set move to that group (by name)."""
+    """Apply the human check: move_to_group moves a topic to that group (by its current name), better_name in
+    the names sheet renames a topic, and new_group_name (optional column) renames the row's group."""
     h, chk = pd.read_csv(HIER), pd.read_csv(HIER_CHECK, dtype=str).fillna("")
     groups = h.drop_duplicates("l2_name").set_index("l2_name", drop=False)
     moved = 0
@@ -394,9 +395,15 @@ def apply_check():
     for r in (names[names["better_name"].str.strip() != ""].itertuples() if len(names) else []):
         h.loc[h["topic_id"] == r.topic_id, "name"] = r.better_name.strip()
         renamed += 1
+    group_renames = 0
+    if "new_group_name" in chk.columns:
+        todo = chk[chk["new_group_name"].astype(str).str.strip() != ""].drop_duplicates("l2_name")
+        for old, new in zip(todo["l2_name"], todo["new_group_name"]):
+            h.loc[h["l2_name"] == old, "l2_name"] = str(new).strip()
+            group_renames += 1
     h["group_size"] = h.groupby("l2_id")["topic_id"].transform("size")
     h.to_csv(HIER, index=False)
-    print(f"Applied {moved} moves and {renamed} topic renames -> {HIER}")
+    print(f"Applied {moved} moves, {renamed} topic renames and {group_renames} group renames -> {HIER}")
 
 
 # ---------------------------------------------------------------- engine inputs

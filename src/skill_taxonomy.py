@@ -262,9 +262,15 @@ def apply_check():
     for r in (names[names["better_name"].str.strip() != ""].itertuples() if len(names) else []):
         h.loc[h["topic_id"].astype(str) == str(r.topic_id), "name"] = r.better_name.strip()
         renamed += 1
+    group_renames = 0
+    if "new_group_name" in chk.columns:
+        todo = chk[chk["new_group_name"].astype(str).str.strip() != ""].drop_duplicates("l2_name")
+        for old, new in zip(todo["l2_name"], todo["new_group_name"]):
+            h.loc[h["l2_name"] == old, "l2_name"] = str(new).strip()
+            group_renames += 1
     h["group_size"] = h.groupby("l2_id")["topic_id"].transform("size")
     h.to_csv(HIER, index=False)
-    print(f"Applied {moved} moves and {renamed} topic renames -> {HIER}")
+    print(f"Applied {moved} moves, {renamed} topic renames and {group_renames} group renames -> {HIER}")
 
 
 def export(n=None):
