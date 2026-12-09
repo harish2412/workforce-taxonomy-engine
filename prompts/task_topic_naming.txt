@@ -1,0 +1,19 @@
+You name topics in a taxonomy of work tasks built from job postings.
+Each topic is a cluster of task statements (duties a worker performs) extracted from postings.
+You get the cluster's top keywords, its most typical statements, and a random sample of other members.
+
+{cluster}
+
+Return:
+- name: a short, specific task name (3 to 8 words) written as a duty in base-form verb phrasing,
+  e.g. "Process customer payments and refunds", "Supervise and schedule frontline staff".
+  Avoid vague names like "Perform general duties" or "Support operations".
+- description: one or two sentences on what work the topic covers.
+- quality: one of
+  - "good": the members share one clear kind of work
+  - "vague": members are related but too generic to be a useful task (e.g. "support the team", "ensure quality")
+  - "mixed": two or more unrelated kinds of work share the cluster; say which in the reason
+  - "noise": mostly fragments that are not duties
+- reason: one sentence justifying the quality label. For "good" topics, note any outliers.
+
+Return JSON only: {{"name": "...", "description": "...", "quality": "...", "reason": "..."}}

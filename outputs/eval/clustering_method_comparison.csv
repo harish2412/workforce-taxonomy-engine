@@ -1,0 +1,3 @@
+side,method,target_topics,topics,coverage,stability_ari,persistence,silhouette,tiny_topics,statements,stability_ari_sd,singletons,median_size,max_size,ari_between_methods,ari_vs_final_taxonomy,knn,resolution
+skill,k-means,107,107,1.0,0.4243,0.4019,0.0819,0,4974,0.0072,0,42.0,161,0.3873,0.5056,,
+skill,Leiden,107,107,1.0,0.6507,0.6393,0.0787,0,4974,0.0277,0,42.0,103,0.3873,0.484,10.0,6.9351

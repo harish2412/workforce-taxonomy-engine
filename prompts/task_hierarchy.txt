@@ -1,0 +1,22 @@
+You are organising a task taxonomy learned from job postings into a clear hierarchy.
+
+Below are {n_leaves} leaf task topics, one per line:
+id | name | description | quality | statements | most common job families
+
+{leaves}
+
+Build a three-level hierarchy: domains -> groups -> these leaf topics.
+
+Rules:
+1. Every leaf id appears exactly once. Do not invent, rename, split or drop leaves.
+2. Make {n_domains} domains and {n_groups} groups. Every group has at least 2 leaves.
+3. Group leaves by the kind of work a manager would recognise as one area of activity (for example
+   "Patient care delivery", "Sales and account management", "Facilities maintenance and repair"),
+   not by shared words. Work that recurs across many job families (supervising staff, reporting,
+   customer communication) belongs in cross-functional groups rather than being split by industry.
+4. Names are specific and short (at most 6 words). Avoid "General", "Other", "Miscellaneous".
+5. Each group and domain gets a one-sentence description of what unites its members.
+
+Return JSON only, in this shape:
+{{"domains": [{{"name": "...", "description": "...",
+   "groups": [{{"name": "...", "description": "...", "leaf_ids": [1, 2, 3]}}]}}]}}

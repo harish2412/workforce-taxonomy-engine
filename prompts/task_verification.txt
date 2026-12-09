@@ -1,0 +1,23 @@
+You check task statements that another model extracted from a job posting. Judge each one on its own,
+using only the posting below.
+
+Job title: {title}
+
+Job posting:
+"""{description}"""
+
+Extracted tasks (number, task, the quote it was based on):
+{items}
+
+For each numbered task give a verdict:
+- "duty": the posting says the worker in this job performs this duty, and the task states it faithfully.
+- "skill": it is an ability or knowledge requirement, not a duty.
+- "requirement": it is a condition of the job (degree, years, licence, schedule, travel, physical demand).
+- "unsupported": the posting does not say this, or the task changes its meaning.
+- "other": anything else (company description, benefits, boilerplate such as "other duties as assigned").
+
+Then list duties the extraction missed: duties the posting clearly states for this worker that no task above
+covers. Give each as the shortest exact quote from the posting, copied character for character, at most
+40 words. Return an empty list if nothing is missing.
+
+Return JSON only: {{"verdicts": [{{"n": 1, "verdict": "...", "note": "a few words, only if not duty"}}], "missed": ["..."]}}
