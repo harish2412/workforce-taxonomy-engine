@@ -1,11 +1,12 @@
 """Carry the gold set's expected tasks or skills over to a rebuilt taxonomy, by member overlap.
 
-The old and new taxonomies cluster the same statements, so each old topic maps to the new topics its members
-landed in. For every expected name the sheet suggests the new topic holding the largest share of the old topic's
-statements (and the runners-up); a person confirms or edits before the new gold file is written.
+Task side: the old and new taxonomies cluster the same task statements, so each old topic maps to the new topics
+its members landed in (largest share first). Skill side: the new taxonomy is built on different statements (Gemini
+v3 instead of Rule + NLP), so each old topic maps to the new topics with the closest centroids (same Qwen space).
+The sheet shows the top 3 for every expected name; a person confirms or edits before the new gold file is written.
 
     python src/remap_gold.py --side task --old outputs/archive/own_tasks_k60
-    python src/remap_gold.py --side skill            # old = k-means k=100 taxonomy, new = Leiden (skill_taxonomy.py)
+    python src/remap_gold.py --side skill            # old = k-means Rule + NLP, new = Leiden Gemini (skill_taxonomy.py)
     # check outputs/review/gold_remap_<side>.csv: edit confirmed where wrong, set reviewed = yes
     python src/remap_gold.py --side task --apply     # (and --side skill --apply)
 --apply reads the gold file in config.yaml (gold_set.csv), replaces that side's column, and writes
@@ -47,17 +48,34 @@ def task_partitions(old_dir: Path):
             new_stm["task_id"].to_numpy(), dict(zip(new_tax["task_id"], new_tax["name"])))
 
 
-def skill_partitions():
-    old_lab = np.load(ROOT / "data/processed/topic_labels_k100_refined.npy")
-    old_tax = pd.read_csv(ROOT / "outputs/skill_taxonomy_k100_final.csv")
-    new_lab = np.load(ROOT / "data/processed/skill_leiden_labels.npy")
-    new_tax = pd.read_csv(ROOT / "outputs/skill_leiden/skill_taxonomy.csv")
-    return (old_lab, dict(zip(old_tax["skill_id"], old_tax["skill_name"])),
-            new_lab, dict(zip(new_tax["skill_id"], new_tax["skill_name"])))
+def unit(x):
+    x = np.asarray(x, dtype=np.float32)
+    return x / np.clip(np.linalg.norm(x, axis=-1, keepdims=True), 1e-12, None)
+
+
+def skill_centroids():
+    """Old (k-means, Rule + NLP statements) and new (Leiden, Gemini statements) topic centroids in the same Qwen
+    space. The statement sets differ, so the skill side maps by centroid similarity instead of member overlap."""
+    def cents(emb, lab, tax, id_col, name_col):
+        X = unit(np.load(ROOT / emb))
+        lab = np.load(ROOT / lab)
+        t = pd.read_csv(ROOT / tax)
+        ids = [i for i in t[id_col] if (lab == i).any()]
+        return ({i: n for i, n in zip(t[id_col], t[name_col])}, ids,
+                np.stack([unit(X[lab == i].mean(0)) for i in ids]))
+    old = cents("data/processed/embeddings.npy", "data/processed/topic_labels_k100_refined.npy",
+                "outputs/skill_taxonomy_k100_final.csv", "skill_id", "skill_name")
+    new = cents("data/processed/gemini_embeddings.npy", "data/processed/skill_leiden_labels.npy",
+                "outputs/skill_leiden/skill_taxonomy.csv", "skill_id", "skill_name")
+    return old, new
 
 
 def suggest(side, old_dir):
-    old_lab, old_names, new_lab, new_names = task_partitions(old_dir) if side == "task" else skill_partitions()
+    if side == "task":
+        old_lab, old_names, new_lab, new_names = task_partitions(old_dir)
+    else:
+        (old_names, old_ids, old_c), (new_names, new_ids, new_c) = skill_centroids()
+        sims = old_c @ new_c.T
     by_name = {key(v): k for k, v in old_names.items()}
     gold = pd.read_csv(ROOT / load_config()["gold_set"]["csv"])
     rows = []
@@ -69,13 +87,20 @@ def suggest(side, old_dir):
             if old_id is None:
                 detail.append(f"{name}: not an old topic name")
                 continue
-            members = new_lab[old_lab == old_id]
-            members = members[pd.Series(members).isin(list(new_names)).to_numpy()]  # drop noise / excluded
-            share = pd.Series(members).value_counts(normalize=True)
-            top = [(new_names[t], round(float(s), 2)) for t, s in share.head(3).items()]
+            if side == "task":
+                members = new_lab[old_lab == old_id]
+                members = members[pd.Series(members).isin(list(new_names)).to_numpy()]  # drop noise / excluded
+                share = pd.Series(members).value_counts(normalize=True)
+                top = [(new_names[t], f"{float(v):.0%} of its statements") for t, v in share.head(3).items()]
+            else:
+                if old_id not in old_ids:
+                    detail.append(f"{name}: no statements")
+                    continue
+                row = sims[old_ids.index(old_id)]
+                top = [(new_names[new_ids[j]], f"cosine {row[j]:.3f}") for j in np.argsort(-row)[:3]]
             if top:
                 picks.append(top[0][0])
-            detail.append(f"{name} -> " + "; ".join(f"{n} ({s:.0%})" for n, s in top))
+            detail.append(f"{name} -> " + "; ".join(f"{n} ({v})" for n, v in top))
         rows.append({"initiative_id": g.initiative_id, "initiative_name": g.initiative_name,
                      f"old_{COLUMN[side]}": getattr(g, COLUMN[side]), "overlap": " || ".join(detail),
                      "confirmed": "; ".join(dict.fromkeys(picks)), "reviewed": "", "note": ""})

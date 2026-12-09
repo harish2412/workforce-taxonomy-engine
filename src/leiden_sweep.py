@@ -16,7 +16,8 @@ candidate passed the gates and Leiden's silhouette rose steadily with the topic 
 peak instead. Both picks are recorded in the choice file, and the change is reported.
 
     python src/leiden_sweep.py --side task            # own task statements (5,480)
-    python src/leiden_sweep.py --side skill           # skill statements (4,974)
+    python src/leiden_sweep.py --side skill_gemini    # Gemini v3 skill statements (the final skill taxonomy)
+    python src/leiden_sweep.py --side skill           # Rule + NLP skill statements (4,974; kept as the ablation)
     python src/leiden_sweep.py --side task --targets 40 50 60 70   # a narrower grid
 CPU only (minutes). Writes outputs/eval/leiden_sweep_<side>.csv and outputs/eval/leiden_choice_<side>.json, and
 the chosen partition to data/processed/<side>_leiden_labels_n<n>.npy (every candidate's labels are kept too).
@@ -39,7 +40,9 @@ from compare_clustering import (KNN, MIN_COVERED, N_SUBSETS, SEED, SUBSET_SHARE,
                                 match_resolution, n_topics, persistence, unit)
 
 ROOT = Path(__file__).resolve().parents[1]
-EMB = {"task": ROOT / "data/processed/own_task_embeddings.npy", "skill": ROOT / "data/processed/embeddings.npy"}
+EMB = {"task": ROOT / "data/processed/own_task_embeddings.npy",
+       "skill": ROOT / "data/processed/embeddings.npy",                 # Rule + NLP statements (ablation)
+       "skill_gemini": ROOT / "data/processed/gemini_embeddings.npy"}   # Gemini v3 statements (final)
 TARGETS = list(range(20, 201, 10))
 MIN_COVERAGE, MAX_TINY_SHARE, MIN_ARI = 0.95, 0.10, 0.5
 
@@ -134,7 +137,7 @@ def finish(side, df, out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--side", choices=["task", "skill"], required=True)
+    ap.add_argument("--side", choices=list(EMB), required=True)
     ap.add_argument("--targets", type=int, nargs="*")
     ap.add_argument("--choose-only", action="store_true", help="re-apply the selection rule to an existing sweep")
     a = ap.parse_args()

@@ -285,9 +285,11 @@ class InitiativeEngine:
         if grounding.exists():
             g = pd.read_csv(grounding)
             for r in g[g["n_postings"] > 0].itertuples():
-                self.skill_sources[" ".join(str(r.statement).lower().split())] = {
-                    "posting_title": r.posting_title, "agency": r.agency, "posting_id": str(r.job_id),
-                    "n_postings": int(r.n_postings), "grounded": bool(r.grounded)}
+                src = {"posting_title": r.posting_title, "agency": r.agency, "posting_id": str(r.job_id),
+                       "n_postings": int(r.n_postings), "grounded": bool(r.grounded)}
+                if isinstance(getattr(r, "quote", None), str):
+                    src["quote"] = r.quote
+                self.skill_sources[" ".join(str(r.statement).lower().split())] = src
         self.skill_emb = emb_n
 
     def _load_tasks(self):
