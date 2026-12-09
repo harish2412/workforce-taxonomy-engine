@@ -48,7 +48,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from initiative_engine import ROOT, load_config  # noqa: E402
-from llm import LLM, LLMError  # noqa: E402
+from llm import LLM, LLMError, QuotaExhausted  # noqa: E402
 
 VARIANTS = {
     # strict: capabilities only; duties and certifications are left out
@@ -310,12 +310,22 @@ def process(items: list, post, model_name: str, variant: str = "strict"):
     return kept, rejected
 
 
+def is_cached(llm: LLM, post, variant: str = "strict") -> bool:
+    """True if this posting's answer is already in the cache, so processing it makes no API call."""
+    prompt = build_prompt(post.title, post.description, variant)
+    if VARIANTS[variant].get("faithful"):
+        return llm._cache_path(prompt, "", True, {"type": "ARRAY", "items": {"type": "STRING"}}).exists()
+    return (llm._cache_path(prompt, "", True, SCHEMA).exists()
+            or llm._cache_path(prompt, "If the list is long, keep each item short so the JSON is complete.",
+                               True, SCHEMA).exists())
+
+
 def extract_one(llm: LLM, post, variant: str = "strict"):
     return process(call_model(llm, post, variant), post, llm.model, variant)
 
 
 def run(source="sample", limit=None, job_ids=None, sleep=None, model=None, provider=None, dry_run=False,
-        show=False, variant="strict"):
+        show=False, variant="strict", cache_only=False):
     cfg = load_config()
     llm = llm_from_config(cfg, model, provider)
     posts = load_postings(source)
@@ -334,31 +344,45 @@ def run(source="sample", limit=None, job_ids=None, sleep=None, model=None, provi
         sleep = 4.5 if "lite" in llm.model else 7.0
     print(f"Extracting skills ({variant}) with {llm.provider}/{llm.model}: {len(posts)} postings from '{source}'")
 
-    kept_all, rej_all, failed = [], [], []
-    for n, post in enumerate(posts.itertuples(index=False), 1):
-        hits = llm.cache_hits
-        try:
-            kept, rej = extract_one(llm, post, variant)
-        except Exception as e:  # one failure never stops the run; successes are cached, so re-run retries
-            failed.append(post.job_id)
-            print(f"[{n}/{len(posts)}] {post.job_id} FAILED: {str(e)[:150]}")
-            continue
-        kept_all += kept
-        rej_all += rej
-        cached = llm.cache_hits > hits
-        print(f"[{n}/{len(posts)}] {post.job_id} {str(post.title)[:42]:42s} {len(kept):3d} skills kept, "
-              f"{len(rej):3d} left out{' (cached)' if cached else ''}")
-        if show:
-            for r in kept:
-                print(f"      + {r['statement']:40s} {r['confidence']:6s} {r['category']:10s} \"{r['raw_span'][:60]}\"")
-            for r in rej:
-                print(f"      - {r['item']:40s} {r['reason']}")
-        if not cached and sleep:
-            time.sleep(sleep)
+    kept_all, rej_all, failed, pending = [], [], [], []
+    stopped = None
+    try:
+        for n, post in enumerate(posts.itertuples(index=False), 1):
+            if cache_only and not is_cached(llm, post, variant):
+                pending.append(post.job_id)
+                continue
+            hits = llm.cache_hits
+            try:
+                kept, rej = extract_one(llm, post, variant)
+            except QuotaExhausted as e:  # no point retrying today: stop, keep everything done so far
+                stopped = str(e)
+                pending += [p.job_id for p in posts.iloc[n - 1:].itertuples(index=False)]
+                print(f"[{n}/{len(posts)}] {post.job_id} STOPPED: {e}")
+                break
+            except Exception as e:  # one failure never stops the run; successes are cached, so re-run retries
+                failed.append(post.job_id)
+                print(f"[{n}/{len(posts)}] {post.job_id} FAILED: {str(e)[:150]}")
+                continue
+            kept_all += kept
+            rej_all += rej
+            cached = llm.cache_hits > hits
+            print(f"[{n}/{len(posts)}] {post.job_id} {str(post.title)[:42]:42s} {len(kept):3d} skills kept, "
+                  f"{len(rej):3d} left out{' (cached)' if cached else ''}")
+            if show:
+                for r in kept:
+                    print(f"      + {r['statement']:40s} {r['confidence']:6s} {r['category']:10s} \"{r['raw_span'][:60]}\"")
+                for r in rej:
+                    print(f"      - {r['item']:40s} {r['reason']}")
+            if not cached and sleep:
+                time.sleep(sleep)
+    except KeyboardInterrupt:  # Ctrl+C: still write what was done
+        stopped = "interrupted"
+        print("\nInterrupted: saving what was done so far.")
 
     kept_df = pd.DataFrame(kept_all, columns=COLUMNS)
     rej_df = pd.DataFrame(rej_all, columns=REJECT_COLUMNS)
     full = output_path(source, variant, llm.model)
+    complete = not (job_ids or limit or failed or pending or stopped)
     out = full if not job_ids and not limit else full.with_name(full.stem + "_partial.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
     kept_df.to_csv(out, index=False)
@@ -374,11 +398,17 @@ def run(source="sample", limit=None, job_ids=None, sleep=None, model=None, provi
         print("Kept skills by category: " + ", ".join(f"{k} {v}" for k, v in kept_df["category"].value_counts().items()))
     if failed:
         print(f"FAILED postings ({len(failed)}): {' '.join(failed)}  -> run the same command again to retry")
+    if pending:
+        print(f"Not processed yet ({len(pending)}): run the same command again"
+              + (" after the quota resets (midnight Pacific time)" if stopped and "quota" in stopped else ""))
+    print("Status: COMPLETE, all postings processed." if complete else
+          f"Status: INCOMPLETE, {len(failed) + len(pending)} postings still to do; the file holds the rest.")
     print(f"LLM cache hits: {llm.cache_hits}. Token log: {llm.token_log}")
 
     RUN_LOG.parent.mkdir(parents=True, exist_ok=True)
     row = {"timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": source,
-           "variant": variant, "model": llm.model, "postings": len(posts), "failed": len(failed), "kept": len(kept_df),
+           "variant": variant, "model": llm.model, "postings": len(posts), "failed": len(failed),
+           "pending": len(pending), "complete": complete, "kept": len(kept_df),
            "rejected": len(rej_df),
            "skills_per_posting": round(len(kept_df) / max(kept_df["job_id"].nunique(), 1), 1),
            **{f"rejected_{k}": int(v) for k, v in rej_df["reason"].value_counts().items()}}
@@ -445,6 +475,8 @@ if __name__ == "__main__":
     ap.add_argument("--variant", choices=list(VARIANTS), default="strict")
     ap.add_argument("--sleep", type=float, default=None, help="seconds between uncached calls (default by model)")
     ap.add_argument("--list-models", action="store_true")
+    ap.add_argument("--cache-only", action="store_true",
+                    help="no API calls: write the output from cached answers and list what is still missing")
     ap.add_argument("--model")
     ap.add_argument("--provider")
     ap.add_argument("--dry-run", action="store_true")
@@ -458,4 +490,5 @@ if __name__ == "__main__":
     elif a.show is not None:
         run(a.source, None, a.show or None, a.sleep, a.model, a.provider, show=True, variant=a.variant)
     else:
-        run(a.source, a.limit, a.job_ids, a.sleep, a.model, a.provider, a.dry_run, variant=a.variant)
+        run(a.source, a.limit, a.job_ids, a.sleep, a.model, a.provider, a.dry_run, variant=a.variant,
+            cache_only=a.cache_only)

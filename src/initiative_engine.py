@@ -146,8 +146,12 @@ class InitiativeEngine:
 
     # ---------- task-skill affinity ----------
     def _load_cooccurrence(self):
-        """Projected co-occurrence (src/cooccurrence.py), aligned to this engine's tasks and skills; None if absent."""
-        path = ROOT / self.cfg["scoring"].get("cooccurrence_npz", "outputs/cooccurrence/task_skill_cooccurrence.npz")
+        """Task-skill co-occurrence (src/cooccurrence.py), aligned to this engine's tasks and skills; None if absent."""
+        return self._load_cooccurrence_from(
+            ROOT / self.cfg["scoring"].get("cooccurrence_npz", "outputs/cooccurrence/task_skill_cooccurrence.npz"))
+
+    def _load_cooccurrence_from(self, path):
+        path = Path(path)
         if not path.exists():
             return None
         z = np.load(path, allow_pickle=True)
@@ -160,7 +164,7 @@ class InitiativeEngine:
         return z["jaccard"][np.ix_(ti, sj)]
 
     def affinity(self, cooc_weight: float = 0.0) -> np.ndarray:
-        """Task x skill affinity: semantic, optionally blended with projected co-occurrence.
+        """Task x skill affinity: semantic, optionally blended with co-occurrence.
         Co-occurrence is rescaled to the semantic matrix's own range so the two mix on one scale."""
         sem = self.task_skill_sem
         if not cooc_weight or self.cooc is None:

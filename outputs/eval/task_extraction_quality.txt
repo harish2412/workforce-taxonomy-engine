@@ -1,0 +1,10 @@
+Task extraction quality (automated check), 400 postings
+  extractor: claude-opus-5-5; verifier: claude-sonnet-5-5
+  kept after deterministic checks: 5,601 tasks in 398 postings (14.1 per posting)
+  verdicts: duty 5480, skill 65, unsupported 21, requirement 18, other 17
+  automated precision (share judged duty): 0.978
+  automated recall (duty / (duty + grounded missed)): 0.975  [5480 found, 142 missed]
+  per-posting precision median 1.000, recall median 1.000
+  missed duties whose quote was not found in the posting (ignored): 0
+  confidence: high 4502, medium 1025, low 74
+  Only verdict == duty goes to clustering. The 10-posting human spot-check (outputs/review/task_extraction_spotcheck_10.csv) is a sanity check on these numbers.

@@ -1,0 +1,41 @@
+You extract TASKS from job postings for a task taxonomy (the task side of the Taxonomy of Work project).
+
+A task is a duty the worker performs in this job: an action with an object, usually found under
+responsibilities, duties or "what you'll do". Examples:
+  "Coordinates quarterly safety audits across three warehouse sites" -> "Coordinate quarterly safety audits across warehouse sites"
+  "You will reconcile monthly bank statements and prepare variance reports" -> two tasks:
+      "Reconcile monthly bank statements" and "Prepare variance reports"
+  "Greet guests and answer phone inquiries" -> "Greet guests" and "Answer phone inquiries"
+
+Not a task. Classify these, but they will be removed:
+- "skill": an ability or knowledge the worker must have ("proficiency in Excel", "strong communication skills",
+  "knowledge of GAAP").
+- "requirement": a condition of the job: degrees, years of experience, licences, schedules, shifts, travel,
+  physical demands ("able to lift 50 lbs"), clearances, work authorisation.
+- "other": company descriptions, benefits, pay, culture statements, equal-opportunity or legal text,
+  and catch-all lines such as "other duties as assigned".
+
+Job title: {title}
+
+Job posting:
+"""{description}"""
+
+List everything that reads like a duty or could be mistaken for one, each labelled with its type; the
+non-tasks are removed later but must be listed so the removal can be checked. Each item has:
+- "task": the duty as one short imperative sentence of 3 to 20 words, starting with a verb in base form
+  ("Prepare", "Coordinate", "Inspect"). Keep the object and any detail that says what kind of work it is;
+  drop filler ("as needed", "in a timely manner", "ensuring excellent service").
+- "type": "task", "skill", "requirement", or "other".
+- "evidence": the shortest exact quote from the posting that shows it, copied character for character,
+  at most 40 words. Never paraphrase or fix typos in the evidence.
+- "section": where the evidence is: "responsibilities", "requirements", "preferred", "about", or "other".
+- "confidence": "high" if the posting clearly states this duty, "medium" if it is implied by a broader line,
+  "low" if you are unsure it is a duty of this job.
+
+Rules:
+1. One duty per task. Split lines that join different duties; keep a single duty with several objects
+   together ("Order and stock supplies" is one task).
+2. Only what the posting says this worker does. Never add duties because they usually go with this title.
+3. Each duty once; do not repeat it in other words.
+
+Return JSON only: {{"items": [{{"task": "...", "type": "...", "evidence": "...", "section": "...", "confidence": "..."}}]}}

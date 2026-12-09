@@ -22,6 +22,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import threading
+
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,8 +42,15 @@ OPENAI_COMPAT = {
 }
 
 
+_LOG_LOCK = threading.Lock()  # parallel callers share one token log
+
+
 class LLMError(RuntimeError):
     pass
+
+
+class QuotaExhausted(LLMError):
+    """The provider's daily quota is used up: retrying today is pointless."""
 
 
 class LLM:
@@ -127,6 +136,8 @@ class LLM:
         if r.status_code == 400 and schema is not None and "schema" in r.text.lower():
             body["generationConfig"].pop("responseSchema")  # model or API version without schema support
             r = requests.post(url, params={"key": key}, json=body, timeout=180)
+        if r.status_code == 429 and "perday" in r.text.lower().replace("_", ""):
+            raise QuotaExhausted("Gemini daily quota used up for this model; it resets at midnight Pacific time")
         if r.status_code in (429, 500, 503):
             raise _RateLimited(r.text[:200])
         if r.status_code != 200:
@@ -189,6 +200,10 @@ class LLM:
 
     # ---------- logging ----------
     def _log(self, tag, pin, pout):
+        with _LOG_LOCK:
+            self._write_log(tag, pin, pout)
+
+    def _write_log(self, tag, pin, pout):
         new = not self.token_log.exists()
         with self.token_log.open("a", newline="") as f:
             w = csv.writer(f)
