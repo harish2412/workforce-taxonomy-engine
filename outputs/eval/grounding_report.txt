@@ -5,9 +5,9 @@ Task statements: 5,480
   quote found after normalising case/whitespace: 0
   not found: 0
 
-Skill statements in the taxonomy: 4,974
-  traced to at least one source posting: 4,974
-  found verbatim in at least one source posting: 4,939 (99.3%)
+Skill statements in the taxonomy: 4,281
+  traced to at least one source posting: 4,281
+  found verbatim in at least one source posting: 4,281 (100.0%)
   median source postings per statement: 1
 
 Evidence shown for the gold initiatives: 1,170 quotes, 100.0% grounded

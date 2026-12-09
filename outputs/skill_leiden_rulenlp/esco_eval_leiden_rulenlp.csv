@@ -1,0 +1,130 @@
+topic,name,status,size,coverage_0.7,mean_similarity,purity_l1,purity_l2,top_esco_group_l1,nearest_esco_skills
+0,topic 0,keep,85,0.965,0.792,0.72,0.622,management skills,manage several projects; perform project management; manage time
+1,topic 1,keep,83,0.723,0.726,0.183,0.167,"communication, collaboration and creativity",LESS; dies; sing
+2,topic 2,keep,81,0.889,0.785,0.389,0.389,health and welfare,health care system; acute care; coordinate care
+3,topic 3,keep,73,0.932,0.769,0.515,0.382,"communication, collaboration and creativity",develop personal skills; own management skills; identify skills gaps
+4,topic 4,keep,72,0.972,0.827,0.486,0.357,"communication, collaboration and creativity",design graphics; graphic design; design package
+5,topic 5,keep,71,0.746,0.749,0.83,0.811,self-management skills and competences,work in shifts; follow work schedule; perform office routine activities
+6,topic 6,keep,67,0.925,0.815,0.71,0.71,information and communication technologies (icts),database; database management systems; data warehouse
+7,topic 7,keep,66,0.939,0.801,0.565,0.565,"business, administration and law",financial management; accounting; control financial resources
+8,topic 8,keep,66,0.955,0.807,0.587,0.476,social and communication skills and competences,work in teams; cooperate with colleagues; team building
+9,topic 9,keep,65,0.877,0.783,0.333,0.316,"social sciences, journalism and information",government policy; assist community; public administration
+10,topic 10,keep,65,0.892,0.787,0.741,0.621,working with computers,use microsoft office; office software; use office systems
+11,topic 11,keep,63,0.968,0.808,0.541,0.443,information and communication technologies (icts),data science; data analytics; empirical analysis
+12,topic 12,keep,62,0.5,0.743,0.548,0.548,information and communication technologies (icts),blueprints; polygraphy; C++
+13,topic 13,keep,62,0.887,0.759,0.545,0.345,self-management skills and competences,cope with challenging demands; deal with challenging work conditions; work efficiently
+14,topic 14,keep,62,0.935,0.839,0.586,0.552,"engineering, manufacturing and construction",electronics; electrical engineering; test electromechanical systems
+15,topic 15,keep,62,0.935,0.812,0.483,0.466,education,pedagogy; instructional strategies; learning management systems
+16,topic 16,keep,62,0.887,0.772,0.6,0.582,"business, administration and law",carry out financial transactions; provide financial product information; banking activities
+17,topic 17,keep,61,0.574,0.713,0.229,0.171,"communication, collaboration and creativity",post-secondary school procedures; university procedures; liaise with educational institutions
+18,topic 18,keep,59,0.966,0.805,0.544,0.544,thinking skills and competences,develop strategy to solve problems; solve problems; create solutions to problems
+19,topic 19,keep,59,0.881,0.784,0.327,0.308,social and communication skills and competences,comply with regulations; keep up-to-date with regulations; communicate regulations
+20,topic 20,keep,58,0.81,0.785,0.426,0.404,"engineering, manufacturing and construction",polymerisation; polymer chemistry; synthetic resins
+21,topic 21,keep,58,0.862,0.782,0.5,0.38,information skills,make data-driven decisions; perform data mining; perform data analysis
+22,topic 22,keep,58,0.948,0.804,0.436,0.436,"business, administration and law",customer service; manage customer service; maintain customer service
+23,topic 23,keep,56,0.946,0.784,0.34,0.208,thinking skills and competences,think analytically; apply business acumen; apply numeracy skills
+24,topic 24,keep,55,0.873,0.781,0.458,0.25,management skills,manage human resources; supervise the management of an establishment; personnel management
+25,topic 25,keep,54,0.963,0.82,0.442,0.442,assisting and caring,act with a high level of safety awareness; work with respect for own safety; work safely with chemicals
+26,topic 26,keep,53,0.887,0.772,0.617,0.617,information and communication technologies (icts),software frameworks; computer programming; systems development life-cycle
+27,topic 27,keep,52,0.904,0.77,0.447,0.447,generic programmes and qualifications,leadership principles; lead others; lead a team
+28,topic 28,keep,52,0.865,0.766,0.333,0.222,social and communication skills and competences,recruit personnel; recruit employees; hire human resources
+29,topic 29,keep,51,0.745,0.751,0.316,0.316,information and communication technologies (icts),SAP R3; use customer relationship management software; manage standard enterprise resource planning system
+30,topic 30,keep,51,0.941,0.766,0.5,0.146,"communication, collaboration and creativity",own management skills; develop personal skills; business communication
+31,topic 31,keep,50,1.0,0.83,0.54,0.52,"business, administration and law",assist in developing marketing campaigns; channel marketing; marketing principles
+32,topic 32,keep,50,0.88,0.779,0.409,0.318,"communication, collaboration and creativity",assist with litigation matters; manage legal personal issues; legal case management
+33,topic 33,keep,49,0.878,0.782,0.395,0.326,thinking skills and competences,develop creative ideas; think innovatively; think creatively
+34,topic 34,keep,49,0.918,0.772,0.667,0.4,management skills,own management skills; apply organisational techniques; develop personal skills
+35,topic 35,keep,48,0.875,0.784,0.214,0.214,generic programmes and qualifications,communication; coordinate remote communications; electronic communication
+36,topic 36,keep,48,0.938,0.8,0.756,0.667,"communication, collaboration and creativity",build business relationships; establish collaborative relations; manage relationships with stakeholders
+37,topic 37,keep,48,0.979,0.809,0.191,0.149,working with machinery and specialised equipment,design utility equipment; fit mechanised equipment; office equipment
+38,topic 38,keep,46,0.957,0.803,0.25,0.159,working with machinery and specialised equipment,drive mobile heavy construction equipment; manoeuvre heavy trucks; operation of transport equipment
+39,topic 39,keep,46,0.957,0.778,0.682,0.614,assisting and caring,design customer experiences; manage the customer experience; customer service
+40,topic 40,keep,46,0.957,0.789,0.455,0.455,"business, administration and law",sales activities; sales strategies; sales argumentation
+41,topic 41,keep,46,0.891,0.824,0.561,0.561,health and welfare,biotechnology; pharmaceutical industry; pharmaceutical products
+42,topic 42,keep,45,0.889,0.759,0.725,0.525,"communication, collaboration and creativity",apply technical communication skills; communicate verbal instructions; communication
+43,topic 43,keep,45,0.867,0.788,0.487,0.462,"business, administration and law",business knowledge; apply business acumen; business analysis
+44,topic 44,keep,45,0.378,0.693,0.176,0.118,assisting and caring,provide homologation management services; obtain relevant licenses; issue permits
+45,topic 45,keep,45,0.978,0.787,0.364,0.273,management skills,perform product planning; product life-cycle; plan product management
+46,topic 46,keep,44,0.909,0.769,0.5,0.35,self-management skills and competences,work in inclement conditions; work in cold environments; work in outdoor conditions
+47,topic 47,keep,44,0.795,0.755,0.143,0.114,"engineering, manufacturing and construction",test concrete; plan; test procedures
+48,topic 48,keep,44,0.955,0.829,0.476,0.476,"business, administration and law",manage logistics; supply chain management; manage supplies
+49,topic 49,keep,44,0.886,0.794,0.282,0.231,services,food service operations; food and beverages on the menu; provide food and beverages
+50,topic 50,keep,43,0.977,0.794,0.786,0.5,self-management skills and competences,work independently; perform manual work autonomously; work efficiently
+51,topic 51,keep,43,0.884,0.763,0.342,0.342,education,liaise with educational institutions; education law; adult education
+52,topic 52,keep,42,0.81,0.763,0.559,0.559,information and communication technologies (icts),system design; software frameworks; software architecture models
+53,topic 53,keep,41,0.902,0.78,0.378,0.243,"engineering, manufacturing and construction",construction industry; capital goods industry; vertical markets
+54,topic 54,keep,41,0.951,0.781,0.205,0.179,working with computers,emergent technologies; share through digital technologies; interact through digital technologies
+55,topic 55,keep,41,0.659,0.75,0.704,0.704,information and communication technologies (icts),cloud technologies; develop with cloud services; design cloud networks
+56,topic 56,keep,40,0.975,0.817,0.513,0.513,"engineering, manufacturing and construction",construction industry; construction methods; construction products
+57,topic 57,keep,40,0.975,0.801,0.359,0.282,social and communication skills and competences,respect confidentiality obligations; demonstrate professional attitude to clients; act reliably
+58,topic 58,keep,40,0.875,0.765,0.314,0.2,management skills,meet productivity targets; results-based management; conduct performance measurement
+59,topic 59,keep,40,0.9,0.808,0.833,0.556,"business, administration and law",human resource management; personnel management; manage human resources
+60,topic 60,keep,38,0.895,0.771,0.735,0.441,"communication, collaboration and creativity",communicate analytical insights; communicate with stakeholders; advise on communication strategies
+61,topic 61,keep,38,0.895,0.812,0.853,0.824,social and communication skills and competences,lead a team; manage a team; lead others
+62,topic 62,keep,37,0.892,0.798,0.455,0.455,"business, administration and law",strategic planning; apply strategic thinking; implement strategic planning
+63,topic 63,keep,37,0.811,0.762,0.567,0.467,"communication, collaboration and creativity",conclude business agreements; negotiate employment agreements; negotiate library contracts
+64,topic 64,keep,37,0.865,0.773,0.469,0.344,"communication, collaboration and creativity",train employees; keep up-to-date with training subjects; organise training
+65,topic 65,keep,37,0.973,0.817,0.278,0.111,"engineering, manufacturing and construction",maintain equipment; maintenance operations; control minor maintenance
+66,topic 66,keep,36,1.0,0.841,0.528,0.528,"business, administration and law",project management; perform project management; program management
+67,topic 67,keep,36,0.972,0.798,0.371,0.286,working with computers,have computer literacy; computer technology; use ICT resources to solve work related tasks
+68,topic 68,keep,36,0.833,0.754,0.7,0.567,"communication, collaboration and creativity",provide assistance with job search; provide career counselling; outplacement
+69,topic 69,keep,35,1.0,0.813,0.543,0.543,core skills and competences,modern languages; English; teach languages
+70,topic 70,keep,35,0.886,0.797,0.452,0.452,self-management skills and competences,quality control systems; manage quality; quality standards
+71,topic 71,keep,35,0.971,0.799,0.441,0.353,"communication, collaboration and creativity",write technical reports; present reports; issue official documents
+72,topic 72,keep,34,0.971,0.802,0.424,0.182,"communication, collaboration and creativity",draw up professional texts; writing techniques; provide written content
+73,topic 73,keep,34,0.912,0.769,0.29,0.226,management skills,store design layout; plan retail space; direct customers to merchandise
+74,topic 74,keep,34,0.588,0.707,0.4,0.4,assisting and caring,obtain relevant licenses; issue permits; issue licences
+75,topic 75,keep,33,0.636,0.738,0.381,0.381,information and communication technologies (icts),R; rig loads; first response
+76,topic 76,keep,32,0.812,0.753,0.385,0.346,assisting and caring,devise tailor-made tourism itineraries; provide tourism related information; analyse travel alternatives
+77,topic 77,keep,31,0.871,0.78,0.741,0.481,"communication, collaboration and creativity",engage with stakeholders; negotiate with stakeholders; communicate with stakeholders
+78,topic 78,keep,31,0.968,0.773,0.2,0.2,"business, administration and law",manage land resources permits; advise on use of land; provide tourism related information
+79,topic 79,keep,31,0.774,0.753,0.292,0.25,self-management skills and competences,attend to detail; practice vigilance; capture people's attention
+80,topic 80,keep,31,0.839,0.787,0.577,0.577,information and communication technologies (icts),operating systems; install operating system; monitor system performance
+81,topic 81,keep,31,0.968,0.806,0.267,0.2,"natural sciences, mathematics and statistics",laboratory equipment; use laboratory equipment; laboratory techniques
+82,topic 82,keep,30,0.8,0.758,0.583,0.542,management skills,plan presence at professional events; attend meetings; organise participation in local or international events
+83,topic 83,keep,30,0.967,0.819,0.655,0.345,"engineering, manufacturing and construction",manufacturing processes; production processes; production engineering
+84,topic 84,keep,30,0.767,0.733,0.261,0.13,"communication, collaboration and creativity",plan; stack goods; act reliably
+85,topic 85,keep,30,0.933,0.81,0.321,0.321,"business, administration and law",customer insight; customer relationship management; customer segmentation
+86,topic 86,keep,29,0.828,0.782,0.583,0.583,information and communication technologies (icts),Octopus Deploy; manage IT security compliances; DevOps
+87,topic 87,keep,28,0.786,0.757,0.273,0.182,self-management skills and competences,show determination; personal development; assertiveness
+88,topic 88,keep,28,0.964,0.798,0.407,0.407,"business, administration and law",business processes; production processes; operations department processes
+89,topic 89,keep,27,0.852,0.756,0.783,0.783,handling and moving,lift heavy weights; carry objects; assist in the movement of heavy loads
+90,topic 90,keep,26,0.923,0.781,0.625,0.583,self-management skills and competences,make decisions; make time-critical decisions; make strategic business decisions
+91,topic 91,keep,26,0.962,0.809,0.36,0.32,"communication, collaboration and creativity",provide improvement strategies; continuous improvement philosophies; identify process improvements
+92,topic 92,keep,26,0.923,0.744,0.333,0.167,"communication, collaboration and creativity",act reliably; meet commitments; support witnesses
+93,topic 93,keep,25,0.84,0.783,0.571,0.524,"communication, collaboration and creativity",follow written instructions; follow verbal instructions; follow a brief
+94,topic 94,keep,25,0.96,0.815,0.542,0.542,"business, administration and law",risk management; analyse insurance risk; manage commercial risks
+95,topic 95,keep,25,0.92,0.774,0.348,0.348,"business, administration and law",operations management; coordinate operational activities; operational research
+96,topic 96,keep,25,0.92,0.819,0.739,0.522,self-management skills and competences,meet commitments; meet deadlines; show commitment
+97,topic 97,keep,25,0.92,0.786,0.391,0.348,information and communication technologies (icts),automation technology; cognitive computing; use automatic programming
+98,topic 98,keep,24,0.792,0.76,0.421,0.211,"communication, collaboration and creativity",adapt to change; adapt to changing situations; adapt sets
+99,topic 99,keep,24,0.792,0.747,0.316,0.211,information skills,category specific expertise; provide technical expertise; gather technical information
+100,topic 100,keep,24,0.958,0.813,0.435,0.435,"business, administration and law",asset management; property management software; leasing characteristics
+101,topic 101,keep,23,1.0,0.777,0.391,0.391,"communication, collaboration and creativity",cooperate with colleagues; use online tools to collaborate; work in teams
+102,topic 102,keep,22,0.955,0.809,0.762,0.667,"communication, collaboration and creativity",listen actively; communicate by telephone; hear legal arguments
+103,topic 103,keep,22,0.818,0.78,0.333,0.333,"social sciences, journalism and information",victimology; dependency on drugs; criminal law
+104,topic 104,keep,22,0.864,0.751,0.263,0.211,management skills,have spatial awareness; movement techniques; assist in performing physical exercises
+105,topic 105,keep,21,1.0,0.797,0.714,0.524,"communication, collaboration and creativity",conduct public presentations; give live presentation; use presentation software
+106,topic 106,keep,21,0.952,0.813,0.55,0.55,information and communication technologies (icts),usability engineering; software interaction design; application usability
+107,topic 107,keep,20,0.95,0.793,0.579,0.579,"business, administration and law",social media management; apply social media marketing; digital media
+108,topic 108,keep,20,0.8,0.749,0.625,0.312,"communication, collaboration and creativity",identify customer's needs; identify customer requirements; identify clients' needs
+109,topic 109,keep,20,1.0,0.806,0.4,0.4,"business, administration and law",organisational learning; apply organisational techniques; organisational resilience
+110,topic 110,keep,20,0.9,0.785,0.389,0.333,"natural sciences, mathematics and statistics",environmental policy; environmental legislation; manage environmental impact
+111,topic 111,keep,19,0.526,0.706,0.3,0.1,information skills,grant concessions; meet commitments; issue waivers
+112,topic 112,keep,19,0.947,0.83,0.222,0.222,services,cyber security; ensure information security; security engineering
+113,topic 113,keep,18,0.889,0.757,0.25,0.188,"business, administration and law",composite materials; solve problems; design for organisational complexity
+114,topic 114,keep,18,0.889,0.758,0.5,0.5,arts and humanities,teach religious texts; theology; torah
+115,topic 115,keep,18,0.5,0.725,0.333,0.333,"communication, collaboration and creativity",work in shifts; work independently; perform office routine activities
+116,topic 116,keep,16,0.688,0.743,0.273,0.182,"communication, collaboration and creativity",follow time cues; manage time; tracking principles
+117,topic 117,keep,16,0.562,0.722,0.444,0.444,"business, administration and law",manage publicly traded companies; keep company; represent the company
+118,topic 118,keep,15,1.0,0.815,0.733,0.6,"business, administration and law",intellectual property law; manage intellectual property rights; provide advice on trademarks
+119,topic 119,keep,15,0.733,0.746,0.636,0.545,"communication, collaboration and creativity",propose ICT solutions to business problems; create solutions to problems; advise on sustainability solutions
+120,topic 120,keep,14,1.0,0.798,0.429,0.429,"business, administration and law",management consulting; provide ICT consulting advice; use consulting techniques
+121,topic 121,keep,14,1.0,0.783,0.357,0.357,"business, administration and law",brand marketing techniques; manage brand assets; create brand guidelines
+122,topic 122,keep,14,0.786,0.751,0.455,0.455,services,military code; perform military operations; military drill
+123,topic 123,keep,12,1.0,0.757,0.5,0.417,handling and moving,service rooms; maintain reception area; make the beds
+124,topic 124,keep,12,1.0,0.83,1.0,1.0,"business, administration and law",Agile development; Agile project management; iterative development
+125,topic 125,keep,12,0.917,0.797,0.545,0.545,information skills,conduct scholarly research; conduct literature research; action research
+126,topic 126,keep,11,0.818,0.749,0.444,0.444,"engineering, manufacturing and construction",similitude; apply organisational techniques; software frameworks
+127,topic 127,keep,10,0.8,0.795,0.875,0.875,core skills and competences,mathematics; apply numeracy skills; teach basic numeracy skills
+128,topic 128,keep,7,1.0,0.832,0.571,0.571,working with computers,WebCMS; use content management system software; manage website

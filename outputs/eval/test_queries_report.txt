@@ -1,43 +1,48 @@
-Status rule: threshold t = 0.603 (gold set 5th percentile (n=30)); out_of_scope if no top-5 task >= t, partial if exactly one, supported if two or more.
+Status rule: threshold t = 0.609 (gold set 5th percentile (n=30)); out_of_scope if no top-5 task >= t, partial if exactly one, supported if two or more.
 
 Test set (30 initiatives)
-  3-way status accuracy: 80.0%
-  2-way in scope vs out of scope: 90.0%; out-of-scope caught: 80.0% of 10
-  AUC of the top task score, in scope vs out of scope: 0.950
-
-predicted     supported  partial  out_of_scope
-expected                                      
-supported            12        0             0
-partial               3        4             1
-out_of_scope          1        1             8
-
-Test set + gold set (60 initiatives)
-  3-way status accuracy: 83.3%
-  2-way in scope vs out of scope: 91.7%; out-of-scope caught: 80.0% of 10
+  3-way status accuracy: 73.3%
+  2-way in scope vs out of scope: 86.7%; out-of-scope caught: 80.0% of 10
   AUC of the top task score, in scope vs out of scope: 0.960
 
 predicted     supported  partial  out_of_scope
 expected                                      
-supported            38        2             2
-partial               3        4             1
+supported            12        0             0
+partial               4        2             2
+out_of_scope          1        1             8
+
+Test set + gold set (60 initiatives)
+  3-way status accuracy: 75.0%
+  2-way in scope vs out of scope: 90.0%; out-of-scope caught: 80.0% of 10
+  AUC of the top task score, in scope vs out of scope: 0.964
+
+predicted     supported  partial  out_of_scope
+expected                                      
+supported            35        5             2
+partial               4        2             2
 out_of_scope          1        1             8
 
 Top task score by expected status (test set):
                  count   mean    min    max
 expected_status                            
-out_of_scope        10  0.510  0.278  0.620
-partial              8  0.645  0.579  0.740
-supported           12  0.746  0.694  0.795
+out_of_scope        10  0.515  0.283  0.633
+partial              8  0.647  0.578  0.742
+supported           12  0.750  0.694  0.802
 
 Misclassified:
 query_id expected_status predicted_status  top_task_score                                                                                                                                  initiative
-     T15         partial     out_of_scope          0.5786                                                                            Start a beekeeping cooperative and sell honey at farmers markets
-     T16         partial        supported          0.7398                                                                                                Open a tattoo studio and manage its bookings
-     T18         partial        supported          0.7300                                                                                         Build a professional esports team and find sponsors
-     T20         partial        supported          0.6338                                                                                          Run the vineyard's grape harvest and wine bottling
-     T25    out_of_scope          partial          0.6198                                                                                                              Bake a loaf of sourdough bread
-     T27    out_of_scope        supported          0.6171                                                                                                      Decorate my apartment for the holidays
-     G07       supported          partial          0.6974 Serve as the clinical point of contact between immigration detention facilities and outside hospitals, reviewing care for people in custody
-     G08       supported     out_of_scope          0.5511                                       Introduce a pre-op sedation protocol and monitor patients under general and regional blocks in the OR
-     G13       supported     out_of_scope          0.5987                                     Run the battalion's awards, evaluations, and reenlistment programs and brief the commander on readiness
-     G24       supported          partial          0.6495                                                        Replace the base's aging switchgear and transformers and keep power lines in service
+     T15         partial     out_of_scope          0.5784                                                                            Start a beekeeping cooperative and sell honey at farmers markets
+     T16         partial        supported          0.7311                                                                                                Open a tattoo studio and manage its bookings
+     T17         partial     out_of_scope          0.5865                                                                          Organize a two-week deep-sea research cruise for marine biologists
+     T18         partial        supported          0.7425                                                                                         Build a professional esports team and find sponsors
+     T19         partial        supported          0.6400                                                                                  Restore a historic stained-glass window in the town church
+     T20         partial        supported          0.6379                                                                                          Run the vineyard's grape harvest and wine bottling
+     T25    out_of_scope          partial          0.6235                                                                                                              Bake a loaf of sourdough bread
+     T27    out_of_scope        supported          0.6331                                                                                                      Decorate my apartment for the holidays
+     G03       supported          partial          0.7160               Stand up an outpatient mobility clinic for post-knee-replacement patients, from intake assessment through discharge exercises
+     G07       supported          partial          0.6978 Serve as the clinical point of contact between immigration detention facilities and outside hospitals, reviewing care for people in custody
+     G08       supported     out_of_scope          0.5527                                       Introduce a pre-op sedation protocol and monitor patients under general and regional blocks in the OR
+     G12       supported          partial          0.6326                                           Take over day-to-day running of the records branch, including its 14 employees and shift coverage
+     G13       supported     out_of_scope          0.6026                                     Run the battalion's awards, evaluations, and reenlistment programs and brief the commander on readiness
+     G19       supported          partial          0.6169                                                                     Break in new deckhands each season and rotate them through watch duties
+     G24       supported          partial          0.6525                                                        Replace the base's aging switchgear and transformers and keep power lines in service

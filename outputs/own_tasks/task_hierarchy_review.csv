@@ -1,34 +1,22 @@
 group,verdict,note
+Sales and account management,coherent,"Vendor and partner relationships (19) is on the supplier side rather than sales, but acceptable as relationship management."
 Customer service and support,coherent,
-Customer success and onboarding,coherent,
-Sales and account management,coherent,
-Business development and partnerships,coherent,
 Marketing campaigns and channels,coherent,
-Corporate communications and media,coherent,"Leaf 78 (mail distribution) is clerical rather than communications strategy, but tolerable."
 "Accounting, budgeting and reporting",coherent,
-"Audit, tax and controls",coherent,
-Banking and insurance services,coherent,
-"Legal, contracts and leasing",coherent,"Litigation support sits loosely beside contract, acquisition and lease administration."
-Regulatory compliance and security,coherent,"Leaf 88 (incident escalation) overlaps with workplace safety, but acceptable here."
-"Facilities, equipment and kitchens",mixed,Kitchen and food preparation (24) and material handling system design (110) do not belong with maintenance and trades.
+"Legal, contracts and leasing",coherent,"Broad, but all leaves are legal, contract or lease administration work."
+Regulatory compliance and security,mixed,"ServiceNow platform security (44) is IT work, not regulatory compliance."
+"Facilities, equipment and kitchens",mixed,"Kitchen and food preparation (46) is unrelated to equipment repair (1), but no better existing group fits it."
 Workplace safety and cleanliness,coherent,
-Supply chain and logistics,coherent,Leaf 113 (generic data entry) is a loose fit.
-Operations strategy and improvement,coherent,
+Supply chain and logistics,coherent,
+Operations strategy and improvement,coherent,Retail store leadership (63) is sector-specific but fits daily operations management.
 "HR, recruiting and administration",coherent,
-Training and professional development,coherent,
 Team leadership and performance,coherent,
-Workplace culture and collaboration,coherent,Thin two-leaf group; cross-regional collaboration (112) is only loosely tied to culture.
 Project planning and control,coherent,
-Project and construction management,coherent,All leaves are construction-specific; the name overlaps with Project planning and control.
-Records and application processing,mixed,"Grab-bag: SOP documentation, student admissions, clinic records and billing, and asset cataloguing are unrelated areas."
 Stakeholder communication and meetings,coherent,
-Patient care and human services,coherent,
-Clinical and laboratory science,mixed,"Emerging technology evaluation (43) is not lab science, and nothing in the group is clinical."
-Classroom teaching and curriculum,coherent,
-"Education, outreach and fundraising",mixed,"Major gift fundraising, volunteer outreach and university veteran services are three distinct functions."
+Records and application processing,coherent,
+"Education, outreach and fundraising",mixed,"Classroom teaching, events and volunteers, donor fundraising and veteran programs are distinct kinds of work."
+Clinical and laboratory science,mixed,Quality control and acceptance testing (38) and presenting research findings (41) are not clinical or lab-specific.
 Data and analytics,coherent,
-Data strategy and AI,coherent,"Data governance and ML development are different work, but an acceptable pairing."
 IT systems and support,coherent,
-Software and cloud engineering,coherent,
+Design and user experience,mixed,"Electrical construction drawings (39) are engineering drafting, not visual or UX design."
 Product and engineering leadership,coherent,
-Design and user experience,coherent,

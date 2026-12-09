@@ -1,4 +1,3 @@
 level,old,new,reason
-group,Clinical and laboratory science,Laboratory testing and research,"No leaf is clinical; the members cover lab operations, quality testing and research."
-group,Project and construction management,Construction project management,"Every leaf is construction-specific, and the generic 'Project' wording is confusable with Project planning and control."
-group,"Education, outreach and fundraising","Community outreach, student services, fundraising","'Education' suggests teaching, but the members are outreach, student veteran services and fundraising."
+group,Regulatory compliance and security,Regulatory and policy compliance,"Once the platform security leaf moves to IT, the group holds only compliance work."
+group,Design and user experience,"Visual, UX and technical design","The group includes electrical construction drawings, which are not user experience work."

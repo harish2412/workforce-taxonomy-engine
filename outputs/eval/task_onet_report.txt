@@ -1,35 +1,35 @@
-O*NET 31.0 evaluation of the same-corpus task topics (5,480 statements, k = 60)
+O*NET 31.0 evaluation of the same-corpus task topics (5,480 statements, k = 70)
 
-k-means (60 topics)
+k-means (70 topics)
   statement coverage: >= 0.6: 99.4%, >= 0.7: 83.7%, >= 0.8: 31.0%  (median best similarity 0.77)
-  topic coverage (centroid): >= 0.6: 100.0%, >= 0.7: 100.0%, >= 0.8: 96.7%
-  purity GWA (41): 35.4% vs 14.9% shuffled; NMI 0.34, ARI 0.08
-  purity GWA category (4): 61.1% vs 46.1% shuffled; NMI 0.12, ARI 0.02
-  purity SOC major group: 37.7% vs 19.1% shuffled; NMI 0.25, ARI 0.05
+  topic coverage (centroid): >= 0.6: 100.0%, >= 0.7: 100.0%, >= 0.8: 95.7%
+  purity GWA (41): 35.8% vs 15.3% shuffled; NMI 0.34, ARI 0.08
+  purity GWA category (4): 61.8% vs 46.3% shuffled; NMI 0.12, ARI 0.02
+  purity SOC major group: 38.3% vs 19.6% shuffled; NMI 0.25, ARI 0.04
 
-Leiden (60 topics)
+Leiden (70 topics)
   statement coverage: >= 0.6: 99.4%, >= 0.7: 83.7%, >= 0.8: 31.0%  (median best similarity 0.77)
-  topic coverage (centroid): >= 0.6: 100.0%, >= 0.7: 100.0%, >= 0.8: 95.0%
-  purity GWA (41): 34.3% vs 15.2% shuffled; NMI 0.33, ARI 0.08
-  purity GWA category (4): 60.1% vs 46.1% shuffled; NMI 0.10, ARI 0.02
-  purity SOC major group: 37.5% vs 19.2% shuffled; NMI 0.25, ARI 0.05
+  topic coverage (centroid): >= 0.6: 100.0%, >= 0.7: 100.0%, >= 0.8: 94.3%
+  purity GWA (41): 35.6% vs 15.6% shuffled; NMI 0.34, ARI 0.08
+  purity GWA category (4): 60.2% vs 46.4% shuffled; NMI 0.11, ARI 0.02
+  purity SOC major group: 38.7% vs 19.5% shuffled; NMI 0.26, ARI 0.05
 
 By topic status (Leiden, mean over topics):
                   coverage_0.7  mean_similarity  top_gwa_share
 status                                                        
-keep                     0.845            0.769          0.361
-low_specificity          0.750            0.742          0.304
-mixed_unresolved         0.765            0.747          0.319
+keep                     0.828            0.765          0.365
+low_specificity          0.803            0.760          0.390
+mixed_unresolved         0.775            0.751          0.284
 
 Least covered topics (postings describe work O*NET does not name):
-topic_id                                                         name  size  coverage_0.7
-   OT059           Direct university student veteran support programs    12         0.000
-   OT033           Foster collaborative, high-performing team culture    79         0.519
-   OT025          Align technology solutions with business objectives   103         0.650
-   OT055                      Implement and support SAP EWM solutions    32         0.656
-   OT046     Share best practices and pursue professional development    56         0.696
-   OT019                 Build and maintain stakeholder relationships   115         0.704
-   OT054 Support government acquisition planning and source selection    34         0.706
-   OT015              Deploy and maintain cloud and IT infrastructure   122         0.713
-   OT031           Translate business strategy into operational plans    84         0.714
-   OT032                 Identify, assess, and mitigate project risks    79         0.734
+topic_id                                                     name  size  coverage_0.7
+   OT069       Direct university student veteran support programs    12         0.000
+   OT068                   Lead and manage customer success teams    21         0.286
+   OT029        Build high-performing, collaborative team culture    79         0.494
+   OT014    Align technology solutions with business requirements   106         0.594
+   OT050              Research and evaluate emerging technologies    56         0.607
+   OT044 Secure IT platforms and protect confidential information    61         0.656
+   OT060          Process admissions, enrollment and applications    40         0.675
+   OT056         Manage CRM records and email marketing campaigns    50         0.680
+   OT011          Deploy and maintain cloud and IT infrastructure   111         0.703
+   OT047       Develop and execute organizational strategic plans    59         0.712

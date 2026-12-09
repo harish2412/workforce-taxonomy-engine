@@ -1,0 +1,130 @@
+topic,name,status
+0,Clinical Nursing & Patient Care,keep
+2,"Self-Direction, Judgment & Work Ethic",low_specificity
+3,Teaching & Curriculum Development,keep
+4,Microsoft Office & Windows Platforms,keep
+5,Culinary & Food Service Operations,keep
+6,"Supply Chain, Procurement & Shipping",keep
+7,Polymer & Synthetic Chemistry,keep
+8,Client & Vendor Relationship Management,keep
+9,Sales Strategy & Prospecting,keep
+10,"Billing, Invoicing & Payment Processing",keep
+11,Building & Mechanical Repair Trades,keep
+12,Adobe Creative & CAD Design Software,mixed_unresolved
+13,Budgeting & Cost Management,keep
+14,Regulatory Compliance & Monitoring,keep
+15,Document Management & Documentation,keep
+16,Marketing Campaign Strategy & Management,keep
+17,Financial Analysis & Investment Management,low_specificity
+18,Laboratory Operations & Analytical Techniques,keep
+19,Equipment & Facilities Maintenance Management,mixed_unresolved
+20,Software Development & Agile Practices,keep
+21,"Hand, Power Tool & Machinery Operation",mixed_unresolved
+22,Recruitment & Employee Onboarding,keep
+23,Cloud Platforms & Managed Data Services,keep
+24,Litigation & Legal Drafting,keep
+25,Workplace Safety & OSHA Compliance,keep
+26,"Writing, Editing & Content Management",keep
+27,Accounting & Financial Reconciliation,keep
+28,Quality Control & ISO Standards Compliance,keep
+29,Software & System Architecture Design,keep
+30,Cybersecurity & Data Protection,keep
+31,Forklift & Material Handling Equipment Operation,keep
+32,Problem Solving & Issue Resolution,low_specificity
+33,Training Program Design & Delivery,keep
+34,Vehicle Operation & Transportation Logistics,mixed_unresolved
+35,Computer Literacy & Technology Use,low_specificity
+36,Visual Design & Video Storytelling,keep
+37,Electrical Systems Design & Maintenance,keep
+38,Bank Operations & Cash Handling,keep
+39,"Cleaning, Janitorial & Sanitation",keep
+40,Data Management & Warehousing,keep
+41,"CPR, BLS & Professional Certifications",mixed_unresolved
+42,Math & Analytical Reasoning,low_specificity
+43,Web Development & API Frameworks,keep
+44,Inventory Control & Warehouse Operations,keep
+45,Operations Planning & Resource Management,keep
+46,Public Policy & Government Relations,keep
+47,Machine Learning & Predictive Analytics,keep
+48,Customer & Technical Support Services,mixed_unresolved
+49,HR Management & Employment Law,keep
+50,Information & Records Management,keep
+51,Risk Assessment & Insurance Underwriting,keep
+52,Market Research & Competitive Analysis,keep
+53,Server & Infrastructure Monitoring Tools,keep
+54,Network Administration & Configuration,keep
+55,Presentation Creation & Delivery,keep
+56,Report Preparation & Status Reporting,low_specificity
+57,Project & Program Management,keep
+58,ERP Systems & SAP Platforms,keep
+59,SQL & Relational Database Management,keep
+60,Construction Management & Building Codes,keep
+61,Scheduling & Deadline Management,keep
+62,Performance Metrics & Evaluation,keep
+63,"Security Tactics, Layout & Positioning",mixed_unresolved
+64,"Compensation, Benefits & Payroll Administration",keep
+65,Business Development & Planning,low_specificity
+66,Data Analytics & BI Tools,keep
+67,Corporate & Strategic Communications,keep
+68,Strategic Planning & Brand Strategy,low_specificity
+69,Contract Negotiation & Pricing Management,keep
+70,Verbal & Interpersonal Communication,low_specificity
+71,Organizational & Office Management Skills,mixed_unresolved
+72,Team & Organizational Leadership,low_specificity
+73,Real Estate & Industry Sector Knowledge,mixed_unresolved
+74,Manufacturing & Semiconductor Fabrication,mixed_unresolved
+75,"General, Change & Staff Management",mixed_unresolved
+76,Product Management & Product Knowledge,low_specificity
+77,"CRM, HR & Finance SaaS Platforms",mixed_unresolved
+78,Technical Troubleshooting & Debugging,mixed_unresolved
+79,"Telephone, Mobile & Call Center Skills",mixed_unresolved
+80,Business & Industrial Process Automation,mixed_unresolved
+81,Teamwork & Group Facilitation,low_specificity
+82,Data Entry & Data Collection,keep
+83,Event & Meeting Planning,keep
+84,"Fashion, Merchandising & Hair Styling",mixed_unresolved
+85,Environmental Compliance & Waste Management,keep
+86,Google Workspace & Spreadsheet Tools,keep
+87,Task Prioritization & Coordination,low_specificity
+88,"DevOps, CI/CD & Collaboration Tools",keep
+89,Foreign Language Fluency & Translation,keep
+90,Software Testing & Test Planning,keep
+91,Retail Store Operations & POS Systems,keep
+92,Creative Thinking & Ideation,low_specificity
+93,Survey & Assessment Design and Analysis,keep
+94,Software Installation & Configuration,low_specificity
+95,Technical Writing & Engineering Specifications,keep
+96,Research Methods & Grantsmanship,low_specificity
+97,Revenue Growth & Client Acquisition,mixed_unresolved
+98,"Planning, Goal Setting & Mapping",mixed_unresolved
+99,Legal Depositions & Trial Preparation,mixed_unresolved
+100,Process & Operational Improvement,keep
+101,General Engineering Principles & Design,low_specificity
+102,Requirements Gathering & Needs Assessment,keep
+103,Statistical & Econometric Analysis,keep
+104,Cloud Infrastructure & SaaS Migration,keep
+105,"Paint, Color & Specialty Material Handling",mixed_unresolved
+106,Test Instruments & Equipment Calibration,keep
+107,Social Media Marketing & Management,keep
+108,System Monitoring & Auditing,low_specificity
+109,Experimental Design & Trial Execution,mixed_unresolved
+110,UX Design & Usability Testing,keep
+111,Case Management & Case Software,mixed_unresolved
+112,Domain-Specific Subject Knowledge,mixed_unresolved
+113,Staff Coaching & Mentoring,keep
+114,Consultative Selling & Client Consulting,low_specificity
+115,Domain & Industry Background Experience,low_specificity
+116,Email Marketing & Mail Handling,mixed_unresolved
+117,Tax Preparation & Compliance,keep
+118,Talent & Professional Development,keep
+119,Audio Recording & Sound Design,mixed_unresolved
+120,Month-End & Period Closing Processes,mixed_unresolved
+121,Crisis Intervention & Emergency Response,keep
+122,"Diversity, Equity & Inclusion",mixed_unresolved
+123,Document & Work Product Review,mixed_unresolved
+124,Lean Six Sigma & Process Improvement,keep
+125,Investigations & Incident Documentation,keep
+126,Clinical Trial Data Management,keep
+127,Fundraising & Donor Management,mixed_unresolved
+128,Patent & Trademark Prosecution,keep
+129,Item & Request Tracking,low_specificity

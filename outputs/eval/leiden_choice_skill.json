@@ -29,7 +29,10 @@
   "silhouette": 0.0864,
   "stability_ari": 0.6734,
   "persistence": 0.6884,
-  "rule": "max mean(stability ARI, persistence) among gated candidates",
+  "stability_score": 0.6809000000000001,
+  "rule": "smallest topic count whose mean(stability ARI, persistence) is within one re-run SD of the best",
+  "threshold": 0.6682,
+  "max_stability_pick": 129,
   "silhouette_rule_pick": 200,
   "labels": "data/processed/skill_leiden_labels_n129.npy"
 }

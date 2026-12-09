@@ -1,8 +1,8 @@
 {
   "side": "task",
   "method": "Leiden",
-  "topics": 121,
-  "resolution": 10.2953,
+  "topics": 70,
+  "resolution": 4.87,
   "knn": 10,
   "rule_met": true,
   "passing_targets": [
@@ -25,10 +25,13 @@
     190,
     200
   ],
-  "silhouette": 0.0623,
-  "stability_ari": 0.6203,
-  "persistence": 0.605,
-  "rule": "max mean(stability ARI, persistence) among gated candidates",
+  "silhouette": 0.0589,
+  "stability_ari": 0.6059,
+  "persistence": 0.5857,
+  "stability_score": 0.5958,
+  "rule": "smallest topic count whose mean(stability ARI, persistence) is within one re-run SD of the best",
+  "threshold": 0.5893,
+  "max_stability_pick": 121,
   "silhouette_rule_pick": 191,
-  "labels": "data/processed/task_leiden_labels_n121.npy"
+  "labels": "data/processed/task_leiden_labels_n70.npy"
 }
