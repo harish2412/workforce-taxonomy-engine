@@ -1,0 +1,513 @@
+job_family,skill_id,skill,junior_postings,junior_with_skill,share_junior,senior_postings,senior_with_skill,share_senior,gap
+Administrative & Office,46,Public Policy & Government Relations,6,0,0.0,6,4,0.67,0.67
+Administrative & Office,68,Strategic Planning & Brand Strategy,6,0,0.0,6,4,0.67,0.67
+Administrative & Office,28,Quality Control & ISO Standards Compliance,6,0,0.0,6,3,0.5,0.5
+Administrative & Office,72,Team & Organizational Leadership,6,1,0.17,6,4,0.67,0.5
+Administrative & Office,42,Math & Analytical Reasoning,6,0,0.0,6,2,0.33,0.33
+Administrative & Office,45,Operations Planning & Resource Management,6,0,0.0,6,2,0.33,0.33
+Administrative & Office,62,Performance Metrics & Evaluation,6,0,0.0,6,2,0.33,0.33
+Administrative & Office,69,Contract Negotiation & Pricing Management,6,0,0.0,6,2,0.33,0.33
+Administrative & Office,92,Creative Thinking & Ideation,6,0,0.0,6,2,0.33,0.33
+Administrative & Office,109,Experimental Design & Trial Execution,6,0,0.0,6,2,0.33,0.33
+Administrative & Office,113,Staff Coaching & Mentoring,6,0,0.0,6,2,0.33,0.33
+Administrative & Office,127,Fundraising & Donor Management,6,0,0.0,6,2,0.33,0.33
+Administrative & Office,2,"Self-Direction, Judgment & Work Ethic",6,2,0.33,6,3,0.5,0.17
+Administrative & Office,3,Teaching & Curriculum Development,6,1,0.17,6,2,0.33,0.17
+Administrative & Office,33,Training Program Design & Delivery,6,1,0.17,6,2,0.33,0.17
+Administrative & Office,44,Inventory Control & Warehouse Operations,6,1,0.17,6,2,0.33,0.17
+Administrative & Office,8,Client & Vendor Relationship Management,6,2,0.33,6,2,0.33,0.0
+Administrative & Office,16,Marketing Campaign Strategy & Management,6,2,0.33,6,2,0.33,0.0
+Administrative & Office,22,Recruitment & Employee Onboarding,6,3,0.5,6,3,0.5,0.0
+Administrative & Office,32,Problem Solving & Issue Resolution,6,2,0.33,6,2,0.33,0.0
+Administrative & Office,48,Customer & Technical Support Services,6,2,0.33,6,2,0.33,0.0
+Administrative & Office,98,"Planning, Goal Setting & Mapping",6,2,0.33,6,2,0.33,0.0
+Administrative & Office,4,Microsoft Office & Windows Platforms,6,4,0.67,6,3,0.5,-0.17
+Administrative & Office,56,Report Preparation & Status Reporting,6,2,0.33,6,1,0.17,-0.17
+Administrative & Office,65,Business Development & Planning,6,2,0.33,6,1,0.17,-0.17
+Administrative & Office,70,Verbal & Interpersonal Communication,6,4,0.67,6,3,0.5,-0.17
+Administrative & Office,71,Organizational & Office Management Skills,6,4,0.67,6,3,0.5,-0.17
+Administrative & Office,81,Teamwork & Group Facilitation,6,2,0.33,6,1,0.17,-0.17
+Administrative & Office,89,Foreign Language Fluency & Translation,6,2,0.33,6,1,0.17,-0.17
+Administrative & Office,15,Document Management & Documentation,6,2,0.33,6,0,0.0,-0.33
+Administrative & Office,26,"Writing, Editing & Content Management",6,4,0.67,6,2,0.33,-0.33
+Administrative & Office,27,Accounting & Financial Reconciliation,6,2,0.33,6,0,0.0,-0.33
+Administrative & Office,35,Computer Literacy & Technology Use,6,2,0.33,6,0,0.0,-0.33
+Administrative & Office,50,Information & Records Management,6,2,0.33,6,0,0.0,-0.33
+Administrative & Office,59,SQL & Relational Database Management,6,2,0.33,6,0,0.0,-0.33
+Administrative & Office,66,Data Analytics & BI Tools,6,2,0.33,6,0,0.0,-0.33
+Administrative & Office,82,Data Entry & Data Collection,6,3,0.5,6,1,0.17,-0.33
+Administrative & Office,116,Email Marketing & Mail Handling,6,2,0.33,6,0,0.0,-0.33
+Administrative & Office,57,Project & Program Management,6,3,0.5,6,0,0.0,-0.5
+Administrative & Office,55,Presentation Creation & Delivery,6,4,0.67,6,0,0.0,-0.67
+Customer Service & Support,8,Client & Vendor Relationship Management,5,1,0.2,6,5,0.83,0.63
+Customer Service & Support,57,Project & Program Management,5,1,0.2,6,4,0.67,0.47
+Customer Service & Support,13,Budgeting & Cost Management,5,0,0.0,6,2,0.33,0.33
+Customer Service & Support,33,Training Program Design & Delivery,5,0,0.0,6,2,0.33,0.33
+Customer Service & Support,62,Performance Metrics & Evaluation,5,0,0.0,6,2,0.33,0.33
+Customer Service & Support,68,Strategic Planning & Brand Strategy,5,0,0.0,6,2,0.33,0.33
+Customer Service & Support,71,Organizational & Office Management Skills,5,0,0.0,6,2,0.33,0.33
+Customer Service & Support,97,Revenue Growth & Client Acquisition,5,1,0.2,6,3,0.5,0.3
+Customer Service & Support,2,"Self-Direction, Judgment & Work Ethic",5,2,0.4,6,4,0.67,0.27
+Customer Service & Support,32,Problem Solving & Issue Resolution,5,2,0.4,6,4,0.67,0.27
+Customer Service & Support,17,Financial Analysis & Investment Management,5,1,0.2,6,2,0.33,0.13
+Customer Service & Support,35,Computer Literacy & Technology Use,5,1,0.2,6,2,0.33,0.13
+Customer Service & Support,42,Math & Analytical Reasoning,5,1,0.2,6,2,0.33,0.13
+Customer Service & Support,45,Operations Planning & Resource Management,5,1,0.2,6,2,0.33,0.13
+Customer Service & Support,75,"General, Change & Staff Management",5,1,0.2,6,2,0.33,0.13
+Customer Service & Support,38,Bank Operations & Cash Handling,5,2,0.4,6,3,0.5,0.1
+Customer Service & Support,26,"Writing, Editing & Content Management",5,3,0.6,6,4,0.67,0.07
+Customer Service & Support,70,Verbal & Interpersonal Communication,5,4,0.8,6,5,0.83,0.03
+Customer Service & Support,9,Sales Strategy & Prospecting,5,2,0.4,6,2,0.33,-0.07
+Customer Service & Support,61,Scheduling & Deadline Management,5,2,0.4,6,1,0.17,-0.23
+Customer Service & Support,69,Contract Negotiation & Pricing Management,5,2,0.4,6,1,0.17,-0.23
+Customer Service & Support,77,"CRM, HR & Finance SaaS Platforms",5,2,0.4,6,1,0.17,-0.23
+Customer Service & Support,78,Technical Troubleshooting & Debugging,5,2,0.4,6,1,0.17,-0.23
+Customer Service & Support,4,Microsoft Office & Windows Platforms,5,3,0.6,6,2,0.33,-0.27
+Customer Service & Support,15,Document Management & Documentation,5,2,0.4,6,0,0.0,-0.4
+Customer Service & Support,108,System Monitoring & Auditing,5,2,0.4,6,0,0.0,-0.4
+Customer Service & Support,83,Event & Meeting Planning,5,3,0.6,6,0,0.0,-0.6
+Customer Service & Support,87,Task Prioritization & Coordination,5,3,0.6,6,0,0.0,-0.6
+Customer Service & Support,48,Customer & Technical Support Services,5,5,1.0,6,2,0.33,-0.67
+Data & Analytics,72,Team & Organizational Leadership,6,0,0.0,6,3,0.5,0.5
+Data & Analytics,2,"Self-Direction, Judgment & Work Ethic",6,1,0.17,6,3,0.5,0.33
+Data & Analytics,7,Polymer & Synthetic Chemistry,6,0,0.0,6,2,0.33,0.33
+Data & Analytics,8,Client & Vendor Relationship Management,6,0,0.0,6,2,0.33,0.33
+Data & Analytics,14,Regulatory Compliance & Monitoring,6,0,0.0,6,2,0.33,0.33
+Data & Analytics,28,Quality Control & ISO Standards Compliance,6,0,0.0,6,2,0.33,0.33
+Data & Analytics,45,Operations Planning & Resource Management,6,0,0.0,6,2,0.33,0.33
+Data & Analytics,58,ERP Systems & SAP Platforms,6,0,0.0,6,2,0.33,0.33
+Data & Analytics,75,"General, Change & Staff Management",6,0,0.0,6,2,0.33,0.33
+Data & Analytics,81,Teamwork & Group Facilitation,6,0,0.0,6,2,0.33,0.33
+Data & Analytics,32,Problem Solving & Issue Resolution,6,2,0.33,6,3,0.5,0.17
+Data & Analytics,47,Machine Learning & Predictive Analytics,6,2,0.33,6,3,0.5,0.17
+Data & Analytics,52,Market Research & Competitive Analysis,6,1,0.17,6,2,0.33,0.17
+Data & Analytics,55,Presentation Creation & Delivery,6,1,0.17,6,2,0.33,0.17
+Data & Analytics,57,Project & Program Management,6,1,0.17,6,2,0.33,0.17
+Data & Analytics,70,Verbal & Interpersonal Communication,6,4,0.67,6,5,0.83,0.17
+Data & Analytics,4,Microsoft Office & Windows Platforms,6,2,0.33,6,2,0.33,0.0
+Data & Analytics,42,Math & Analytical Reasoning,6,3,0.5,6,2,0.33,-0.17
+Data & Analytics,43,Web Development & API Frameworks,6,2,0.33,6,1,0.17,-0.17
+Data & Analytics,56,Report Preparation & Status Reporting,6,2,0.33,6,1,0.17,-0.17
+Data & Analytics,82,Data Entry & Data Collection,6,2,0.33,6,1,0.17,-0.17
+Data & Analytics,23,Cloud Platforms & Managed Data Services,6,4,0.67,6,2,0.33,-0.33
+Data & Analytics,26,"Writing, Editing & Content Management",6,3,0.5,6,1,0.17,-0.33
+Data & Analytics,40,Data Management & Warehousing,6,5,0.83,6,3,0.5,-0.33
+Data & Analytics,61,Scheduling & Deadline Management,6,2,0.33,6,0,0.0,-0.33
+Data & Analytics,66,Data Analytics & BI Tools,6,4,0.67,6,2,0.33,-0.33
+Data & Analytics,86,Google Workspace & Spreadsheet Tools,6,2,0.33,6,0,0.0,-0.33
+Data & Analytics,103,Statistical & Econometric Analysis,6,2,0.33,6,0,0.0,-0.33
+Data & Analytics,104,Cloud Infrastructure & SaaS Migration,6,2,0.33,6,0,0.0,-0.33
+Data & Analytics,20,Software Development & Agile Practices,6,5,0.83,6,2,0.33,-0.5
+Data & Analytics,59,SQL & Relational Database Management,6,5,0.83,6,1,0.17,-0.67
+Design & Creative,68,Strategic Planning & Brand Strategy,6,0,0.0,5,3,0.6,0.6
+Design & Creative,13,Budgeting & Cost Management,6,1,0.17,5,3,0.6,0.43
+Design & Creative,36,Visual Design & Video Storytelling,6,1,0.17,5,3,0.6,0.43
+Design & Creative,72,Team & Organizational Leadership,6,1,0.17,5,3,0.6,0.43
+Design & Creative,92,Creative Thinking & Ideation,6,1,0.17,5,3,0.6,0.43
+Design & Creative,47,Machine Learning & Predictive Analytics,6,0,0.0,5,2,0.4,0.4
+Design & Creative,75,"General, Change & Staff Management",6,0,0.0,5,2,0.4,0.4
+Design & Creative,100,Process & Operational Improvement,6,0,0.0,5,2,0.4,0.4
+Design & Creative,57,Project & Program Management,6,3,0.5,5,4,0.8,0.3
+Design & Creative,29,Software & System Architecture Design,6,2,0.33,5,3,0.6,0.27
+Design & Creative,40,Data Management & Warehousing,6,1,0.17,5,2,0.4,0.23
+Design & Creative,101,General Engineering Principles & Design,6,1,0.17,5,2,0.4,0.23
+Design & Creative,26,"Writing, Editing & Content Management",6,2,0.33,5,2,0.4,0.07
+Design & Creative,32,Problem Solving & Issue Resolution,6,2,0.33,5,2,0.4,0.07
+Design & Creative,113,Staff Coaching & Mentoring,6,2,0.33,5,2,0.4,0.07
+Design & Creative,70,Verbal & Interpersonal Communication,6,4,0.67,5,3,0.6,-0.07
+Design & Creative,12,Adobe Creative & CAD Design Software,6,3,0.5,5,2,0.4,-0.1
+Design & Creative,8,Client & Vendor Relationship Management,6,2,0.33,5,1,0.2,-0.13
+Design & Creative,42,Math & Analytical Reasoning,6,2,0.33,5,1,0.2,-0.13
+Design & Creative,69,Contract Negotiation & Pricing Management,6,2,0.33,5,1,0.2,-0.13
+Design & Creative,81,Teamwork & Group Facilitation,6,2,0.33,5,1,0.2,-0.13
+Design & Creative,15,Document Management & Documentation,6,2,0.33,5,0,0.0,-0.33
+Design & Creative,50,Information & Records Management,6,2,0.33,5,0,0.0,-0.33
+Design & Creative,63,"Security Tactics, Layout & Positioning",6,2,0.33,5,0,0.0,-0.33
+Design & Creative,2,"Self-Direction, Judgment & Work Ethic",6,4,0.67,5,1,0.2,-0.47
+Design & Creative,87,Task Prioritization & Coordination,6,4,0.67,5,1,0.2,-0.47
+Education & Training,13,Budgeting & Cost Management,6,0,0.0,6,4,0.67,0.67
+Education & Training,33,Training Program Design & Delivery,6,0,0.0,6,3,0.5,0.5
+Education & Training,62,Performance Metrics & Evaluation,6,0,0.0,6,3,0.5,0.5
+Education & Training,68,Strategic Planning & Brand Strategy,6,0,0.0,6,3,0.5,0.5
+Education & Training,72,Team & Organizational Leadership,6,0,0.0,6,3,0.5,0.5
+Education & Training,22,Recruitment & Employee Onboarding,6,0,0.0,6,2,0.33,0.33
+Education & Training,45,Operations Planning & Resource Management,6,0,0.0,6,2,0.33,0.33
+Education & Training,81,Teamwork & Group Facilitation,6,2,0.33,6,4,0.67,0.33
+Education & Training,102,Requirements Gathering & Needs Assessment,6,0,0.0,6,2,0.33,0.33
+Education & Training,113,Staff Coaching & Mentoring,6,1,0.17,6,3,0.5,0.33
+Education & Training,122,"Diversity, Equity & Inclusion",6,0,0.0,6,2,0.33,0.33
+Education & Training,2,"Self-Direction, Judgment & Work Ethic",6,2,0.33,6,3,0.5,0.17
+Education & Training,3,Teaching & Curriculum Development,6,4,0.67,6,5,0.83,0.17
+Education & Training,112,Domain-Specific Subject Knowledge,6,1,0.17,6,2,0.33,0.17
+Education & Training,118,Talent & Professional Development,6,1,0.17,6,2,0.33,0.17
+Education & Training,55,Presentation Creation & Delivery,6,2,0.33,6,2,0.33,0.0
+Education & Training,70,Verbal & Interpersonal Communication,6,5,0.83,6,5,0.83,0.0
+Education & Training,26,"Writing, Editing & Content Management",6,3,0.5,6,2,0.33,-0.17
+Education & Training,93,Survey & Assessment Design and Analysis,6,2,0.33,6,1,0.17,-0.17
+Education & Training,8,Client & Vendor Relationship Management,6,2,0.33,6,0,0.0,-0.33
+Education & Training,89,Foreign Language Fluency & Translation,6,2,0.33,6,0,0.0,-0.33
+Engineering (non-software),72,Team & Organizational Leadership,6,0,0.0,6,5,0.83,0.83
+Engineering (non-software),45,Operations Planning & Resource Management,6,0,0.0,6,3,0.5,0.5
+Engineering (non-software),68,Strategic Planning & Brand Strategy,6,0,0.0,6,3,0.5,0.5
+Engineering (non-software),75,"General, Change & Staff Management",6,0,0.0,6,3,0.5,0.5
+Engineering (non-software),101,General Engineering Principles & Design,6,1,0.17,6,4,0.67,0.5
+Engineering (non-software),113,Staff Coaching & Mentoring,6,0,0.0,6,3,0.5,0.5
+Engineering (non-software),20,Software Development & Agile Practices,6,2,0.33,6,4,0.67,0.33
+Engineering (non-software),29,Software & System Architecture Design,6,1,0.17,6,3,0.5,0.33
+Engineering (non-software),35,Computer Literacy & Technology Use,6,0,0.0,6,2,0.33,0.33
+Engineering (non-software),46,Public Policy & Government Relations,6,0,0.0,6,2,0.33,0.33
+Engineering (non-software),55,Presentation Creation & Delivery,6,2,0.33,6,4,0.67,0.33
+Engineering (non-software),62,Performance Metrics & Evaluation,6,0,0.0,6,2,0.33,0.33
+Engineering (non-software),69,Contract Negotiation & Pricing Management,6,0,0.0,6,2,0.33,0.33
+Engineering (non-software),70,Verbal & Interpersonal Communication,6,3,0.5,6,5,0.83,0.33
+Engineering (non-software),76,Product Management & Product Knowledge,6,0,0.0,6,2,0.33,0.33
+Engineering (non-software),95,Technical Writing & Engineering Specifications,6,0,0.0,6,2,0.33,0.33
+Engineering (non-software),100,Process & Operational Improvement,6,0,0.0,6,2,0.33,0.33
+Engineering (non-software),104,Cloud Infrastructure & SaaS Migration,6,0,0.0,6,2,0.33,0.33
+Engineering (non-software),32,Problem Solving & Issue Resolution,6,2,0.33,6,3,0.5,0.17
+Engineering (non-software),57,Project & Program Management,6,2,0.33,6,3,0.5,0.17
+Engineering (non-software),81,Teamwork & Group Facilitation,6,1,0.17,6,2,0.33,0.17
+Engineering (non-software),4,Microsoft Office & Windows Platforms,6,3,0.5,6,3,0.5,0.0
+Engineering (non-software),12,Adobe Creative & CAD Design Software,6,2,0.33,6,2,0.33,0.0
+Engineering (non-software),71,Organizational & Office Management Skills,6,2,0.33,6,2,0.33,0.0
+Engineering (non-software),2,"Self-Direction, Judgment & Work Ethic",6,2,0.33,6,1,0.17,-0.17
+Engineering (non-software),26,"Writing, Editing & Content Management",6,2,0.33,6,1,0.17,-0.17
+Engineering (non-software),43,Web Development & API Frameworks,6,2,0.33,6,1,0.17,-0.17
+Engineering (non-software),44,Inventory Control & Warehouse Operations,6,2,0.33,6,0,0.0,-0.33
+Engineering (non-software),66,Data Analytics & BI Tools,6,2,0.33,6,0,0.0,-0.33
+Engineering (non-software),98,"Planning, Goal Setting & Mapping",6,2,0.33,6,0,0.0,-0.33
+Engineering (non-software),109,Experimental Design & Trial Execution,6,2,0.33,6,0,0.0,-0.33
+Engineering (non-software),124,Lean Six Sigma & Process Improvement,6,2,0.33,6,0,0.0,-0.33
+Finance & Accounting,13,Budgeting & Cost Management,6,1,0.17,6,5,0.83,0.67
+Finance & Accounting,14,Regulatory Compliance & Monitoring,6,0,0.0,6,3,0.5,0.5
+Finance & Accounting,27,Accounting & Financial Reconciliation,6,3,0.5,6,6,1.0,0.5
+Finance & Accounting,68,Strategic Planning & Brand Strategy,6,0,0.0,6,3,0.5,0.5
+Finance & Accounting,72,Team & Organizational Leadership,6,0,0.0,6,3,0.5,0.5
+Finance & Accounting,100,Process & Operational Improvement,6,0,0.0,6,3,0.5,0.5
+Finance & Accounting,113,Staff Coaching & Mentoring,6,0,0.0,6,3,0.5,0.5
+Finance & Accounting,17,Financial Analysis & Investment Management,6,3,0.5,6,5,0.83,0.33
+Finance & Accounting,65,Business Development & Planning,6,1,0.17,6,3,0.5,0.33
+Finance & Accounting,69,Contract Negotiation & Pricing Management,6,0,0.0,6,2,0.33,0.33
+Finance & Accounting,75,"General, Change & Staff Management",6,0,0.0,6,2,0.33,0.33
+Finance & Accounting,97,Revenue Growth & Client Acquisition,6,0,0.0,6,2,0.33,0.33
+Finance & Accounting,117,Tax Preparation & Compliance,6,0,0.0,6,2,0.33,0.33
+Finance & Accounting,42,Math & Analytical Reasoning,6,1,0.17,6,2,0.33,0.17
+Finance & Accounting,59,SQL & Relational Database Management,6,1,0.17,6,2,0.33,0.17
+Finance & Accounting,62,Performance Metrics & Evaluation,6,1,0.17,6,2,0.33,0.17
+Finance & Accounting,70,Verbal & Interpersonal Communication,6,4,0.67,6,5,0.83,0.17
+Finance & Accounting,99,Legal Depositions & Trial Preparation,6,1,0.17,6,2,0.33,0.17
+Finance & Accounting,120,Month-End & Period Closing Processes,6,1,0.17,6,2,0.33,0.17
+Finance & Accounting,10,"Billing, Invoicing & Payment Processing",6,3,0.5,6,3,0.5,0.0
+Finance & Accounting,87,Task Prioritization & Coordination,6,2,0.33,6,2,0.33,0.0
+Finance & Accounting,2,"Self-Direction, Judgment & Work Ethic",6,4,0.67,6,3,0.5,-0.17
+Finance & Accounting,4,Microsoft Office & Windows Platforms,6,4,0.67,6,3,0.5,-0.17
+Finance & Accounting,26,"Writing, Editing & Content Management",6,2,0.33,6,1,0.17,-0.17
+Finance & Accounting,32,Problem Solving & Issue Resolution,6,2,0.33,6,1,0.17,-0.17
+Finance & Accounting,38,Bank Operations & Cash Handling,6,3,0.5,6,2,0.33,-0.17
+Finance & Accounting,55,Presentation Creation & Delivery,6,3,0.5,6,2,0.33,-0.17
+Finance & Accounting,9,Sales Strategy & Prospecting,6,2,0.33,6,0,0.0,-0.33
+Finance & Accounting,77,"CRM, HR & Finance SaaS Platforms",6,3,0.5,6,1,0.17,-0.33
+Finance & Accounting,48,Customer & Technical Support Services,6,3,0.5,6,0,0.0,-0.5
+Finance & Accounting,61,Scheduling & Deadline Management,6,3,0.5,6,0,0.0,-0.5
+Healthcare & Clinical,13,Budgeting & Cost Management,6,0,0.0,6,3,0.5,0.5
+Healthcare & Clinical,56,Report Preparation & Status Reporting,6,0,0.0,6,3,0.5,0.5
+Healthcare & Clinical,72,Team & Organizational Leadership,6,0,0.0,6,3,0.5,0.5
+Healthcare & Clinical,0,Clinical Nursing & Patient Care,6,4,0.67,6,6,1.0,0.33
+Healthcare & Clinical,3,Teaching & Curriculum Development,6,0,0.0,6,2,0.33,0.33
+Healthcare & Clinical,22,Recruitment & Employee Onboarding,6,0,0.0,6,2,0.33,0.33
+Healthcare & Clinical,55,Presentation Creation & Delivery,6,1,0.17,6,3,0.5,0.33
+Healthcare & Clinical,111,Case Management & Case Software,6,0,0.0,6,2,0.33,0.33
+Healthcare & Clinical,113,Staff Coaching & Mentoring,6,0,0.0,6,2,0.33,0.33
+Healthcare & Clinical,123,Document & Work Product Review,6,0,0.0,6,2,0.33,0.33
+Healthcare & Clinical,33,Training Program Design & Delivery,6,1,0.17,6,2,0.33,0.17
+Healthcare & Clinical,70,Verbal & Interpersonal Communication,6,2,0.33,6,2,0.33,0.0
+Healthcare & Clinical,57,Project & Program Management,6,2,0.33,6,1,0.17,-0.17
+Healthcare & Clinical,100,Process & Operational Improvement,6,2,0.33,6,0,0.0,-0.33
+Human Resources & Recruiting,62,Performance Metrics & Evaluation,6,0,0.0,6,3,0.5,0.5
+Human Resources & Recruiting,8,Client & Vendor Relationship Management,6,1,0.17,6,3,0.5,0.33
+Human Resources & Recruiting,75,"General, Change & Staff Management",6,1,0.17,6,3,0.5,0.33
+Human Resources & Recruiting,81,Teamwork & Group Facilitation,6,0,0.0,6,2,0.33,0.33
+Human Resources & Recruiting,113,Staff Coaching & Mentoring,6,0,0.0,6,2,0.33,0.33
+Human Resources & Recruiting,118,Talent & Professional Development,6,0,0.0,6,2,0.33,0.33
+Human Resources & Recruiting,22,Recruitment & Employee Onboarding,6,2,0.33,6,3,0.5,0.17
+Human Resources & Recruiting,49,HR Management & Employment Law,6,2,0.33,6,3,0.5,0.17
+Human Resources & Recruiting,56,Report Preparation & Status Reporting,6,1,0.17,6,2,0.33,0.17
+Human Resources & Recruiting,64,"Compensation, Benefits & Payroll Administration",6,1,0.17,6,2,0.33,0.17
+Human Resources & Recruiting,72,Team & Organizational Leadership,6,1,0.17,6,2,0.33,0.17
+Human Resources & Recruiting,77,"CRM, HR & Finance SaaS Platforms",6,1,0.17,6,2,0.33,0.17
+Human Resources & Recruiting,71,Organizational & Office Management Skills,6,2,0.33,6,2,0.33,0.0
+Human Resources & Recruiting,17,Financial Analysis & Investment Management,6,2,0.33,6,1,0.17,-0.17
+Human Resources & Recruiting,98,"Planning, Goal Setting & Mapping",6,2,0.33,6,1,0.17,-0.17
+Human Resources & Recruiting,4,Microsoft Office & Windows Platforms,6,3,0.5,6,1,0.17,-0.33
+Human Resources & Recruiting,6,"Supply Chain, Procurement & Shipping",6,2,0.33,6,0,0.0,-0.33
+Human Resources & Recruiting,15,Document Management & Documentation,6,2,0.33,6,0,0.0,-0.33
+Human Resources & Recruiting,61,Scheduling & Deadline Management,6,2,0.33,6,0,0.0,-0.33
+Human Resources & Recruiting,70,Verbal & Interpersonal Communication,6,4,0.67,6,2,0.33,-0.33
+Human Resources & Recruiting,82,Data Entry & Data Collection,6,2,0.33,6,0,0.0,-0.33
+Human Resources & Recruiting,87,Task Prioritization & Coordination,6,2,0.33,6,0,0.0,-0.33
+Human Resources & Recruiting,66,Data Analytics & BI Tools,6,3,0.5,6,0,0.0,-0.5
+Human Resources & Recruiting,2,"Self-Direction, Judgment & Work Ethic",6,4,0.67,6,0,0.0,-0.67
+Legal & Compliance,14,Regulatory Compliance & Monitoring,6,1,0.17,6,4,0.67,0.5
+Legal & Compliance,36,Visual Design & Video Storytelling,6,0,0.0,6,2,0.33,0.33
+Legal & Compliance,51,Risk Assessment & Insurance Underwriting,6,0,0.0,6,2,0.33,0.33
+Legal & Compliance,57,Project & Program Management,6,0,0.0,6,2,0.33,0.33
+Legal & Compliance,68,Strategic Planning & Brand Strategy,6,0,0.0,6,2,0.33,0.33
+Legal & Compliance,72,Team & Organizational Leadership,6,0,0.0,6,2,0.33,0.33
+Legal & Compliance,81,Teamwork & Group Facilitation,6,0,0.0,6,2,0.33,0.33
+Legal & Compliance,113,Staff Coaching & Mentoring,6,0,0.0,6,2,0.33,0.33
+Legal & Compliance,32,Problem Solving & Issue Resolution,6,1,0.17,6,2,0.33,0.17
+Legal & Compliance,55,Presentation Creation & Delivery,6,1,0.17,6,2,0.33,0.17
+Legal & Compliance,99,Legal Depositions & Trial Preparation,6,2,0.33,6,3,0.5,0.17
+Legal & Compliance,114,Consultative Selling & Client Consulting,6,1,0.17,6,2,0.33,0.17
+Legal & Compliance,2,"Self-Direction, Judgment & Work Ethic",6,3,0.5,6,3,0.5,0.0
+Legal & Compliance,8,Client & Vendor Relationship Management,6,2,0.33,6,2,0.33,0.0
+Legal & Compliance,42,Math & Analytical Reasoning,6,2,0.33,6,2,0.33,0.0
+Legal & Compliance,56,Report Preparation & Status Reporting,6,2,0.33,6,2,0.33,0.0
+Legal & Compliance,26,"Writing, Editing & Content Management",6,6,1.0,6,5,0.83,-0.17
+Legal & Compliance,70,Verbal & Interpersonal Communication,6,6,1.0,6,5,0.83,-0.17
+Legal & Compliance,71,Organizational & Office Management Skills,6,3,0.5,6,2,0.33,-0.17
+Legal & Compliance,87,Task Prioritization & Coordination,6,2,0.33,6,1,0.17,-0.17
+Legal & Compliance,15,Document Management & Documentation,6,2,0.33,6,0,0.0,-0.33
+Legal & Compliance,59,SQL & Relational Database Management,6,2,0.33,6,0,0.0,-0.33
+Legal & Compliance,82,Data Entry & Data Collection,6,2,0.33,6,0,0.0,-0.33
+Legal & Compliance,89,Foreign Language Fluency & Translation,6,2,0.33,6,0,0.0,-0.33
+Legal & Compliance,96,Research Methods & Grantsmanship,6,2,0.33,6,0,0.0,-0.33
+Legal & Compliance,118,Talent & Professional Development,6,2,0.33,6,0,0.0,-0.33
+Legal & Compliance,24,Litigation & Legal Drafting,6,5,0.83,6,2,0.33,-0.5
+Legal & Compliance,111,Case Management & Case Software,6,3,0.5,6,0,0.0,-0.5
+Legal & Compliance,4,Microsoft Office & Windows Platforms,6,4,0.67,6,0,0.0,-0.67
+Legal & Compliance,50,Information & Records Management,6,4,0.67,6,0,0.0,-0.67
+Management & Executive,2,"Self-Direction, Judgment & Work Ethic",6,0,0.0,6,2,0.33,0.33
+Management & Executive,8,Client & Vendor Relationship Management,6,1,0.17,6,3,0.5,0.33
+Management & Executive,65,Business Development & Planning,6,1,0.17,6,3,0.5,0.33
+Management & Executive,68,Strategic Planning & Brand Strategy,6,1,0.17,6,3,0.5,0.33
+Management & Executive,10,"Billing, Invoicing & Payment Processing",6,1,0.17,6,2,0.33,0.17
+Management & Executive,17,Financial Analysis & Investment Management,6,3,0.5,6,4,0.67,0.17
+Management & Executive,22,Recruitment & Employee Onboarding,6,1,0.17,6,2,0.33,0.17
+Management & Executive,32,Problem Solving & Issue Resolution,6,2,0.33,6,3,0.5,0.17
+Management & Executive,49,HR Management & Employment Law,6,1,0.17,6,2,0.33,0.17
+Management & Executive,57,Project & Program Management,6,1,0.17,6,2,0.33,0.17
+Management & Executive,69,Contract Negotiation & Pricing Management,6,1,0.17,6,2,0.33,0.17
+Management & Executive,13,Budgeting & Cost Management,6,2,0.33,6,2,0.33,0.0
+Management & Executive,27,Accounting & Financial Reconciliation,6,2,0.33,6,2,0.33,0.0
+Management & Executive,45,Operations Planning & Resource Management,6,2,0.33,6,2,0.33,0.0
+Management & Executive,70,Verbal & Interpersonal Communication,6,4,0.67,6,4,0.67,0.0
+Management & Executive,72,Team & Organizational Leadership,6,3,0.5,6,3,0.5,0.0
+Management & Executive,33,Training Program Design & Delivery,6,2,0.33,6,1,0.17,-0.17
+Management & Executive,35,Computer Literacy & Technology Use,6,2,0.33,6,1,0.17,-0.17
+Management & Executive,51,Risk Assessment & Insurance Underwriting,6,2,0.33,6,1,0.17,-0.17
+Management & Executive,16,Marketing Campaign Strategy & Management,6,2,0.33,6,0,0.0,-0.33
+Management & Executive,46,Public Policy & Government Relations,6,2,0.33,6,0,0.0,-0.33
+Management & Executive,47,Machine Learning & Predictive Analytics,6,2,0.33,6,0,0.0,-0.33
+Management & Executive,48,Customer & Technical Support Services,6,2,0.33,6,0,0.0,-0.33
+Management & Executive,56,Report Preparation & Status Reporting,6,3,0.5,6,1,0.17,-0.33
+Management & Executive,75,"General, Change & Staff Management",6,3,0.5,6,1,0.17,-0.33
+Management & Executive,76,Product Management & Product Knowledge,6,2,0.33,6,0,0.0,-0.33
+Management & Executive,81,Teamwork & Group Facilitation,6,2,0.33,6,0,0.0,-0.33
+Management & Executive,89,Foreign Language Fluency & Translation,6,2,0.33,6,0,0.0,-0.33
+Management & Executive,113,Staff Coaching & Mentoring,6,3,0.5,6,1,0.17,-0.33
+Management & Executive,26,"Writing, Editing & Content Management",6,4,0.67,6,0,0.0,-0.67
+"Manufacturing, Trades & Maintenance",57,Project & Program Management,6,1,0.17,6,4,0.67,0.5
+"Manufacturing, Trades & Maintenance",70,Verbal & Interpersonal Communication,6,1,0.17,6,4,0.67,0.5
+"Manufacturing, Trades & Maintenance",75,"General, Change & Staff Management",6,0,0.0,6,3,0.5,0.5
+"Manufacturing, Trades & Maintenance",68,Strategic Planning & Brand Strategy,6,0,0.0,6,2,0.33,0.33
+"Manufacturing, Trades & Maintenance",69,Contract Negotiation & Pricing Management,6,0,0.0,6,2,0.33,0.33
+"Manufacturing, Trades & Maintenance",72,Team & Organizational Leadership,6,0,0.0,6,2,0.33,0.33
+"Manufacturing, Trades & Maintenance",28,Quality Control & ISO Standards Compliance,6,2,0.33,6,3,0.5,0.17
+"Manufacturing, Trades & Maintenance",32,Problem Solving & Issue Resolution,6,1,0.17,6,2,0.33,0.17
+"Manufacturing, Trades & Maintenance",60,Construction Management & Building Codes,6,3,0.5,6,4,0.67,0.17
+"Manufacturing, Trades & Maintenance",113,Staff Coaching & Mentoring,6,1,0.17,6,2,0.33,0.17
+"Manufacturing, Trades & Maintenance",25,Workplace Safety & OSHA Compliance,6,2,0.33,6,1,0.17,-0.17
+"Manufacturing, Trades & Maintenance",74,Manufacturing & Semiconductor Fabrication,6,2,0.33,6,1,0.17,-0.17
+"Manufacturing, Trades & Maintenance",106,Test Instruments & Equipment Calibration,6,2,0.33,6,1,0.17,-0.17
+"Manufacturing, Trades & Maintenance",15,Document Management & Documentation,6,2,0.33,6,0,0.0,-0.33
+"Manufacturing, Trades & Maintenance",37,Electrical Systems Design & Maintenance,6,3,0.5,6,1,0.17,-0.33
+"Manufacturing, Trades & Maintenance",78,Technical Troubleshooting & Debugging,6,2,0.33,6,0,0.0,-0.33
+"Manufacturing, Trades & Maintenance",11,Building & Mechanical Repair Trades,6,3,0.5,6,0,0.0,-0.5
+"Manufacturing, Trades & Maintenance",19,Equipment & Facilities Maintenance Management,6,4,0.67,6,1,0.17,-0.5
+"Manufacturing, Trades & Maintenance",58,ERP Systems & SAP Platforms,6,3,0.5,6,0,0.0,-0.5
+"Manufacturing, Trades & Maintenance",21,"Hand, Power Tool & Machinery Operation",6,4,0.67,6,0,0.0,-0.67
+Marketing & Communications,13,Budgeting & Cost Management,6,0,0.0,6,4,0.67,0.67
+Marketing & Communications,68,Strategic Planning & Brand Strategy,6,1,0.17,6,5,0.83,0.67
+Marketing & Communications,72,Team & Organizational Leadership,6,0,0.0,6,4,0.67,0.67
+Marketing & Communications,17,Financial Analysis & Investment Management,6,0,0.0,6,3,0.5,0.5
+Marketing & Communications,67,Corporate & Strategic Communications,6,1,0.17,6,4,0.67,0.5
+Marketing & Communications,75,"General, Change & Staff Management",6,0,0.0,6,3,0.5,0.5
+Marketing & Communications,76,Product Management & Product Knowledge,6,0,0.0,6,3,0.5,0.5
+Marketing & Communications,29,Software & System Architecture Design,6,0,0.0,6,2,0.33,0.33
+Marketing & Communications,36,Visual Design & Video Storytelling,6,1,0.17,6,3,0.5,0.33
+Marketing & Communications,47,Machine Learning & Predictive Analytics,6,0,0.0,6,2,0.33,0.33
+Marketing & Communications,57,Project & Program Management,6,2,0.33,6,4,0.67,0.33
+Marketing & Communications,65,Business Development & Planning,6,0,0.0,6,2,0.33,0.33
+Marketing & Communications,81,Teamwork & Group Facilitation,6,0,0.0,6,2,0.33,0.33
+Marketing & Communications,89,Foreign Language Fluency & Translation,6,0,0.0,6,2,0.33,0.33
+Marketing & Communications,113,Staff Coaching & Mentoring,6,0,0.0,6,2,0.33,0.33
+Marketing & Communications,55,Presentation Creation & Delivery,6,1,0.17,6,2,0.33,0.17
+Marketing & Communications,92,Creative Thinking & Ideation,6,1,0.17,6,2,0.33,0.17
+Marketing & Communications,16,Marketing Campaign Strategy & Management,6,3,0.5,6,3,0.5,0.0
+Marketing & Communications,107,Social Media Marketing & Management,6,3,0.5,6,3,0.5,0.0
+Marketing & Communications,56,Report Preparation & Status Reporting,6,2,0.33,6,1,0.17,-0.17
+Marketing & Communications,87,Task Prioritization & Coordination,6,3,0.5,6,2,0.33,-0.17
+Marketing & Communications,4,Microsoft Office & Windows Platforms,6,4,0.67,6,2,0.33,-0.33
+Marketing & Communications,25,Workplace Safety & OSHA Compliance,6,2,0.33,6,0,0.0,-0.33
+Marketing & Communications,26,"Writing, Editing & Content Management",6,6,1.0,6,4,0.67,-0.33
+Marketing & Communications,32,Problem Solving & Issue Resolution,6,2,0.33,6,0,0.0,-0.33
+Marketing & Communications,40,Data Management & Warehousing,6,2,0.33,6,0,0.0,-0.33
+Marketing & Communications,70,Verbal & Interpersonal Communication,6,5,0.83,6,3,0.5,-0.33
+Marketing & Communications,2,"Self-Direction, Judgment & Work Ethic",6,3,0.5,6,0,0.0,-0.5
+Marketing & Communications,42,Math & Analytical Reasoning,6,4,0.67,6,1,0.17,-0.5
+Marketing & Communications,71,Organizational & Office Management Skills,6,4,0.67,6,1,0.17,-0.5
+Marketing & Communications,66,Data Analytics & BI Tools,6,4,0.67,6,0,0.0,-0.67
+"Operations, Logistics & Supply Chain",72,Team & Organizational Leadership,6,0,0.0,6,5,0.83,0.83
+"Operations, Logistics & Supply Chain",65,Business Development & Planning,6,0,0.0,6,4,0.67,0.67
+"Operations, Logistics & Supply Chain",13,Budgeting & Cost Management,6,0,0.0,6,3,0.5,0.5
+"Operations, Logistics & Supply Chain",17,Financial Analysis & Investment Management,6,0,0.0,6,3,0.5,0.5
+"Operations, Logistics & Supply Chain",32,Problem Solving & Issue Resolution,6,1,0.17,6,4,0.67,0.5
+"Operations, Logistics & Supply Chain",33,Training Program Design & Delivery,6,0,0.0,6,3,0.5,0.5
+"Operations, Logistics & Supply Chain",45,Operations Planning & Resource Management,6,0,0.0,6,3,0.5,0.5
+"Operations, Logistics & Supply Chain",68,Strategic Planning & Brand Strategy,6,0,0.0,6,3,0.5,0.5
+"Operations, Logistics & Supply Chain",100,Process & Operational Improvement,6,0,0.0,6,3,0.5,0.5
+"Operations, Logistics & Supply Chain",27,Accounting & Financial Reconciliation,6,0,0.0,6,2,0.33,0.33
+"Operations, Logistics & Supply Chain",66,Data Analytics & BI Tools,6,0,0.0,6,2,0.33,0.33
+"Operations, Logistics & Supply Chain",69,Contract Negotiation & Pricing Management,6,0,0.0,6,2,0.33,0.33
+"Operations, Logistics & Supply Chain",71,Organizational & Office Management Skills,6,0,0.0,6,2,0.33,0.33
+"Operations, Logistics & Supply Chain",75,"General, Change & Staff Management",6,1,0.17,6,3,0.5,0.33
+"Operations, Logistics & Supply Chain",113,Staff Coaching & Mentoring,6,0,0.0,6,2,0.33,0.33
+"Operations, Logistics & Supply Chain",4,Microsoft Office & Windows Platforms,6,2,0.33,6,3,0.5,0.17
+"Operations, Logistics & Supply Chain",30,Cybersecurity & Data Protection,6,1,0.17,6,2,0.33,0.17
+"Operations, Logistics & Supply Chain",48,Customer & Technical Support Services,6,1,0.17,6,2,0.33,0.17
+"Operations, Logistics & Supply Chain",62,Performance Metrics & Evaluation,6,1,0.17,6,2,0.33,0.17
+"Operations, Logistics & Supply Chain",58,ERP Systems & SAP Platforms,6,2,0.33,6,2,0.33,0.0
+"Operations, Logistics & Supply Chain",8,Client & Vendor Relationship Management,6,2,0.33,6,1,0.17,-0.17
+"Operations, Logistics & Supply Chain",25,Workplace Safety & OSHA Compliance,6,2,0.33,6,1,0.17,-0.17
+"Operations, Logistics & Supply Chain",31,Forklift & Material Handling Equipment Operation,6,2,0.33,6,1,0.17,-0.17
+"Operations, Logistics & Supply Chain",34,Vehicle Operation & Transportation Logistics,6,2,0.33,6,1,0.17,-0.17
+"Operations, Logistics & Supply Chain",44,Inventory Control & Warehouse Operations,6,3,0.5,6,2,0.33,-0.17
+"Operations, Logistics & Supply Chain",61,Scheduling & Deadline Management,6,2,0.33,6,1,0.17,-0.17
+"Operations, Logistics & Supply Chain",70,Verbal & Interpersonal Communication,6,5,0.83,6,4,0.67,-0.17
+"Operations, Logistics & Supply Chain",2,"Self-Direction, Judgment & Work Ethic",6,3,0.5,6,1,0.17,-0.33
+"Operations, Logistics & Supply Chain",42,Math & Analytical Reasoning,6,3,0.5,6,1,0.17,-0.33
+"Operations, Logistics & Supply Chain",63,"Security Tactics, Layout & Positioning",6,2,0.33,6,0,0.0,-0.33
+"Operations, Logistics & Supply Chain",84,"Fashion, Merchandising & Hair Styling",6,2,0.33,6,0,0.0,-0.33
+"Operations, Logistics & Supply Chain",15,Document Management & Documentation,6,3,0.5,6,0,0.0,-0.5
+"Operations, Logistics & Supply Chain",6,"Supply Chain, Procurement & Shipping",6,5,0.83,6,1,0.17,-0.67
+"Operations, Logistics & Supply Chain",21,"Hand, Power Tool & Machinery Operation",6,4,0.67,6,0,0.0,-0.67
+"Retail, Hospitality & Food Service",2,"Self-Direction, Judgment & Work Ethic",6,1,0.17,6,4,0.67,0.5
+"Retail, Hospitality & Food Service",8,Client & Vendor Relationship Management,6,1,0.17,6,4,0.67,0.5
+"Retail, Hospitality & Food Service",13,Budgeting & Cost Management,6,0,0.0,6,3,0.5,0.5
+"Retail, Hospitality & Food Service",68,Strategic Planning & Brand Strategy,6,0,0.0,6,3,0.5,0.5
+"Retail, Hospitality & Food Service",4,Microsoft Office & Windows Platforms,6,0,0.0,6,2,0.33,0.33
+"Retail, Hospitality & Food Service",76,Product Management & Product Knowledge,6,0,0.0,6,2,0.33,0.33
+"Retail, Hospitality & Food Service",85,Environmental Compliance & Waste Management,6,0,0.0,6,2,0.33,0.33
+"Retail, Hospitality & Food Service",98,"Planning, Goal Setting & Mapping",6,0,0.0,6,2,0.33,0.33
+"Retail, Hospitality & Food Service",102,Requirements Gathering & Needs Assessment,6,0,0.0,6,2,0.33,0.33
+"Retail, Hospitality & Food Service",5,Culinary & Food Service Operations,6,2,0.33,6,3,0.5,0.17
+"Retail, Hospitality & Food Service",9,Sales Strategy & Prospecting,6,1,0.17,6,2,0.33,0.17
+"Retail, Hospitality & Food Service",57,Project & Program Management,6,1,0.17,6,2,0.33,0.17
+"Retail, Hospitality & Food Service",91,Retail Store Operations & POS Systems,6,1,0.17,6,2,0.33,0.17
+"Retail, Hospitality & Food Service",32,Problem Solving & Issue Resolution,6,2,0.33,6,2,0.33,0.0
+"Retail, Hospitality & Food Service",71,Organizational & Office Management Skills,6,2,0.33,6,2,0.33,0.0
+"Retail, Hospitality & Food Service",42,Math & Analytical Reasoning,6,2,0.33,6,1,0.17,-0.17
+"Retail, Hospitality & Food Service",44,Inventory Control & Warehouse Operations,6,2,0.33,6,1,0.17,-0.17
+"Retail, Hospitality & Food Service",65,Business Development & Planning,6,2,0.33,6,1,0.17,-0.17
+"Retail, Hospitality & Food Service",79,"Telephone, Mobile & Call Center Skills",6,2,0.33,6,1,0.17,-0.17
+"Retail, Hospitality & Food Service",10,"Billing, Invoicing & Payment Processing",6,2,0.33,6,0,0.0,-0.33
+"Retail, Hospitality & Food Service",38,Bank Operations & Cash Handling,6,2,0.33,6,0,0.0,-0.33
+"Retail, Hospitality & Food Service",48,Customer & Technical Support Services,6,3,0.5,6,1,0.17,-0.33
+"Retail, Hospitality & Food Service",87,Task Prioritization & Coordination,6,2,0.33,6,0,0.0,-0.33
+"Retail, Hospitality & Food Service",26,"Writing, Editing & Content Management",6,3,0.5,6,0,0.0,-0.5
+"Retail, Hospitality & Food Service",70,Verbal & Interpersonal Communication,6,5,0.83,6,2,0.33,-0.5
+Sales & Business Development,8,Client & Vendor Relationship Management,6,1,0.17,6,4,0.67,0.5
+Sales & Business Development,57,Project & Program Management,6,0,0.0,6,3,0.5,0.5
+Sales & Business Development,65,Business Development & Planning,6,0,0.0,6,3,0.5,0.5
+Sales & Business Development,77,"CRM, HR & Finance SaaS Platforms",6,0,0.0,6,3,0.5,0.5
+Sales & Business Development,97,Revenue Growth & Client Acquisition,6,0,0.0,6,3,0.5,0.5
+Sales & Business Development,22,Recruitment & Employee Onboarding,6,0,0.0,6,2,0.33,0.33
+Sales & Business Development,32,Problem Solving & Issue Resolution,6,0,0.0,6,2,0.33,0.33
+Sales & Business Development,42,Math & Analytical Reasoning,6,0,0.0,6,2,0.33,0.33
+Sales & Business Development,47,Machine Learning & Predictive Analytics,6,0,0.0,6,2,0.33,0.33
+Sales & Business Development,51,Risk Assessment & Insurance Underwriting,6,0,0.0,6,2,0.33,0.33
+Sales & Business Development,69,Contract Negotiation & Pricing Management,6,0,0.0,6,2,0.33,0.33
+Sales & Business Development,72,Team & Organizational Leadership,6,0,0.0,6,2,0.33,0.33
+Sales & Business Development,76,Product Management & Product Knowledge,6,0,0.0,6,2,0.33,0.33
+Sales & Business Development,81,Teamwork & Group Facilitation,6,1,0.17,6,3,0.5,0.33
+Sales & Business Development,6,"Supply Chain, Procurement & Shipping",6,1,0.17,6,2,0.33,0.17
+Sales & Business Development,52,Market Research & Competitive Analysis,6,1,0.17,6,2,0.33,0.17
+Sales & Business Development,87,Task Prioritization & Coordination,6,1,0.17,6,2,0.33,0.17
+Sales & Business Development,112,Domain-Specific Subject Knowledge,6,1,0.17,6,2,0.33,0.17
+Sales & Business Development,114,Consultative Selling & Client Consulting,6,1,0.17,6,2,0.33,0.17
+Sales & Business Development,9,Sales Strategy & Prospecting,6,5,0.83,6,5,0.83,0.0
+Sales & Business Development,26,"Writing, Editing & Content Management",6,4,0.67,6,4,0.67,0.0
+Sales & Business Development,55,Presentation Creation & Delivery,6,3,0.5,6,3,0.5,0.0
+Sales & Business Development,61,Scheduling & Deadline Management,6,2,0.33,6,2,0.33,0.0
+Sales & Business Development,70,Verbal & Interpersonal Communication,6,5,0.83,6,5,0.83,0.0
+Sales & Business Development,2,"Self-Direction, Judgment & Work Ethic",6,4,0.67,6,3,0.5,-0.17
+Sales & Business Development,4,Microsoft Office & Windows Platforms,6,3,0.5,6,2,0.33,-0.17
+Sales & Business Development,48,Customer & Technical Support Services,6,4,0.67,6,2,0.33,-0.33
+Sales & Business Development,71,Organizational & Office Management Skills,6,4,0.67,6,0,0.0,-0.67
+Science & Research,14,Regulatory Compliance & Monitoring,6,0,0.0,5,3,0.6,0.6
+Science & Research,13,Budgeting & Cost Management,6,0,0.0,5,2,0.4,0.4
+Science & Research,33,Training Program Design & Delivery,6,0,0.0,5,2,0.4,0.4
+Science & Research,65,Business Development & Planning,6,0,0.0,5,2,0.4,0.4
+Science & Research,66,Data Analytics & BI Tools,6,0,0.0,5,2,0.4,0.4
+Science & Research,68,Strategic Planning & Brand Strategy,6,0,0.0,5,2,0.4,0.4
+Science & Research,75,"General, Change & Staff Management",6,0,0.0,5,2,0.4,0.4
+Science & Research,93,Survey & Assessment Design and Analysis,6,0,0.0,5,2,0.4,0.4
+Science & Research,113,Staff Coaching & Mentoring,6,0,0.0,5,2,0.4,0.4
+Science & Research,28,Quality Control & ISO Standards Compliance,6,1,0.17,5,2,0.4,0.23
+Science & Research,32,Problem Solving & Issue Resolution,6,1,0.17,5,2,0.4,0.23
+Science & Research,57,Project & Program Management,6,1,0.17,5,2,0.4,0.23
+Science & Research,26,"Writing, Editing & Content Management",6,3,0.5,5,3,0.6,0.1
+Science & Research,96,Research Methods & Grantsmanship,6,3,0.5,5,3,0.6,0.1
+Science & Research,71,Organizational & Office Management Skills,6,2,0.33,5,2,0.4,0.07
+Science & Research,7,Polymer & Synthetic Chemistry,6,3,0.5,5,2,0.4,-0.1
+Science & Research,2,"Self-Direction, Judgment & Work Ethic",6,2,0.33,5,1,0.2,-0.13
+Science & Research,35,Computer Literacy & Technology Use,6,2,0.33,5,1,0.2,-0.13
+Science & Research,42,Math & Analytical Reasoning,6,4,0.67,5,2,0.4,-0.27
+Science & Research,4,Microsoft Office & Windows Platforms,6,3,0.5,5,1,0.2,-0.3
+Science & Research,55,Presentation Creation & Delivery,6,3,0.5,5,1,0.2,-0.3
+Science & Research,15,Document Management & Documentation,6,2,0.33,5,0,0.0,-0.33
+Science & Research,82,Data Entry & Data Collection,6,2,0.33,5,0,0.0,-0.33
+Science & Research,99,Legal Depositions & Trial Preparation,6,2,0.33,5,0,0.0,-0.33
+Science & Research,70,Verbal & Interpersonal Communication,6,6,1.0,5,3,0.6,-0.4
+Science & Research,18,Laboratory Operations & Analytical Techniques,6,5,0.83,5,2,0.4,-0.43
+Software & IT,29,Software & System Architecture Design,6,0,0.0,6,4,0.67,0.67
+Software & IT,54,Network Administration & Configuration,6,0,0.0,6,3,0.5,0.5
+Software & IT,16,Marketing Campaign Strategy & Management,6,0,0.0,6,2,0.33,0.33
+Software & IT,20,Software Development & Agile Practices,6,3,0.5,6,5,0.83,0.33
+Software & IT,30,Cybersecurity & Data Protection,6,1,0.17,6,3,0.5,0.33
+Software & IT,35,Computer Literacy & Technology Use,6,0,0.0,6,2,0.33,0.33
+Software & IT,45,Operations Planning & Resource Management,6,0,0.0,6,2,0.33,0.33
+Software & IT,48,Customer & Technical Support Services,6,1,0.17,6,3,0.5,0.33
+Software & IT,52,Market Research & Competitive Analysis,6,0,0.0,6,2,0.33,0.33
+Software & IT,57,Project & Program Management,6,1,0.17,6,3,0.5,0.33
+Software & IT,62,Performance Metrics & Evaluation,6,0,0.0,6,2,0.33,0.33
+Software & IT,68,Strategic Planning & Brand Strategy,6,0,0.0,6,2,0.33,0.33
+Software & IT,69,Contract Negotiation & Pricing Management,6,0,0.0,6,2,0.33,0.33
+Software & IT,71,Organizational & Office Management Skills,6,0,0.0,6,2,0.33,0.33
+Software & IT,75,"General, Change & Staff Management",6,0,0.0,6,2,0.33,0.33
+Software & IT,77,"CRM, HR & Finance SaaS Platforms",6,0,0.0,6,2,0.33,0.33
+Software & IT,89,Foreign Language Fluency & Translation,6,0,0.0,6,2,0.33,0.33
+Software & IT,8,Client & Vendor Relationship Management,6,1,0.17,6,2,0.33,0.17
+Software & IT,17,Financial Analysis & Investment Management,6,1,0.17,6,2,0.33,0.17
+Software & IT,26,"Writing, Editing & Content Management",6,3,0.5,6,4,0.67,0.17
+Software & IT,40,Data Management & Warehousing,6,1,0.17,6,2,0.33,0.17
+Software & IT,43,Web Development & API Frameworks,6,1,0.17,6,2,0.33,0.17
+Software & IT,46,Public Policy & Government Relations,6,1,0.17,6,2,0.33,0.17
+Software & IT,61,Scheduling & Deadline Management,6,1,0.17,6,2,0.33,0.17
+Software & IT,70,Verbal & Interpersonal Communication,6,4,0.67,6,5,0.83,0.17
+Software & IT,86,Google Workspace & Spreadsheet Tools,6,1,0.17,6,2,0.33,0.17
+Software & IT,87,Task Prioritization & Coordination,6,1,0.17,6,2,0.33,0.17
+Software & IT,4,Microsoft Office & Windows Platforms,6,3,0.5,6,3,0.5,0.0
+Software & IT,23,Cloud Platforms & Managed Data Services,6,2,0.33,6,2,0.33,0.0
+Software & IT,32,Problem Solving & Issue Resolution,6,4,0.67,6,4,0.67,0.0
+Software & IT,51,Risk Assessment & Insurance Underwriting,6,2,0.33,6,2,0.33,0.0
+Software & IT,65,Business Development & Planning,6,2,0.33,6,2,0.33,0.0
+Software & IT,88,"DevOps, CI/CD & Collaboration Tools",6,3,0.5,6,3,0.5,0.0
+Software & IT,55,Presentation Creation & Delivery,6,3,0.5,6,2,0.33,-0.17
+Software & IT,102,Requirements Gathering & Needs Assessment,6,3,0.5,6,2,0.33,-0.17
+Software & IT,2,"Self-Direction, Judgment & Work Ethic",6,2,0.33,6,0,0.0,-0.33
+Software & IT,42,Math & Analytical Reasoning,6,2,0.33,6,0,0.0,-0.33
+Software & IT,78,Technical Troubleshooting & Debugging,6,2,0.33,6,0,0.0,-0.33
+Software & IT,82,Data Entry & Data Collection,6,2,0.33,6,0,0.0,-0.33
+Software & IT,59,SQL & Relational Database Management,6,4,0.67,6,1,0.17,-0.5

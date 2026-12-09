@@ -1,0 +1,130 @@
+topic,name,status,size,coverage_0.7,mean_similarity,purity_l1,purity_l2,top_esco_group_l1,nearest_esco_skills
+0,Clinical Nursing & Patient Care,keep,78,0.897,0.816,0.414,0.371,health and welfare,health care system; coordinate care; primary care
+2,"Self-Direction, Judgment & Work Ethic",low_specificity,74,0.973,0.816,0.431,0.153,self-management skills and competences,act reliably; assertiveness; show determination
+3,Teaching & Curriculum Development,keep,72,0.958,0.815,0.391,0.319,"communication, collaboration and creativity",pedagogy; learning management systems; instructional strategies
+4,Microsoft Office & Windows Platforms,keep,64,0.922,0.758,0.525,0.525,information and communication technologies (icts),use microsoft office; office software; use office systems
+5,Culinary & Food Service Operations,keep,61,0.885,0.823,0.278,0.185,services,food homogenisation; food service operations; direct the preparation of food
+6,"Supply Chain, Procurement & Shipping",keep,61,1.0,0.843,0.311,0.279,management skills,manage logistics; logistics; supply chain management
+7,Polymer & Synthetic Chemistry,keep,60,0.817,0.802,0.449,0.388,"natural sciences, mathematics and statistics",polymerisation; polymer chemistry; synthetic resins
+8,Client & Vendor Relationship Management,keep,60,0.983,0.823,0.508,0.322,"communication, collaboration and creativity",customer relationship management; maintain relationship with customers; relationship marketing
+9,Sales Strategy & Prospecting,keep,59,1.0,0.832,0.576,0.576,"business, administration and law",sales strategies; sales activities; sales argumentation
+10,"Billing, Invoicing & Payment Processing",keep,54,0.907,0.778,0.408,0.327,management skills,carry out financial transactions; credit control processes; handle financial transactions
+11,Building & Mechanical Repair Trades,keep,54,0.981,0.817,0.434,0.34,constructing,repair wells; repair pipelines; repair plumbing systems
+12,Adobe Creative & CAD Design Software,mixed_unresolved,54,0.926,0.811,0.72,0.72,information and communication technologies (icts),Adobe Illustrator; Adobe Photoshop; adobe creative suite
+13,Budgeting & Cost Management,keep,54,0.981,0.817,0.453,0.415,information skills,cost management; manage budgets; budget for financial needs
+14,Regulatory Compliance & Monitoring,keep,53,0.811,0.768,0.279,0.256,social and communication skills and competences,comply with regulations; keep up-to-date with regulations; comply with legal regulations
+15,Document Management & Documentation,keep,52,0.981,0.817,0.333,0.235,information skills,document management; file documents; manage digital documents
+16,Marketing Campaign Strategy & Management,keep,51,1.0,0.83,0.451,0.451,"business, administration and law",assist in developing marketing campaigns; plan marketing campaigns; marketing management
+17,Financial Analysis & Investment Management,low_specificity,51,0.98,0.826,0.8,0.78,"business, administration and law",financial analysis; financial management; financial products
+18,Laboratory Operations & Analytical Techniques,keep,51,0.922,0.825,0.489,0.298,"natural sciences, mathematics and statistics",laboratory techniques; laboratory equipment; laboratory methods in biomedical sciences
+19,Equipment & Facilities Maintenance Management,mixed_unresolved,51,1.0,0.839,0.255,0.196,management skills,maintain equipment; maintenance operations; perform maintenance on installed equipment
+20,Software Development & Agile Practices,keep,50,0.96,0.829,0.625,0.625,information and communication technologies (icts),Agile development; systems development life-cycle; iterative development
+21,"Hand, Power Tool & Machinery Operation",mixed_unresolved,50,0.98,0.831,0.367,0.286,working with machinery and specialised equipment,operate machine tools; operate furniture machinery; operate cutting equipment
+22,Recruitment & Employee Onboarding,keep,49,0.959,0.809,0.766,0.404,management skills,recruit personnel; recruit employees; hire human resources
+23,Cloud Platforms & Managed Data Services,keep,49,0.714,0.723,0.743,0.743,information and communication technologies (icts),cloud technologies; Hadoop; manage cloud data and storage
+24,Litigation & Legal Drafting,keep,48,0.917,0.805,0.545,0.545,"business, administration and law",legal case management; assist with litigation matters; legal studies
+25,Workplace Safety & OSHA Compliance,keep,47,0.936,0.803,0.477,0.477,assisting and caring,apply health and safety standards; manage health and safety; health and safety in the workplace
+26,"Writing, Editing & Content Management",keep,46,0.978,0.839,0.267,0.222,"communication, collaboration and creativity",draw up professional texts; provide written content; perform copywriting
+27,Accounting & Financial Reconciliation,keep,45,0.978,0.812,0.477,0.477,"business, administration and law",accounting; use accounting systems; accounting techniques
+28,Quality Control & ISO Standards Compliance,keep,45,0.867,0.814,0.359,0.359,self-management skills and competences,quality control systems; quality assurance procedures; quality standards
+29,Software & System Architecture Design,keep,45,0.933,0.825,0.381,0.381,information and communication technologies (icts),system design; architectural design; design principles
+30,Cybersecurity & Data Protection,keep,44,0.909,0.81,0.375,0.35,working with computers,cyber security; ensure information security; security engineering
+31,Forklift & Material Handling Equipment Operation,keep,44,0.955,0.804,0.548,0.405,working with machinery and specialised equipment,operate lifting equipment; operate cranes; operate material handling equipment
+32,Problem Solving & Issue Resolution,low_specificity,44,1.0,0.826,0.364,0.273,"communication, collaboration and creativity",solve problems; analyse issues; identify problems
+33,Training Program Design & Delivery,keep,43,0.953,0.815,0.463,0.415,"communication, collaboration and creativity",train employees; organise training; design training programmes for individuals and animals
+34,Vehicle Operation & Transportation Logistics,mixed_unresolved,41,1.0,0.829,0.268,0.195,working with machinery and specialised equipment,transportation methods; drive vehicles; drive trams
+35,Computer Literacy & Technology Use,low_specificity,41,1.0,0.807,0.268,0.268,"engineering, manufacturing and construction",computer technology; use ICT resources to solve work related tasks; have computer literacy
+36,Visual Design & Video Storytelling,keep,40,0.925,0.818,0.432,0.432,arts and humanities,motion graphics; design graphics; graphic design
+37,Electrical Systems Design & Maintenance,keep,40,0.925,0.804,0.378,0.324,"engineering, manufacturing and construction",maintain electrical equipment; electrical equipment components; electricity
+38,Bank Operations & Cash Handling,keep,40,0.975,0.816,0.59,0.385,management skills,carry out financial transactions; monitor financial accounts; manage corporate bank accounts
+39,"Cleaning, Janitorial & Sanitation",keep,40,1.0,0.839,0.825,0.725,handling and moving,perform cleaning duties; clean equipment; clean surfaces
+40,Data Management & Warehousing,keep,40,1.0,0.827,0.525,0.525,information and communication technologies (icts),data warehouse; data engineering; data storage
+41,"CPR, BLS & Professional Certifications",mixed_unresolved,37,0.432,0.705,0.625,0.625,health and welfare,principles of paramedic practice; Litmos; Grovo
+42,Math & Analytical Reasoning,low_specificity,37,0.919,0.787,0.441,0.441,core skills and competences,apply numeracy skills; mathematics; use mathematical tools and equipment
+43,Web Development & API Frameworks,keep,37,0.865,0.823,0.906,0.906,information and communication technologies (icts),JavaScript; Angular; Ajax Framework
+44,Inventory Control & Warehouse Operations,keep,36,1.0,0.842,0.472,0.472,"business, administration and law",manage inventory; inventory management rules; manage warehouse inventory
+45,Operations Planning & Resource Management,keep,36,1.0,0.822,0.306,0.306,"business, administration and law",operations management; operational research; coordinate operational activities
+46,Public Policy & Government Relations,keep,35,1.0,0.845,0.343,0.343,"communication, collaboration and creativity",government policy; policy analysis; government policy implementation
+47,Machine Learning & Predictive Analytics,keep,35,0.857,0.808,0.533,0.5,information and communication technologies (icts),machine learning; deep learning; data science
+48,Customer & Technical Support Services,mixed_unresolved,35,0.914,0.812,0.344,0.344,"business, administration and law",customer service; manage customer service; assist customers
+49,HR Management & Employment Law,keep,34,1.0,0.846,0.794,0.441,"business, administration and law",human resource management; personnel management; manage human resources
+50,Information & Records Management,keep,34,0.971,0.815,0.515,0.212,information skills,information categorisation; information architecture; manage information sources
+51,Risk Assessment & Insurance Underwriting,keep,33,0.939,0.849,0.581,0.548,"business, administration and law",risk management; analyse insurance risk; risk modelling
+52,Market Research & Competitive Analysis,keep,33,1.0,0.85,0.545,0.515,"business, administration and law",market analysis; market research; perform market research
+53,Server & Infrastructure Monitoring Tools,keep,33,0.758,0.764,0.4,0.4,information and communication technologies (icts),manage ICT virtualisation environments; manage IT security compliances; Nexpose
+54,Network Administration & Configuration,keep,33,0.697,0.762,0.522,0.478,"engineering, manufacturing and construction",network management system tools; network engineering; network standards
+55,Presentation Creation & Delivery,keep,33,1.0,0.815,0.788,0.515,"communication, collaboration and creativity",give live presentation; deliver visual presentation of data; use presentation software
+56,Report Preparation & Status Reporting,low_specificity,33,0.939,0.799,0.581,0.581,social and communication skills and competences,present reports; report facts; write situation reports
+57,Project & Program Management,keep,33,0.97,0.854,0.719,0.719,"business, administration and law",project management; program management; perform project management
+58,ERP Systems & SAP Platforms,keep,32,0.938,0.797,0.667,0.633,information and communication technologies (icts),SAP R3; manage standard enterprise resource planning system; transportation software related to an ERP system
+59,SQL & Relational Database Management,keep,32,0.969,0.863,0.806,0.806,information and communication technologies (icts),database; database management systems; DB2
+60,Construction Management & Building Codes,keep,32,0.969,0.83,0.548,0.452,"engineering, manufacturing and construction",construction methods; building construction principles; construction industry
+61,Scheduling & Deadline Management,keep,31,0.968,0.824,0.767,0.633,management skills,manage time; plan schedule; comply with schedule
+62,Performance Metrics & Evaluation,keep,31,1.0,0.807,0.323,0.29,management skills,conduct performance measurement; performance diagnosis; communicate performance aspects
+63,"Security Tactics, Layout & Positioning",mixed_unresolved,30,0.967,0.78,0.276,0.172,"communication, collaboration and creativity",blueprints; plan; polygraphy
+64,"Compensation, Benefits & Payroll Administration",keep,30,0.933,0.767,0.429,0.286,information skills,manage payroll; calculate employee benefits; manage human resources
+65,Business Development & Planning,low_specificity,30,0.967,0.859,0.552,0.552,"business, administration and law",business processes; business knowledge; business analysis
+66,Data Analytics & BI Tools,keep,29,0.931,0.819,0.519,0.519,information and communication technologies (icts),data analytics; business analytics; business intelligence
+67,Corporate & Strategic Communications,keep,29,1.0,0.849,0.31,0.31,management skills,public relations; develop communications strategies; communication
+68,Strategic Planning & Brand Strategy,low_specificity,29,0.966,0.816,0.571,0.571,"business, administration and law",strategic planning; business strategy concepts; implement strategic planning
+69,Contract Negotiation & Pricing Management,keep,29,0.966,0.84,0.464,0.321,"communication, collaboration and creativity",negotiate sales contracts; negotiate buying conditions; contract law
+70,Verbal & Interpersonal Communication,low_specificity,28,1.0,0.829,0.5,0.5,generic programmes and qualifications,communication; business communication; advise on communication strategies
+71,Organizational & Office Management Skills,mixed_unresolved,28,1.0,0.836,0.536,0.536,"business, administration and law",apply organisational techniques; organisational structure; office administration
+72,Team & Organizational Leadership,low_specificity,28,0.929,0.794,0.5,0.5,generic programmes and qualifications,leadership principles; lead a team; lead others
+73,Real Estate & Industry Sector Knowledge,mixed_unresolved,28,0.929,0.792,0.423,0.346,"business, administration and law",real estate market; leasing characteristics; real estate underwriting
+74,Manufacturing & Semiconductor Fabrication,mixed_unresolved,28,0.964,0.835,0.593,0.296,"engineering, manufacturing and construction",manufacturing processes; production engineering; production processes
+75,"General, Change & Staff Management",mixed_unresolved,28,1.0,0.808,0.536,0.214,management skills,manage teamwork; project management; program management
+76,Product Management & Product Knowledge,low_specificity,28,1.0,0.821,0.321,0.321,"business, administration and law",product comprehension; product life-cycle; characteristics of products
+77,"CRM, HR & Finance SaaS Platforms",mixed_unresolved,28,0.821,0.743,0.522,0.522,"business, administration and law",Taleo; use customer relationship management software; customer relationship management
+78,Technical Troubleshooting & Debugging,mixed_unresolved,27,0.963,0.817,0.5,0.462,"communication, collaboration and creativity",troubleshoot; perform ICT troubleshooting; debug software
+79,"Telephone, Mobile & Call Center Skills",mixed_unresolved,27,1.0,0.815,0.259,0.259,information and communication technologies (icts),communicate by telephone; use communication devices; maintain telephony system
+80,Business & Industrial Process Automation,mixed_unresolved,27,0.889,0.788,0.417,0.417,"engineering, manufacturing and construction",operate automated process control; design automation components; automation technology
+81,Teamwork & Group Facilitation,low_specificity,27,1.0,0.823,0.556,0.519,"communication, collaboration and creativity",team building; work in teams; teamwork principles
+82,Data Entry & Data Collection,keep,27,0.889,0.778,0.625,0.5,information skills,gather experimental data; manage data collection systems; data models
+83,Event & Meeting Planning,keep,26,1.0,0.805,0.808,0.731,management skills,plan presence at professional events; plan events; plan multi-agenda event
+84,"Fashion, Merchandising & Hair Styling",mixed_unresolved,26,1.0,0.831,0.269,0.154,"communication, collaboration and creativity",dress bodies; dressmaking; synthesise clothing with accessories
+85,Environmental Compliance & Waste Management,keep,26,0.885,0.811,0.217,0.174,"engineering, manufacturing and construction",waste management; manage environmental impact; environmental legislation
+86,Google Workspace & Spreadsheet Tools,keep,26,0.692,0.744,0.444,0.389,working with computers,use spreadsheets software; office software; Grovo
+87,Task Prioritization & Coordination,low_specificity,25,0.96,0.797,0.667,0.375,management skills,establish daily priorities; apply organisational techniques; manage time
+88,"DevOps, CI/CD & Collaboration Tools",keep,24,0.875,0.775,0.667,0.667,information and communication technologies (icts),Octopus Deploy; Codenvy; Jenkins (tools for software configuration management)
+89,Foreign Language Fluency & Translation,keep,24,1.0,0.854,0.542,0.542,core skills and competences,modern languages; English; translate foreign language
+90,Software Testing & Test Planning,keep,23,0.87,0.764,0.6,0.4,management skills,test procedures; develop automated software tests; plan software testing
+91,Retail Store Operations & POS Systems,keep,23,0.913,0.765,0.238,0.238,management skills,store design layout; manage pawnshop inventory; store goods
+92,Creative Thinking & Ideation,low_specificity,23,1.0,0.851,0.478,0.435,thinking skills and competences,develop creative ideas; think innovatively; design thinking
+93,Survey & Assessment Design and Analysis,keep,22,1.0,0.813,0.5,0.273,information skills,design questionnaires; survey techniques; evaluation theory
+94,Software Installation & Configuration,low_specificity,22,1.0,0.8,0.5,0.5,information and communication technologies (icts),install software; office software; industrial software
+95,Technical Writing & Engineering Specifications,keep,22,1.0,0.809,0.455,0.318,"communication, collaboration and creativity",write technical reports; draft procurement technical specifications; provide technical documentation
+96,Research Methods & Grantsmanship,low_specificity,22,0.955,0.82,0.476,0.286,information skills,action research; conduct literature research; conduct scholarly research
+97,Revenue Growth & Client Acquisition,mixed_unresolved,21,1.0,0.767,0.524,0.286,management skills,manage revenue; develop revenue generation strategies; sales activities
+98,"Planning, Goal Setting & Mapping",mixed_unresolved,21,0.952,0.8,0.35,0.35,thinking skills and competences,plan; strategic planning; plan product management
+99,Legal Depositions & Trial Preparation,mixed_unresolved,21,0.81,0.753,0.294,0.176,"communication, collaboration and creativity",carry out products preparation; plan; prepare presentation material
+100,Process & Operational Improvement,keep,21,1.0,0.827,0.524,0.429,management skills,improve business processes; lead process optimisation; analyse production processes for improvement
+101,General Engineering Principles & Design,low_specificity,21,1.0,0.856,0.619,0.476,"engineering, manufacturing and construction",engineering principles; mechanical engineering; civil engineering
+102,Requirements Gathering & Needs Assessment,keep,20,0.95,0.82,0.579,0.368,"communication, collaboration and creativity",identify customer requirements; perform customers’ needs analysis; assess informational needs
+103,Statistical & Econometric Analysis,keep,20,0.95,0.851,0.474,0.474,"natural sciences, mathematics and statistics",statistics; quantitative analysis; empirical analysis
+104,Cloud Infrastructure & SaaS Migration,keep,20,1.0,0.813,0.6,0.6,information and communication technologies (icts),cloud technologies; develop with cloud services; design cloud networks
+105,"Paint, Color & Specialty Material Handling",mixed_unresolved,19,1.0,0.796,0.316,0.263,handling and moving,pump paint; mix paint; filter paint
+106,Test Instruments & Equipment Calibration,keep,19,0.947,0.793,0.5,0.444,information skills,instrumentation equipment; test instrumentation equipment; operate electronic measuring instruments
+107,Social Media Marketing & Management,keep,19,0.789,0.783,0.667,0.667,"business, administration and law",social media management; apply social media marketing; social media marketing techniques
+108,System Monitoring & Auditing,low_specificity,18,1.0,0.806,0.389,0.389,constructing,monitor system performance; monitor security measures; cloud monitoring and reporting
+109,Experimental Design & Trial Execution,mixed_unresolved,18,0.944,0.774,0.353,0.176,information skills,action research; plan; plan evaluation
+110,UX Design & Usability Testing,keep,18,1.0,0.817,0.611,0.611,information and communication technologies (icts),usability engineering; application usability; software interaction design
+111,Case Management & Case Software,mixed_unresolved,17,0.941,0.778,0.375,0.375,"communication, collaboration and creativity",apply case management; legal case management; use electronic health records management system
+112,Domain-Specific Subject Knowledge,mixed_unresolved,16,0.75,0.769,0.333,0.25,"communication, collaboration and creativity",knowledge base; knowledge management; manage business knowledge
+113,Staff Coaching & Mentoring,keep,16,0.938,0.844,0.467,0.4,"communication, collaboration and creativity",mentor individuals; provide mentorship; coach employees
+114,Consultative Selling & Client Consulting,low_specificity,15,0.933,0.848,0.714,0.714,"business, administration and law",use consulting techniques; consultation; consultation methods
+115,Domain & Industry Background Experience,low_specificity,15,0.667,0.725,0.3,0.3,"business, administration and law",category specific expertise; manage the customer experience; use experience map
+116,Email Marketing & Mail Handling,mixed_unresolved,15,1.0,0.785,0.333,0.267,"communication, collaboration and creativity",draft corporate emails; organise mail deliveries; newsletter analysis
+117,Tax Preparation & Compliance,keep,14,0.929,0.826,0.462,0.385,information skills,tax legislation; research taxation procedures; advise on tax planning
+118,Talent & Professional Development,keep,13,1.0,0.813,0.385,0.308,"communication, collaboration and creativity",personal development; develop personal skills; manage personal professional development
+119,Audio Recording & Sound Design,mixed_unresolved,13,1.0,0.81,0.308,0.308,working with machinery and specialised equipment,audio technology; record audio materials; record multi-track sound
+120,Month-End & Period Closing Processes,mixed_unresolved,13,0.846,0.752,0.727,0.727,"communication, collaboration and creativity",review closing procedures; close sales at auction; meet commitments
+121,Crisis Intervention & Emergency Response,keep,13,1.0,0.837,0.308,0.231,health and welfare,crisis intervention; apply crisis intervention; apply crisis management
+122,"Diversity, Equity & Inclusion",mixed_unresolved,13,1.0,0.822,0.385,0.385,"social sciences, journalism and information",social sciences; sociology; social justice
+123,Document & Work Product Review,mixed_unresolved,12,1.0,0.778,0.25,0.167,"communication, collaboration and creativity",review civil documentation; review drafts; review translation works
+124,Lean Six Sigma & Process Improvement,keep,11,0.909,0.85,0.5,0.5,"business, administration and law",lean manufacturing; 5S methodology; six sigma methods
+125,Investigations & Incident Documentation,keep,10,1.0,0.799,0.8,0.7,information skills,perform internal investigations; conduct fact finding; examine crime scenes
+126,Clinical Trial Data Management,keep,10,0.7,0.72,0.429,0.429,"communication, collaboration and creativity",assist in clinical trials; apply good clinical practices; conduct clinical software research
+127,Fundraising & Donor Management,mixed_unresolved,10,1.0,0.826,0.5,0.4,information skills,perform fundraising activities; manage fundraising activities; establish contact with potential donors
+128,Patent & Trademark Prosecution,keep,10,1.0,0.776,0.6,0.5,"communication, collaboration and creativity",patents; advise on patents; apply for patents
+129,Item & Request Tracking,low_specificity,5,0.8,0.754,0.25,0.25,information skills,tracking principles; monitor goods movement; trace people

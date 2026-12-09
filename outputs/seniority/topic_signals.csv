@@ -1,98 +1,124 @@
 skill_id,skill,group,postings,lift_junior,lift_mid,lift_senior
-82,Team Leadership & Motivation,"Leadership, Collaboration & Relationships",33,0.18,0.35,2.6
-56,Strategic Thinking & Planning,Problem Solving & Strategic Thinking,48,0.31,0.48,2.32
-90,Leadership & People Management,"Leadership, Collaboration & Relationships",61,0.34,0.52,2.24
-18,Stakeholder & Partnership Management,"Leadership, Collaboration & Relationships",32,0.28,0.62,2.19
-114,CRM Platforms & B2B SaaS,Enterprise Software & Cloud Platforms,17,0.35,0.84,1.87
-48,Culinary Arts & Food Service,"Hospitality, Food & Events",12,0.99,0.24,1.85
-12,General Management & Supervision,"Management, Operations & Quality",82,0.33,0.91,1.82
-51,Solution Design & Architecture,Problem Solving & Strategic Thinking,24,0.25,1.07,1.72
-78,Accounting & Tax Compliance,"Finance, Accounting & Banking",15,0.2,1.14,1.7
-5,Budgeting & Cost Management,"Finance, Accounting & Banking",19,0.47,0.9,1.67
-8,Effective Interpersonal Communication,Workplace Communication Skills,53,0.79,0.65,1.62
-14,Healthcare & Clinical Patient Care,"Legal, Regulatory & Government Domains",47,0.7,0.73,1.62
-92,Real Estate & Property Management,"Operations, Facilities & Industrial Work",12,0.25,1.19,1.59
-42,"Teaching, Pedagogy & Instructional Design","Education, Training & Credentials",20,0.75,0.71,1.59
-24,Financial Acumen & Management,"Finance, Accounting & Banking",34,0.7,0.76,1.59
-79,Relationship Building & Management,"Leadership, Collaboration & Relationships",27,0.44,1.06,1.53
-72,Quality Management & Continuous Improvement,"Management, Operations & Quality",36,0.58,0.95,1.5
-40,Business Acumen & Market Analysis,"Business, Sales & Marketing",81,0.74,0.81,1.49
-93,Information Security & Cybersecurity Practices,"Legal, Regulatory & Government Domains",13,0.69,0.88,1.47
-116,Brand Strategy & Development,"Business, Sales & Marketing",11,0.81,0.78,1.45
-64,Pharmaceutical & Biotech Industry Knowledge,Chemistry & Laboratory Sciences,22,0.68,0.91,1.45
-30,Industry Domain Knowledge,"Business, Sales & Marketing",46,0.52,1.06,1.45
-65,Sales Methods & Selling Skills,"Business, Sales & Marketing",29,0.93,0.69,1.43
-115,ERP & Business Management Software,Enterprise Software & Cloud Platforms,20,0.75,0.86,1.43
-81,Public Sector & Nonprofit Organizations,"Legal, Regulatory & Government Domains",36,0.75,0.87,1.41
-58,Creative & Entrepreneurial Mindset,Problem Solving & Strategic Thinking,78,0.69,0.95,1.39
-31,Software Development & Agile Practices,"Management, Operations & Quality",23,0.78,0.87,1.38
-61,Customer Experience & Engagement,Customer Service & Experience,55,0.54,1.14,1.33
-36,Employee Training & Professional Development,"Education, Training & Credentials",29,0.93,0.79,1.32
-120,Banking Products & Consumer Lending,"Finance, Accounting & Banking",17,0.7,1.01,1.31
-2,Communication & Interpersonal Skills,General Soft Skills & Competencies,124,0.72,1.01,1.28
-121,Financial Transactions & Statements,"Finance, Accounting & Banking",25,1.19,0.57,1.27
-66,Teamwork & Cross-Functional Collaboration,"Leadership, Collaboration & Relationships",48,0.93,0.83,1.26
-52,Regulatory Compliance & Policy Adherence,"Legal, Regulatory & Government Domains",48,0.75,1.01,1.26
-76,Organization & Time Management,General Soft Skills & Competencies,66,0.95,0.82,1.25
-7,Project & Product Management,"Management, Operations & Quality",56,0.85,0.92,1.25
-0,Results Orientation & Goal Achievement,Problem Solving & Strategic Thinking,65,0.87,0.92,1.22
-71,Construction & Building Maintenance,"Operations, Facilities & Industrial Work",24,0.87,0.95,1.19
-75,Business Travel Requirements,"Travel, Transportation & Vehicle Operation",19,0.94,0.9,1.17
-1,Problem Solving & Decision Making,Problem Solving & Strategic Thinking,46,0.84,0.99,1.17
-103,Environmental Science & Regulatory Compliance,Work Environments & Conditions,11,0.54,1.3,1.16
-89,Cloud Platforms & Containerization,Enterprise Software & Cloud Platforms,14,0.85,1.02,1.14
-62,Complex Problem Solving,Problem Solving & Strategic Thinking,45,0.73,1.14,1.13
-17,"Databases, SQL & Data Warehousing","Data, Analytics & Evaluation",34,1.05,0.84,1.12
-43,Product Management & Commercialization,"Operations, Facilities & Industrial Work",37,0.81,1.08,1.12
-55,General Digital Technology Use,Digital Tools & Software Proficiency,51,0.76,1.12,1.12
-67,Machine Learning & Data Science,"Data, Analytics & Evaluation",20,0.89,1.0,1.11
-126,Generic Service-Related Terms,Enterprise Software & Cloud Platforms,23,0.65,1.24,1.11
-38,Business Process & Operations Management,"Management, Operations & Quality",58,0.93,0.98,1.1
-98,Composure & Adaptability Under Pressure,Self-Management & Work Resilience,26,0.8,1.1,1.1
-19,Analytical & Synthetic Chemistry Techniques,Chemistry & Laboratory Sciences,12,0.99,0.95,1.06
-83,Prior Role Experience References,Employment Terms & HR Practices,15,1.19,0.76,1.06
-27,Professional & Driver Licensure,Licenses & Certifications,24,0.87,1.07,1.06
-44,Electrical & Electronic Engineering,"Operations, Facilities & Industrial Work",21,0.85,1.09,1.06
-69,Fast-Paced & High-Pressure Work,Self-Management & Work Resilience,36,0.99,0.95,1.06
-91,Analytical & Problem-Solving Skills,General Soft Skills & Competencies,75,0.91,1.03,1.06
-54,General Data Handling & Analysis,"Data, Analytics & Evaluation",46,1.17,0.81,1.04
-46,K-12 School Education & Student Services,"Education, Training & Credentials",25,1.31,0.69,1.02
-28,Multitasking & Task Prioritization,Self-Management & Work Resilience,63,0.9,1.09,1.01
-50,"Visual, Graphic & UX Design",Digital Tools & Software Proficiency,35,0.85,1.14,1.0
-13,"Supply Chain, Inventory & Warehouse Management","Operations, Facilities & Industrial Work",35,1.19,0.82,1.0
-39,Human Resources Management & HR Systems,Employment Terms & HR Practices,43,1.18,0.86,0.96
-73,Accredited Degrees & Academic Credentials,"Education, Training & Credentials",49,1.28,0.82,0.91
-125,Event Planning & Corporate Events,"Hospitality, Food & Events",14,0.85,1.22,0.91
-10,Basic Computer & PC Skills,Digital Tools & Software Proficiency,49,0.97,1.11,0.91
-57,Digital & Social Media Marketing,"Business, Sales & Marketing",35,1.11,0.98,0.91
-37,Generic Skills & Skill Development,General Soft Skills & Competencies,67,0.93,1.15,0.9
-74,Retail Store & Facility Settings,"Operations, Facilities & Industrial Work",33,1.17,0.95,0.87
-49,Polymer Chemistry & Materials Science,Chemistry & Laboratory Sciences,11,1.36,0.78,0.87
-101,Web Content & Collaboration Tools,Digital Tools & Software Proficiency,30,0.89,1.24,0.85
-41,Verbal & Written Communication,General Soft Skills & Competencies,84,0.92,1.26,0.79
-86,Mathematical & Calculation Skills,Mathematical & Calculation Skills,8,1.86,0.36,0.79
-119,CAD & 3D Design Software,Digital Tools & Software Proficiency,8,0.0,2.14,0.79
-80,Written Communication & Editing,Workplace Communication Skills,64,1.21,0.98,0.79
-3,Workplace Communication Tools & Channels,Workplace Communication Skills,32,1.12,1.07,0.79
-124,Hospitality & Guest Experience,"Hospitality, Food & Events",12,0.75,1.43,0.79
-33,"Testing, Evaluation & Reporting","Data, Analytics & Evaluation",44,1.02,1.17,0.79
-102,Work Environment Familiarity,Work Environments & Conditions,12,0.75,1.43,0.79
-35,Professional Certifications & Credentials,Licenses & Certifications,33,0.63,1.56,0.77
-21,System Administration & Configuration,Digital Tools & Software Proficiency,34,0.61,1.6,0.75
-23,Microsoft Office Suite Proficiency,Digital Tools & Software Proficiency,96,1.03,1.22,0.73
-87,Workplace Safety & PPE Compliance,"Operations, Facilities & Industrial Work",31,1.35,0.92,0.72
-104,"Document, File & Records Handling",Workplace Communication Skills,27,1.33,0.95,0.71
-47,Legal Practice & Litigation,"Legal, Regulatory & Government Domains",36,1.16,1.11,0.71
-97,Work Schedule Flexibility & Availability,Employment Terms & HR Practices,68,1.54,0.8,0.65
-118,Graphic Design & Media Editing Software,Digital Tools & Software Proficiency,10,0.89,1.43,0.64
-26,Customer Service & Client Support,Customer Service & Experience,66,1.13,1.21,0.63
-99,Recruitment & Employment Process Terms,Employment Terms & HR Practices,51,1.7,0.67,0.62
-22,Independent Work & Self-Direction,Self-Management & Work Resilience,31,1.15,1.2,0.62
-107,"Military, Defense & Government Service","Legal, Regulatory & Government Domains",12,0.99,1.43,0.53
-122,Vehicle & Material Handling Equipment Operation,"Travel, Transportation & Vehicle Operation",12,0.99,1.43,0.53
-123,Vehicle Operation & Transportation,"Travel, Transportation & Vehicle Operation",18,1.66,0.79,0.53
-34,Quantitative & Statistical Analysis Methods,"Data, Analytics & Evaluation",16,1.12,1.43,0.4
-96,Following & Comprehending Instructions,Workplace Communication Skills,29,1.65,0.98,0.33
-25,Industrial Equipment & Facility Maintenance,"Operations, Facilities & Industrial Work",38,1.65,0.98,0.33
-11,Physical Lifting & Manual Labor Requirements,"Operations, Facilities & Industrial Work",21,1.85,0.82,0.3
-77,Laboratory Operations & Equipment,Chemistry & Laboratory Sciences,11,1.63,1.04,0.29
+68,Strategic Planning & Brand Strategy,Strategy & Operations,53,0.11,0.43,2.59
+76,Product Management & Product Knowledge,Project & Product Management,21,0.56,0.41,2.12
+45,Operations Planning & Resource Management,Strategy & Operations,39,0.38,0.59,2.12
+62,Performance Metrics & Evaluation,Strategy & Operations,34,0.26,0.76,2.06
+13,Budgeting & Cost Management,"Finance, Accounting & Banking",58,0.36,0.69,2.03
+113,Staff Coaching & Mentoring,People Leadership & HR,51,0.41,0.67,2.0
+75,"General, Change & Staff Management",People Leadership & HR,53,0.39,0.7,1.98
+72,Team & Organizational Leadership,People Leadership & HR,78,0.42,0.7,1.96
+101,General Engineering Principles & Design,Engineering & Built Environment,15,0.79,0.38,1.91
+47,Machine Learning & Predictive Analytics,Data Analytics & Machine Learning,27,0.66,0.53,1.89
+67,Corporate & Strategic Communications,Spoken & Written Communication,14,1.06,0.2,1.82
+46,Public Policy & Government Relations,"Law, Government & Compliance",27,0.55,0.74,1.77
+97,Revenue Growth & Client Acquisition,Sales & Business Development,18,0.49,0.8,1.77
+114,Consultative Selling & Client Consulting,Sales & Business Development,17,1.05,0.34,1.69
+69,Contract Negotiation & Pricing Management,Sales & Business Development,42,0.49,0.89,1.67
+14,Regulatory Compliance & Monitoring,"Law, Government & Compliance",41,0.36,1.05,1.63
+65,Business Development & Planning,Sales & Business Development,51,0.7,0.73,1.62
+104,Cloud Infrastructure & SaaS Migration,IT Infrastructure & Support,10,0.89,0.57,1.59
+115,Domain & Industry Background Experience,Credentials & Experience Requirements,8,0.74,0.72,1.59
+17,Financial Analysis & Investment Management,"Finance, Accounting & Banking",52,0.74,0.72,1.59
+22,Recruitment & Employee Onboarding,People Leadership & HR,41,0.51,0.98,1.55
+92,Creative Thinking & Ideation,Problem Solving & Reasoning,23,0.64,0.87,1.52
+100,Process & Operational Improvement,Strategy & Operations,40,0.67,0.86,1.51
+118,Talent & Professional Development,People Leadership & HR,17,0.7,0.84,1.5
+33,Training Program Design & Delivery,People Leadership & HR,47,0.5,1.04,1.49
+0,Clinical Nursing & Patient Care,Healthcare & Pharma,30,0.69,0.86,1.49
+57,Project & Program Management,Project & Product Management,86,0.76,0.8,1.48
+112,Domain-Specific Subject Knowledge,Education & Teaching,13,0.68,0.88,1.47
+52,Market Research & Competitive Analysis,Marketing & Market Research,26,0.8,0.77,1.47
+7,Polymer & Synthetic Chemistry,Chemistry & Laboratory Science,11,0.81,0.78,1.45
+41,"CPR, BLS & Professional Certifications",Credentials & Experience Requirements,22,0.4,1.17,1.45
+122,"Diversity, Equity & Inclusion",Teamwork & Relationships,11,0.81,0.78,1.45
+29,Software & System Architecture Design,Software Engineering & DevOps,27,0.44,1.17,1.42
+77,"CRM, HR & Finance SaaS Platforms",Office & Business Software,32,0.65,0.99,1.39
+51,Risk Assessment & Insurance Underwriting,"Finance, Accounting & Banking",28,0.74,0.92,1.37
+107,Social Media Marketing & Management,Marketing & Market Research,12,1.24,0.48,1.33
+55,Presentation Creation & Delivery,Spoken & Written Communication,71,1.21,0.52,1.3
+60,Construction Management & Building Codes,Engineering & Built Environment,20,1.04,0.72,1.27
+8,Client & Vendor Relationship Management,Sales & Business Development,76,0.78,0.98,1.26
+9,Sales Strategy & Prospecting,Sales & Business Development,41,0.8,0.98,1.24
+81,Teamwork & Group Facilitation,Teamwork & Relationships,65,0.73,1.06,1.23
+5,Culinary & Food Service Operations,"Retail, Hospitality & Property Services",21,0.71,1.09,1.21
+98,"Planning, Goal Setting & Mapping",Organization & Goal Achievement,32,0.74,1.07,1.2
+36,Visual Design & Video Storytelling,Design & Creative Tools,24,0.62,1.19,1.2
+27,Accounting & Financial Reconciliation,"Finance, Accounting & Banking",30,0.89,0.96,1.17
+20,Software Development & Agile Practices,Software Engineering & DevOps,41,1.01,0.84,1.17
+102,Requirements Gathering & Needs Assessment,Project & Product Management,19,0.78,1.06,1.17
+64,"Compensation, Benefits & Payroll Administration",People Leadership & HR,19,0.78,1.06,1.17
+123,Document & Work Product Review,Administrative & Records Management,11,0.27,1.56,1.16
+73,Real Estate & Industry Sector Knowledge,"Retail, Hospitality & Property Services",14,0.0,1.84,1.14
+3,Teaching & Curriculum Development,Education & Teaching,28,0.85,1.02,1.14
+32,Problem Solving & Issue Resolution,Problem Solving & Reasoning,116,0.77,1.14,1.1
+16,Marketing Campaign Strategy & Management,Marketing & Market Research,26,1.14,0.77,1.1
+109,Experimental Design & Trial Execution,Chemistry & Laboratory Science,18,1.32,0.64,1.06
+110,UX Design & Usability Testing,Design & Creative Tools,9,0.66,1.27,1.06
+28,Quality Control & ISO Standards Compliance,Manufacturing & Quality Control,33,0.81,1.13,1.06
+49,HR Management & Employment Law,People Leadership & HR,24,0.86,1.07,1.06
+99,Legal Depositions & Trial Preparation,"Law, Government & Compliance",22,0.67,1.3,1.01
+93,Survey & Assessment Design and Analysis,Research & Inquiry Methods,16,0.74,1.25,1.0
+70,Verbal & Interpersonal Communication,Spoken & Written Communication,229,1.04,0.98,0.99
+54,Network Administration & Configuration,IT Infrastructure & Support,13,0.68,1.32,0.98
+42,Math & Analytical Reasoning,Problem Solving & Reasoning,69,1.25,0.79,0.97
+71,Organizational & Office Management Skills,Administrative & Records Management,86,1.03,1.0,0.96
+120,Month-End & Period Closing Processes,"Finance, Accounting & Banking",10,1.19,0.86,0.96
+58,ERP Systems & SAP Platforms,Office & Business Software,30,0.89,1.15,0.96
+40,Data Management & Warehousing,Data Engineering & Databases,27,1.1,0.96,0.94
+56,Report Preparation & Status Reporting,Strategy & Operations,50,1.19,0.92,0.89
+2,"Self-Direction, Judgment & Work Ethic",Organization & Goal Achievement,122,1.09,1.01,0.89
+35,Computer Literacy & Technology Use,Office & Business Software,44,1.01,1.11,0.87
+66,Data Analytics & BI Tools,Data Analytics & Machine Learning,51,1.22,0.9,0.87
+26,"Writing, Editing & Content Management",Spoken & Written Communication,139,1.11,1.03,0.85
+74,Manufacturing & Semiconductor Fabrication,Manufacturing & Quality Control,15,1.19,0.96,0.85
+38,Bank Operations & Cash Handling,"Finance, Accounting & Banking",35,1.02,1.15,0.82
+88,"DevOps, CI/CD & Collaboration Tools",Software Engineering & DevOps,16,1.11,1.07,0.8
+91,Retail Store Operations & POS Systems,"Retail, Hospitality & Property Services",12,1.24,0.96,0.8
+25,Workplace Safety & OSHA Compliance,Safety & Environmental Compliance,36,1.07,1.11,0.8
+23,Cloud Platforms & Managed Data Services,IT Infrastructure & Support,16,1.11,1.07,0.8
+30,Cybersecurity & Data Protection,IT Infrastructure & Support,36,1.07,1.11,0.8
+44,Inventory Control & Warehouse Operations,Logistics & Warehouse Operations,37,1.04,1.16,0.78
+4,Microsoft Office & Windows Platforms,Office & Business Software,118,1.01,1.19,0.78
+12,Adobe Creative & CAD Design Software,Design & Creative Tools,25,0.95,1.26,0.76
+43,Web Development & API Frameworks,Software Engineering & DevOps,17,1.05,1.18,0.75
+103,Statistical & Econometric Analysis,Data Analytics & Machine Learning,17,1.05,1.18,0.75
+85,Environmental Compliance & Waste Management,Safety & Environmental Compliance,17,0.52,1.69,0.75
+87,Task Prioritization & Coordination,Organization & Goal Achievement,68,1.09,1.14,0.75
+95,Technical Writing & Engineering Specifications,Engineering & Built Environment,26,0.46,1.76,0.74
+89,Foreign Language Fluency & Translation,Spoken & Written Communication,36,1.07,1.19,0.71
+96,Research Methods & Grantsmanship,Research & Inquiry Methods,27,1.1,1.17,0.71
+61,Scheduling & Deadline Management,Organization & Goal Achievement,60,0.99,1.29,0.69
+37,Electrical Systems Design & Maintenance,Engineering & Built Environment,19,1.25,1.06,0.67
+19,Equipment & Facilities Maintenance Management,Building & Equipment Maintenance,29,1.33,0.99,0.66
+111,Case Management & Case Software,Healthcare & Pharma,15,0.79,1.53,0.64
+18,Laboratory Operations & Analytical Techniques,Chemistry & Laboratory Science,15,1.58,0.76,0.64
+90,Software Testing & Test Planning,Software Engineering & DevOps,10,0.59,1.72,0.64
+125,Investigations & Incident Documentation,Security & Investigations,10,0.3,2.01,0.64
+59,SQL & Relational Database Management,Data Engineering & Databases,36,1.4,0.96,0.62
+6,"Supply Chain, Procurement & Shipping",Logistics & Warehouse Operations,41,1.16,1.19,0.62
+10,"Billing, Invoicing & Payment Processing","Finance, Accounting & Banking",32,0.74,1.61,0.6
+63,"Security Tactics, Layout & Positioning",Security & Investigations,16,1.48,0.9,0.6
+48,Customer & Technical Support Services,IT Infrastructure & Support,76,1.05,1.32,0.59
+86,Google Workspace & Spreadsheet Tools,Office & Business Software,22,1.21,1.17,0.58
+24,Litigation & Legal Drafting,"Law, Government & Compliance",18,0.99,1.43,0.53
+106,Test Instruments & Equipment Calibration,Manufacturing & Quality Control,12,1.24,1.19,0.53
+80,Business & Industrial Process Automation,Software Engineering & DevOps,18,0.82,1.59,0.53
+83,Event & Meeting Planning,Administrative & Records Management,19,1.09,1.36,0.5
+79,"Telephone, Mobile & Call Center Skills",Spoken & Written Communication,19,1.4,1.06,0.5
+39,"Cleaning, Janitorial & Sanitation",Building & Equipment Maintenance,13,1.37,1.1,0.49
+94,Software Installation & Configuration,Software Engineering & DevOps,13,1.6,0.88,0.49
+84,"Fashion, Merchandising & Hair Styling","Retail, Hospitality & Property Services",13,1.14,1.32,0.49
+34,Vehicle Operation & Transportation Logistics,Logistics & Warehouse Operations,20,1.33,1.15,0.48
+82,Data Entry & Data Collection,Administrative & Records Management,39,1.6,0.96,0.41
+31,Forklift & Material Handling Equipment Operation,Logistics & Warehouse Operations,16,1.67,0.9,0.4
+11,Building & Mechanical Repair Trades,Building & Equipment Maintenance,9,1.98,0.64,0.35
+78,Technical Troubleshooting & Debugging,IT Infrastructure & Support,27,1.43,1.17,0.35
+105,"Paint, Color & Specialty Material Handling",Chemistry & Laboratory Science,9,1.65,0.96,0.35
+124,Lean Six Sigma & Process Improvement,Strategy & Operations,9,0.66,1.91,0.35
+53,Server & Infrastructure Monitoring Tools,IT Infrastructure & Support,11,0.54,2.08,0.29
+21,"Hand, Power Tool & Machinery Operation",Building & Equipment Maintenance,23,1.8,0.87,0.28
+50,Information & Records Management,Administrative & Records Management,39,1.29,1.4,0.25
+121,Crisis Intervention & Emergency Response,Healthcare & Pharma,13,1.82,0.88,0.25
+108,System Monitoring & Auditing,IT Infrastructure & Support,13,0.91,1.76,0.25
+116,Email Marketing & Mail Handling,Marketing & Market Research,13,0.91,1.76,0.25
+15,Document Management & Documentation,Administrative & Records Management,48,1.67,1.13,0.13

@@ -1,0 +1,172 @@
+
+===== python src/task_taxonomy.py apply-check
+Applied 0 moves, 8 topic renames and 3 group renames -> /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/own_tasks/task_hierarchy.csv
+
+===== python src/evaluate_onet.py
+O*NET 31.0 evaluation of the same-corpus task topics (5,480 statements, k = 70)
+
+k-means (70 topics)
+  statement coverage: >= 0.6: 99.4%, >= 0.7: 83.7%, >= 0.8: 31.0%  (median best similarity 0.77)
+  topic coverage (centroid): >= 0.6: 100.0%, >= 0.7: 100.0%, >= 0.8: 95.7%
+  purity GWA (41): 35.8% vs 15.3% shuffled; NMI 0.34, ARI 0.08
+  purity GWA category (4): 61.8% vs 46.3% shuffled; NMI 0.12, ARI 0.02
+  purity SOC major group: 38.3% vs 19.6% shuffled; NMI 0.25, ARI 0.04
+
+Leiden (70 topics)
+  statement coverage: >= 0.6: 99.4%, >= 0.7: 83.7%, >= 0.8: 31.0%  (median best similarity 0.77)
+  topic coverage (centroid): >= 0.6: 100.0%, >= 0.7: 100.0%, >= 0.8: 94.3%
+  purity GWA (41): 35.6% vs 15.6% shuffled; NMI 0.34, ARI 0.08
+  purity GWA category (4): 60.2% vs 46.4% shuffled; NMI 0.11, ARI 0.02
+  purity SOC major group: 38.7% vs 19.5% shuffled; NMI 0.26, ARI 0.05
+
+By topic status (Leiden, mean over topics):
+                  coverage_0.7  mean_similarity  top_gwa_share
+status                                                        
+keep                     0.828            0.765          0.365
+low_specificity          0.803            0.760          0.390
+mixed_unresolved         0.775            0.751          0.284
+
+Least covered topics (postings describe work O*NET does not name):
+topic_id                                                     name  size  coverage_0.7
+   OT069       Direct university student veteran support programs    12         0.000
+   OT068                   Lead and manage customer success teams    21         0.286
+   OT029        Build high-performing, collaborative team culture    79         0.494
+   OT014    Align technology solutions with business requirements   106         0.594
+   OT050              Research and evaluate emerging technologies    56         0.607
+   OT044 Secure IT platforms and protect confidential information    61         0.656
+   OT060          Process admissions, enrollment and applications    40         0.675
+   OT056         Manage CRM records and email marketing campaigns    50         0.680
+   OT011          Deploy and maintain cloud and IT infrastructure   111         0.703
+   OT047       Develop and execute organizational strategic plans    59         0.712
+
+Saved /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/eval/task_onet_summary.csv, /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/own_tasks/task_onet_coverage.csv, /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/own_tasks/task_onet_matches.csv, /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/eval/task_onet_report.txt
+
+===== python src/verify_grounding.py
+Grounding check: is every piece of evidence really in a posting?
+
+Task statements: 5,480
+  quote reproduced exactly at its span: 5,480 (100.0%)
+  quote found after normalising case/whitespace: 0
+  not found: 0
+
+Skill statements in the taxonomy: 4,281
+  traced to at least one source posting: 4,281
+  found verbatim in at least one source posting: 4,281 (100.0%)
+  median source postings per statement: 1
+
+Evidence shown for the gold initiatives: 1,170 quotes, 100.0% grounded
+
+Failures listed in outputs/eval/grounding_failures.csv
+
+===== python src/evaluate_test_queries.py
+Status rule: threshold t = 0.609 (gold set 5th percentile (n=30)); out_of_scope if no top-5 task >= t, partial if exactly one, supported if two or more.
+
+Test set (30 initiatives)
+  3-way status accuracy: 73.3%
+  2-way in scope vs out of scope: 86.7%; out-of-scope caught: 80.0% of 10
+  AUC of the top task score, in scope vs out of scope: 0.960
+
+predicted     supported  partial  out_of_scope
+expected                                      
+supported            12        0             0
+partial               4        2             2
+out_of_scope          1        1             8
+
+Test set + gold set (60 initiatives)
+  3-way status accuracy: 75.0%
+  2-way in scope vs out of scope: 90.0%; out-of-scope caught: 80.0% of 10
+  AUC of the top task score, in scope vs out of scope: 0.964
+
+predicted     supported  partial  out_of_scope
+expected                                      
+supported            35        5             2
+partial               4        2             2
+out_of_scope          1        1             8
+
+Top task score by expected status (test set):
+                 count   mean    min    max
+expected_status                            
+out_of_scope        10  0.515  0.283  0.633
+partial              8  0.647  0.578  0.742
+supported           12  0.750  0.694  0.802
+
+Misclassified:
+query_id expected_status predicted_status  top_task_score                                                                                                                                  initiative
+     T15         partial     out_of_scope          0.5784                                                                            Start a beekeeping cooperative and sell honey at farmers markets
+     T16         partial        supported          0.7311                                                                                                Open a tattoo studio and manage its bookings
+     T17         partial     out_of_scope          0.5865                                                                          Organize a two-week deep-sea research cruise for marine biologists
+     T18         partial        supported          0.7425                                                                                         Build a professional esports team and find sponsors
+     T19         partial        supported          0.6400                                                                                  Restore a historic stained-glass window in the town church
+     T20         partial        supported          0.6379                                                                                          Run the vineyard's grape harvest and wine bottling
+     T25    out_of_scope          partial          0.6235                                                                                                              Bake a loaf of sourdough bread
+     T27    out_of_scope        supported          0.6331                                                                                                      Decorate my apartment for the holidays
+     G03       supported          partial          0.7160               Stand up an outpatient mobility clinic for post-knee-replacement patients, from intake assessment through discharge exercises
+     G07       supported          partial          0.6978 Serve as the clinical point of contact between immigration detention facilities and outside hospitals, reviewing care for people in custody
+     G08       supported     out_of_scope          0.5527                                       Introduce a pre-op sedation protocol and monitor patients under general and regional blocks in the OR
+     G12       supported          partial          0.6326                                           Take over day-to-day running of the records branch, including its 14 employees and shift coverage
+     G13       supported     out_of_scope          0.6026                                     Run the battalion's awards, evaluations, and reenlistment programs and brief the commander on readiness
+     G19       supported          partial          0.6169                                                                     Break in new deckhands each season and rotate them through watch duties
+     G24       supported          partial          0.6525                                                        Replace the base's aging switchgear and transformers and keep power lines in service
+
+Saved /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/eval/test_queries_results.csv and /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/eval/test_queries_report.txt
+
+===== python src/leiden_sweep.py --side skill --choose-only
+
+Passing the gates (coverage >= 95%, tiny < 10%, ARI >= 0.5): [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]
+Best stability score at 129 topics; within one SD means a score of at least 0.668
+Chosen: 129 topics, the smallest within one SD of the best (resolution 9.164; ARI 0.673, persistence 0.688, silhouette 0.0864); the max-stability rule would pick 129, the silhouette rule 200
+Saved /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/eval/leiden_sweep_skill.csv and outputs/eval/leiden_choice_skill.json
+
+===== python src/skill_taxonomy.py ablation-topics --source rulenlp
+129 topics -> /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/data/processed/skill_leiden_rulenlp_labels.npy and /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/skill_leiden_rulenlp/topics.csv
+  python src/evaluate_esco.py --labels data/processed/skill_leiden_rulenlp_labels.npy --topics outputs/skill_leiden_rulenlp/topics.csv --emb data/processed/embeddings.npy --statements data/processed/unique_statements_cleaned.csv --tag leiden_rulenlp
+
+===== python src/evaluate_esco.py --labels data/processed/skill_leiden_rulenlp_labels.npy --topics outputs/skill_leiden_rulenlp/topics.csv --emb data/processed/embeddings.npy --statements data/processed/unique_statements_cleaned.csv --tag leiden_rulenlp
+Statements: 4974 total, 4974 in topics (dropped topics excluded below)
+
+COVERAGE: share of statements whose nearest ESCO skill clears the threshold
+  similarity >= 0.6: 99.8%
+  similarity >= 0.7: 87.9%
+  similarity >= 0.8: 37.0%
+  (median best similarity: 0.78)
+
+PURITY (statements with similarity >= 0.7, n=4374)
+  ESCO level 1 (26 groups used): 47.8%  vs 24.9% with shuffled topics
+  ESCO level 2 (130 groups used): 41.0%  vs 15.2% with shuffled topics
+
+NEAREST-NEIGHBOR AGREEMENT (topics vs ESCO group of each statement's nearest skill)
+  ESCO level 1: NMI 0.34, ARI 0.05
+  ESCO level 2: NMI 0.51, ARI 0.10
+
+BY TOPIC STATUS (mean over topics)
+        coverage_0.7  mean_similarity  purity_l1  purity_l2
+status                                                     
+keep           0.878            0.781      0.478       0.41
+
+Least covered topics (postings ask for things ESCO doesn't name):
+ topic      name  size  coverage_0.7  purity_l1                                                                           nearest_esco_skills
+    44  topic 44    45         0.378      0.176             provide homologation management services; obtain relevant licenses; issue permits
+    12  topic 12    62         0.500      0.548                                                                   blueprints; polygraphy; C++
+   115 topic 115    18         0.500      0.333                         work in shifts; work independently; perform office routine activities
+   111 topic 111    19         0.526      0.300                                            grant concessions; meet commitments; issue waivers
+   117 topic 117    16         0.562      0.444                         manage publicly traded companies; keep company; represent the company
+    17  topic 17    61         0.574      0.229 post-secondary school procedures; university procedures; liaise with educational institutions
+    74  topic 74    34         0.588      0.400                                       obtain relevant licenses; issue permits; issue licences
+    75  topic 75    33         0.636      0.381                                                                  R; rig loads; first response
+    55  topic 55    41         0.659      0.704                        cloud technologies; develop with cloud services; design cloud networks
+   116 topic 116    16         0.688      0.273                                            follow time cues; manage time; tracking principles
+
+Lowest purity topics (ESCO splits these across groups):
+ topic      name  size  coverage_0.7  purity_l1                                                                              nearest_esco_skills
+    47  topic 47    44         0.795      0.143                                                             test concrete; plan; test procedures
+    44  topic 44    45         0.378      0.176                provide homologation management services; obtain relevant licenses; issue permits
+     1   topic 1    83         0.723      0.183                                                                                 LESS; dies; sing
+    37  topic 37    48         0.979      0.191                             design utility equipment; fit mechanised equipment; office equipment
+    78  topic 78    31         0.968      0.200        manage land resources permits; advise on use of land; provide tourism related information
+    54  topic 54    41         0.951      0.205 emergent technologies; share through digital technologies; interact through digital technologies
+    35  topic 35    48         0.875      0.214                        communication; coordinate remote communications; electronic communication
+   112 topic 112    19         0.947      0.222                                cyber security; ensure information security; security engineering
+    17  topic 17    61         0.574      0.229    post-secondary school procedures; university procedures; liaise with educational institutions
+   113 topic 113    18         0.889      0.250                        composite materials; solve problems; design for organisational complexity
+
+Saved outputs/skill_leiden_rulenlp/esco_matches_leiden_rulenlp.csv and outputs/skill_leiden_rulenlp/esco_eval_leiden_rulenlp.csv

@@ -1,0 +1,20 @@
+job_family,junior_senior_postings,accuracy
+Marketing & Communications,12,1.0
+Engineering (non-software),12,0.917
+Administrative & Office,12,0.917
+"Operations, Logistics & Supply Chain",12,0.917
+Other / Unclassified,9,0.889
+Sales & Business Development,12,0.833
+Education & Training,12,0.833
+"Retail, Hospitality & Food Service",12,0.833
+Human Resources & Recruiting,12,0.833
+Legal & Compliance,12,0.833
+Customer Service & Support,11,0.818
+Design & Creative,11,0.818
+Science & Research,11,0.818
+Software & IT,12,0.75
+Finance & Accounting,12,0.75
+Healthcare & Clinical,12,0.75
+Data & Analytics,12,0.583
+"Manufacturing, Trades & Maintenance",12,0.583
+Management & Executive,12,0.5

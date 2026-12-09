@@ -1,0 +1,639 @@
+
+===== python src/evaluate_esco.py --labels data/processed/skill_leiden_labels.npy --topics outputs/skill_leiden/topics.csv --emb data/processed/gemini_embeddings.npy --statements data/processed/gemini_unique_statements.csv --tag leiden
+Statements: 4281 total, 4206 in topics (dropped topics excluded below)
+
+COVERAGE: share of statements whose nearest ESCO skill clears the threshold
+  similarity >= 0.6: 99.9%
+  similarity >= 0.7: 93.8%
+  similarity >= 0.8: 55.2%
+  (median best similarity: 0.81)
+
+PURITY (statements with similarity >= 0.7, n=3945)
+  ESCO level 1 (26 groups used): 48.5%  vs 23.6% with shuffled topics
+  ESCO level 2 (127 groups used): 41.9%  vs 17.9% with shuffled topics
+
+NEAREST-NEIGHBOR AGREEMENT (topics vs ESCO group of each statement's nearest skill)
+  ESCO level 1: NMI 0.35, ARI 0.04
+  ESCO level 2: NMI 0.50, ARI 0.07
+
+BY TOPIC STATUS (mean over topics)
+                  coverage_0.7  mean_similarity  purity_l1  purity_l2
+status                                                               
+keep                     0.935            0.812      0.511      0.443
+low_specificity          0.952            0.812      0.489      0.437
+mixed_unresolved         0.932            0.796      0.412      0.340
+
+Least covered topics (postings ask for things ESCO doesn't name):
+ topic                                     name  size  coverage_0.7  purity_l1                                                                          nearest_esco_skills
+    41   CPR, BLS & Professional Certifications    37         0.432      0.625                                              principles of paramedic practice; Litmos; Grovo
+   115  Domain & Industry Background Experience    15         0.667      0.300              category specific expertise; manage the customer experience; use experience map
+    86     Google Workspace & Spreadsheet Tools    26         0.692      0.444                                            use spreadsheets software; office software; Grovo
+    54   Network Administration & Configuration    33         0.697      0.522                      network management system tools; network engineering; network standards
+   126           Clinical Trial Data Management    10         0.700      0.429 assist in clinical trials; apply good clinical practices; conduct clinical software research
+    23  Cloud Platforms & Managed Data Services    49         0.714      0.743                                    cloud technologies; Hadoop; manage cloud data and storage
+   112        Domain-Specific Subject Knowledge    16         0.750      0.333                              knowledge base; knowledge management; manage business knowledge
+    53 Server & Infrastructure Monitoring Tools    33         0.758      0.400              manage ICT virtualisation environments; manage IT security compliances; Nexpose
+   107      Social Media Marketing & Management    19         0.789      0.667     social media management; apply social media marketing; social media marketing techniques
+   129                  Item & Request Tracking     5         0.800      0.250                                    tracking principles; monitor goods movement; trace people
+
+Lowest purity topics (ESCO splits these across groups):
+ topic                                          name  size  coverage_0.7  purity_l1                                                                        nearest_esco_skills
+    85   Environmental Compliance & Waste Management    26         0.885      0.217                   waste management; manage environmental impact; environmental legislation
+    91         Retail Store Operations & POS Systems    23         0.913      0.238                                store design layout; manage pawnshop inventory; store goods
+   123                Document & Work Product Review    12         1.000      0.250                        review civil documentation; review drafts; review translation works
+   129                       Item & Request Tracking     5         0.800      0.250                                  tracking principles; monitor goods movement; trace people
+    19 Equipment & Facilities Maintenance Management    51         1.000      0.255     maintain equipment; maintenance operations; perform maintenance on installed equipment
+    79        Telephone, Mobile & Call Center Skills    27         1.000      0.259             communicate by telephone; use communication devices; maintain telephony system
+    26         Writing, Editing & Content Management    46         0.978      0.267                   draw up professional texts; provide written content; perform copywriting
+    35            Computer Literacy & Technology Use    41         1.000      0.268 computer technology; use ICT resources to solve work related tasks; have computer literacy
+    34  Vehicle Operation & Transportation Logistics    41         1.000      0.268                                        transportation methods; drive vehicles; drive trams
+    84         Fashion, Merchandising & Hair Styling    26         1.000      0.269                            dress bodies; dressmaking; synthesise clothing with accessories
+
+Saved outputs/skill_leiden/esco_matches_leiden.csv and outputs/skill_leiden/esco_eval_leiden.csv
+
+===== python src/evaluate_onet.py
+O*NET 31.0 evaluation of the same-corpus task topics (5,480 statements, k = 70)
+
+k-means (70 topics)
+  statement coverage: >= 0.6: 99.4%, >= 0.7: 83.7%, >= 0.8: 31.0%  (median best similarity 0.77)
+  topic coverage (centroid): >= 0.6: 100.0%, >= 0.7: 100.0%, >= 0.8: 95.7%
+  purity GWA (41): 35.8% vs 15.3% shuffled; NMI 0.34, ARI 0.08
+  purity GWA category (4): 61.8% vs 46.3% shuffled; NMI 0.12, ARI 0.02
+  purity SOC major group: 38.3% vs 19.6% shuffled; NMI 0.25, ARI 0.04
+
+Leiden (70 topics)
+  statement coverage: >= 0.6: 99.4%, >= 0.7: 83.7%, >= 0.8: 31.0%  (median best similarity 0.77)
+  topic coverage (centroid): >= 0.6: 100.0%, >= 0.7: 100.0%, >= 0.8: 94.3%
+  purity GWA (41): 35.6% vs 15.6% shuffled; NMI 0.34, ARI 0.08
+  purity GWA category (4): 60.2% vs 46.4% shuffled; NMI 0.11, ARI 0.02
+  purity SOC major group: 38.7% vs 19.5% shuffled; NMI 0.26, ARI 0.05
+
+By topic status (Leiden, mean over topics):
+                  coverage_0.7  mean_similarity  top_gwa_share
+status                                                        
+keep                     0.828            0.765          0.365
+low_specificity          0.803            0.760          0.390
+mixed_unresolved         0.775            0.751          0.284
+
+Least covered topics (postings describe work O*NET does not name):
+topic_id                                                   name  size  coverage_0.7
+   OT069     Direct university student veteran support programs    12         0.000
+   OT068                 Lead and manage customer success teams    21         0.286
+   OT029      Build high-performing, collaborative team culture    79         0.494
+   OT014  Align technology solutions with business requirements   106         0.594
+   OT050            Research and evaluate emerging technologies    56         0.607
+   OT044             Secure and protect the ServiceNow platform    61         0.656
+   OT060 Process student admissions and graduation applications    40         0.675
+   OT056       Manage CRM records and email marketing campaigns    50         0.680
+   OT011        Deploy and maintain cloud and IT infrastructure   111         0.703
+   OT047     Develop and execute organizational strategic plans    59         0.712
+
+Saved /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/eval/task_onet_summary.csv, /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/own_tasks/task_onet_coverage.csv, /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/own_tasks/task_onet_matches.csv, /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/eval/task_onet_report.txt
+
+===== python src/cooccurrence.py --direct
+Postings with tasks 398, with skills 400, both 398
+Pairs with shared postings: 7,110 of 8,890; top-3 pairs backed by at least one shared posting: 100.0%
+Saved /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/cooccurrence/own_task_skill_cooccurrence.npz
+Saved /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/own_tasks/task_skill_mapping.csv (8,890 rows, blended at cooc_weight = 0.5)
+To use it in the engine: scoring.cooccurrence_npz: outputs/cooccurrence/own_task_skill_cooccurrence.npz
+
+===== python src/seniority.py
+7,484 of 7,568 extracted statements map to a skill topic; 400 postings have at least one
+
+                             model  postings  accuracy  macro_f1
+             Skills only (3 bands)       341     0.501     0.507
+          Title keywords (3 bands)       341     0.692     0.698
+    Skills only (Junior vs Senior)       222     0.797     0.796
+          Majority class (3 bands)       341     0.349       NaN
+         Job family only (3 bands)       341     0.135     0.132
+     Skills + job family (3 bands)       341     0.490     0.496
+Job family only (Junior vs Senior)       222     0.329     0.324
+
+Confusion (rows = true):
+             pred Junior  pred Mid  pred Senior
+true Junior           56        47           12
+true Mid              47        47           25
+true Senior           12        27           68
+
+Mean skill topics per posting: {'Junior': 11.2, 'Mid': 12.3, 'Senior': 13.5}
+
+Strongest senior signals:
+                                    skill  postings  lift_senior  lift_junior
+      Strategic Planning & Brand Strategy        53         2.59         0.11
+   Product Management & Product Knowledge        21         2.12         0.56
+Operations Planning & Resource Management        39         2.12         0.38
+         Performance Metrics & Evaluation        34         2.06         0.26
+              Budgeting & Cost Management        58         2.03         0.36
+               Staff Coaching & Mentoring        51         2.00         0.41
+
+Strongest junior signals:
+                                           skill  postings  lift_junior  lift_senior
+             Building & Mechanical Repair Trades         9         1.98         0.35
+        Crisis Intervention & Emergency Response        13         1.82         0.25
+          Hand, Power Tool & Machinery Operation        23         1.80         0.28
+Forklift & Material Handling Equipment Operation        16         1.67         0.40
+             Document Management & Documentation        48         1.67         0.13
+      Paint, Color & Specialty Material Handling         9         1.65         0.35
+
+Junior vs Senior accuracy within each job family (skills-only model, cross-validated):
+                                      junior_senior_postings  accuracy
+job_family                                                            
+Marketing & Communications                                12     1.000
+Engineering (non-software)                                12     0.917
+Administrative & Office                                   12     0.917
+Operations, Logistics & Supply Chain                      12     0.917
+Other / Unclassified                                       9     0.889
+Sales & Business Development                              12     0.833
+Education & Training                                      12     0.833
+Retail, Hospitality & Food Service                        12     0.833
+Human Resources & Recruiting                              12     0.833
+Legal & Compliance                                        12     0.833
+Customer Service & Support                                11     0.818
+Design & Creative                                         11     0.818
+Science & Research                                        11     0.818
+Software & IT                                             12     0.750
+Finance & Accounting                                      12     0.750
+Healthcare & Clinical                                     12     0.750
+Data & Analytics                                          12     0.583
+Manufacturing, Trades & Maintenance                       12     0.583
+Management & Executive                                    12     0.500
+
+Saved -> /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/seniority
+
+===== python src/internal_mobility.py
+
+== Administrative & Office  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Public Policy & Government Relations             junior 0/6  senior 4/6  gap +0.67
+     Strategic Planning & Brand Strategy              junior 0/6  senior 4/6  gap +0.67
+     Quality Control & ISO Standards Compliance       junior 0/6  senior 3/6  gap +0.50
+     Team & Organizational Leadership                 junior 1/6  senior 4/6  gap +0.50
+   entry-level skills (more common in junior postings):
+     Presentation Creation & Delivery                 junior 4/6  senior 0/6  gap -0.67
+     Project & Program Management                     junior 3/6  senior 0/6  gap -0.50
+     Document Management & Documentation              junior 2/6  senior 0/6  gap -0.33
+     Writing, Editing & Content Management            junior 4/6  senior 2/6  gap -0.33
+
+== Customer Service & Support  (5 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Client & Vendor Relationship Management          junior 1/5  senior 5/6  gap +0.63
+     Project & Program Management                     junior 1/5  senior 4/6  gap +0.47
+     Budgeting & Cost Management                      junior 0/5  senior 2/6  gap +0.33
+     Training Program Design & Delivery               junior 0/5  senior 2/6  gap +0.33
+   entry-level skills (more common in junior postings):
+     Customer & Technical Support Services            junior 5/5  senior 2/6  gap -0.67
+     Event & Meeting Planning                         junior 3/5  senior 0/6  gap -0.60
+     Task Prioritization & Coordination               junior 3/5  senior 0/6  gap -0.60
+     Document Management & Documentation              junior 2/5  senior 0/6  gap -0.40
+
+== Data & Analytics  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Team & Organizational Leadership                 junior 0/6  senior 3/6  gap +0.50
+     Self-Direction, Judgment & Work Ethic            junior 1/6  senior 3/6  gap +0.33
+     Polymer & Synthetic Chemistry                    junior 0/6  senior 2/6  gap +0.33
+     Client & Vendor Relationship Management          junior 0/6  senior 2/6  gap +0.33
+   entry-level skills (more common in junior postings):
+     SQL & Relational Database Management             junior 5/6  senior 1/6  gap -0.67
+     Software Development & Agile Practices           junior 5/6  senior 2/6  gap -0.50
+     Cloud Platforms & Managed Data Services          junior 4/6  senior 2/6  gap -0.33
+     Writing, Editing & Content Management            junior 3/6  senior 1/6  gap -0.33
+
+== Design & Creative  (6 junior, 5 senior postings)
+   step-up skills (more common in senior postings):
+     Strategic Planning & Brand Strategy              junior 0/6  senior 3/5  gap +0.60
+     Budgeting & Cost Management                      junior 1/6  senior 3/5  gap +0.43
+     Visual Design & Video Storytelling               junior 1/6  senior 3/5  gap +0.43
+     Team & Organizational Leadership                 junior 1/6  senior 3/5  gap +0.43
+   entry-level skills (more common in junior postings):
+     Self-Direction, Judgment & Work Ethic            junior 4/6  senior 1/5  gap -0.47
+     Task Prioritization & Coordination               junior 4/6  senior 1/5  gap -0.47
+     Document Management & Documentation              junior 2/6  senior 0/5  gap -0.33
+     Information & Records Management                 junior 2/6  senior 0/5  gap -0.33
+
+== Education & Training  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Budgeting & Cost Management                      junior 0/6  senior 4/6  gap +0.67
+     Training Program Design & Delivery               junior 0/6  senior 3/6  gap +0.50
+     Performance Metrics & Evaluation                 junior 0/6  senior 3/6  gap +0.50
+     Strategic Planning & Brand Strategy              junior 0/6  senior 3/6  gap +0.50
+   entry-level skills (more common in junior postings):
+     Client & Vendor Relationship Management          junior 2/6  senior 0/6  gap -0.33
+     Foreign Language Fluency & Translation           junior 2/6  senior 0/6  gap -0.33
+     Writing, Editing & Content Management            junior 3/6  senior 2/6  gap -0.17
+     Survey & Assessment Design and Analysis          junior 2/6  senior 1/6  gap -0.17
+
+== Engineering (non-software)  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Team & Organizational Leadership                 junior 0/6  senior 5/6  gap +0.83
+     Operations Planning & Resource Management        junior 0/6  senior 3/6  gap +0.50
+     Strategic Planning & Brand Strategy              junior 0/6  senior 3/6  gap +0.50
+     General, Change & Staff Management               junior 0/6  senior 3/6  gap +0.50
+   entry-level skills (more common in junior postings):
+     Inventory Control & Warehouse Operations         junior 2/6  senior 0/6  gap -0.33
+     Data Analytics & BI Tools                        junior 2/6  senior 0/6  gap -0.33
+     Planning, Goal Setting & Mapping                 junior 2/6  senior 0/6  gap -0.33
+     Experimental Design & Trial Execution            junior 2/6  senior 0/6  gap -0.33
+
+== Finance & Accounting  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Budgeting & Cost Management                      junior 1/6  senior 5/6  gap +0.67
+     Regulatory Compliance & Monitoring               junior 0/6  senior 3/6  gap +0.50
+     Accounting & Financial Reconciliation            junior 3/6  senior 6/6  gap +0.50
+     Strategic Planning & Brand Strategy              junior 0/6  senior 3/6  gap +0.50
+   entry-level skills (more common in junior postings):
+     Customer & Technical Support Services            junior 3/6  senior 0/6  gap -0.50
+     Scheduling & Deadline Management                 junior 3/6  senior 0/6  gap -0.50
+     Sales Strategy & Prospecting                     junior 2/6  senior 0/6  gap -0.33
+     CRM, HR & Finance SaaS Platforms                 junior 3/6  senior 1/6  gap -0.33
+
+== Healthcare & Clinical  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Budgeting & Cost Management                      junior 0/6  senior 3/6  gap +0.50
+     Report Preparation & Status Reporting            junior 0/6  senior 3/6  gap +0.50
+     Team & Organizational Leadership                 junior 0/6  senior 3/6  gap +0.50
+     Clinical Nursing & Patient Care                  junior 4/6  senior 6/6  gap +0.33
+   entry-level skills (more common in junior postings):
+     Process & Operational Improvement                junior 2/6  senior 0/6  gap -0.33
+     Project & Program Management                     junior 2/6  senior 1/6  gap -0.17
+
+== Human Resources & Recruiting  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Performance Metrics & Evaluation                 junior 0/6  senior 3/6  gap +0.50
+     Client & Vendor Relationship Management          junior 1/6  senior 3/6  gap +0.33
+     General, Change & Staff Management               junior 1/6  senior 3/6  gap +0.33
+     Teamwork & Group Facilitation                    junior 0/6  senior 2/6  gap +0.33
+   entry-level skills (more common in junior postings):
+     Self-Direction, Judgment & Work Ethic            junior 4/6  senior 0/6  gap -0.67
+     Data Analytics & BI Tools                        junior 3/6  senior 0/6  gap -0.50
+     Microsoft Office & Windows Platforms             junior 3/6  senior 1/6  gap -0.33
+     Supply Chain, Procurement & Shipping             junior 2/6  senior 0/6  gap -0.33
+
+== Legal & Compliance  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Regulatory Compliance & Monitoring               junior 1/6  senior 4/6  gap +0.50
+     Visual Design & Video Storytelling               junior 0/6  senior 2/6  gap +0.33
+     Risk Assessment & Insurance Underwriting         junior 0/6  senior 2/6  gap +0.33
+     Project & Program Management                     junior 0/6  senior 2/6  gap +0.33
+   entry-level skills (more common in junior postings):
+     Microsoft Office & Windows Platforms             junior 4/6  senior 0/6  gap -0.67
+     Information & Records Management                 junior 4/6  senior 0/6  gap -0.67
+     Litigation & Legal Drafting                      junior 5/6  senior 2/6  gap -0.50
+     Case Management & Case Software                  junior 3/6  senior 0/6  gap -0.50
+
+== Management & Executive  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Self-Direction, Judgment & Work Ethic            junior 0/6  senior 2/6  gap +0.33
+     Client & Vendor Relationship Management          junior 1/6  senior 3/6  gap +0.33
+     Business Development & Planning                  junior 1/6  senior 3/6  gap +0.33
+     Strategic Planning & Brand Strategy              junior 1/6  senior 3/6  gap +0.33
+   entry-level skills (more common in junior postings):
+     Writing, Editing & Content Management            junior 4/6  senior 0/6  gap -0.67
+     Marketing Campaign Strategy & Management         junior 2/6  senior 0/6  gap -0.33
+     Public Policy & Government Relations             junior 2/6  senior 0/6  gap -0.33
+     Machine Learning & Predictive Analytics          junior 2/6  senior 0/6  gap -0.33
+
+== Manufacturing, Trades & Maintenance  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Project & Program Management                     junior 1/6  senior 4/6  gap +0.50
+     Verbal & Interpersonal Communication             junior 1/6  senior 4/6  gap +0.50
+     General, Change & Staff Management               junior 0/6  senior 3/6  gap +0.50
+     Strategic Planning & Brand Strategy              junior 0/6  senior 2/6  gap +0.33
+   entry-level skills (more common in junior postings):
+     Hand, Power Tool & Machinery Operation           junior 4/6  senior 0/6  gap -0.67
+     Building & Mechanical Repair Trades              junior 3/6  senior 0/6  gap -0.50
+     Equipment & Facilities Maintenance Management    junior 4/6  senior 1/6  gap -0.50
+     ERP Systems & SAP Platforms                      junior 3/6  senior 0/6  gap -0.50
+
+== Marketing & Communications  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Budgeting & Cost Management                      junior 0/6  senior 4/6  gap +0.67
+     Strategic Planning & Brand Strategy              junior 1/6  senior 5/6  gap +0.67
+     Team & Organizational Leadership                 junior 0/6  senior 4/6  gap +0.67
+     Financial Analysis & Investment Management       junior 0/6  senior 3/6  gap +0.50
+   entry-level skills (more common in junior postings):
+     Data Analytics & BI Tools                        junior 4/6  senior 0/6  gap -0.67
+     Self-Direction, Judgment & Work Ethic            junior 3/6  senior 0/6  gap -0.50
+     Math & Analytical Reasoning                      junior 4/6  senior 1/6  gap -0.50
+     Organizational & Office Management Skills        junior 4/6  senior 1/6  gap -0.50
+
+== Operations, Logistics & Supply Chain  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Team & Organizational Leadership                 junior 0/6  senior 5/6  gap +0.83
+     Business Development & Planning                  junior 0/6  senior 4/6  gap +0.67
+     Budgeting & Cost Management                      junior 0/6  senior 3/6  gap +0.50
+     Financial Analysis & Investment Management       junior 0/6  senior 3/6  gap +0.50
+   entry-level skills (more common in junior postings):
+     Supply Chain, Procurement & Shipping             junior 5/6  senior 1/6  gap -0.67
+     Hand, Power Tool & Machinery Operation           junior 4/6  senior 0/6  gap -0.67
+     Document Management & Documentation              junior 3/6  senior 0/6  gap -0.50
+     Self-Direction, Judgment & Work Ethic            junior 3/6  senior 1/6  gap -0.33
+
+== Retail, Hospitality & Food Service  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Self-Direction, Judgment & Work Ethic            junior 1/6  senior 4/6  gap +0.50
+     Client & Vendor Relationship Management          junior 1/6  senior 4/6  gap +0.50
+     Budgeting & Cost Management                      junior 0/6  senior 3/6  gap +0.50
+     Strategic Planning & Brand Strategy              junior 0/6  senior 3/6  gap +0.50
+   entry-level skills (more common in junior postings):
+     Writing, Editing & Content Management            junior 3/6  senior 0/6  gap -0.50
+     Verbal & Interpersonal Communication             junior 5/6  senior 2/6  gap -0.50
+     Billing, Invoicing & Payment Processing          junior 2/6  senior 0/6  gap -0.33
+     Bank Operations & Cash Handling                  junior 2/6  senior 0/6  gap -0.33
+
+== Sales & Business Development  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Client & Vendor Relationship Management          junior 1/6  senior 4/6  gap +0.50
+     Project & Program Management                     junior 0/6  senior 3/6  gap +0.50
+     Business Development & Planning                  junior 0/6  senior 3/6  gap +0.50
+     CRM, HR & Finance SaaS Platforms                 junior 0/6  senior 3/6  gap +0.50
+   entry-level skills (more common in junior postings):
+     Organizational & Office Management Skills        junior 4/6  senior 0/6  gap -0.67
+     Customer & Technical Support Services            junior 4/6  senior 2/6  gap -0.33
+     Self-Direction, Judgment & Work Ethic            junior 4/6  senior 3/6  gap -0.17
+     Microsoft Office & Windows Platforms             junior 3/6  senior 2/6  gap -0.17
+
+== Science & Research  (6 junior, 5 senior postings)
+   step-up skills (more common in senior postings):
+     Regulatory Compliance & Monitoring               junior 0/6  senior 3/5  gap +0.60
+     Budgeting & Cost Management                      junior 0/6  senior 2/5  gap +0.40
+     Training Program Design & Delivery               junior 0/6  senior 2/5  gap +0.40
+     Business Development & Planning                  junior 0/6  senior 2/5  gap +0.40
+   entry-level skills (more common in junior postings):
+     Laboratory Operations & Analytical Techniques    junior 5/6  senior 2/5  gap -0.43
+     Verbal & Interpersonal Communication             junior 6/6  senior 3/5  gap -0.40
+     Document Management & Documentation              junior 2/6  senior 0/5  gap -0.33
+     Data Entry & Data Collection                     junior 2/6  senior 0/5  gap -0.33
+
+== Software & IT  (6 junior, 6 senior postings)
+   step-up skills (more common in senior postings):
+     Software & System Architecture Design            junior 0/6  senior 4/6  gap +0.67
+     Network Administration & Configuration           junior 0/6  senior 3/6  gap +0.50
+     Marketing Campaign Strategy & Management         junior 0/6  senior 2/6  gap +0.33
+     Software Development & Agile Practices           junior 3/6  senior 5/6  gap +0.33
+   entry-level skills (more common in junior postings):
+     SQL & Relational Database Management             junior 4/6  senior 1/6  gap -0.50
+     Self-Direction, Judgment & Work Ethic            junior 2/6  senior 0/6  gap -0.33
+     Math & Analytical Reasoning                      junior 2/6  senior 0/6  gap -0.33
+     Technical Troubleshooting & Debugging            junior 2/6  senior 0/6  gap -0.33
+
+Saved -> /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/seniority/mobility_by_family.csv
+
+===== python src/remap_gold.py --side task --old outputs/archive/own_tasks_k60
+Wrote /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/review/gold_remap_task.csv: 30 initiatives. 'overlap' shows where each old topic's statements went; confirm or edit 'confirmed' (new topic names, ';'-separated), set reviewed = yes, then --apply.
+
+===== python src/remap_gold.py --side skill
+Wrote /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/review/gold_remap_skill.csv: 30 initiatives. 'overlap' shows where each old topic's statements went; confirm or edit 'confirmed' (new topic names, ';'-separated), set reviewed = yes, then --apply.
+
+===== python src/remap_gold.py --side task --apply
+Wrote /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/gold_set_leiden.csv from gold_set_own_tasks.csv: task column replaced (0 of 30 reviewed, 0 without a task)
+
+===== python src/remap_gold.py --side skill --apply
+Wrote /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/gold_set_leiden.csv from gold_set_leiden.csv: skill column replaced (0 of 30 reviewed, 0 without a skill)
+gold_set:
+  csv: outputs/gold_set_leiden.csv
+
+===== python src/evaluate_gold.py --compare --cooc --no-llm
+
+LLM=False alpha=0.75 dedupe=True cooc_weight=0.5
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.467
+skill_R@1      0.411
+skill_hit@1    0.467
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.311
+skill_R@3      0.672
+skill_hit@3    0.800
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.193
+skill_R@5      0.706
+skill_hit@5    0.833
+
+LLM=False alpha=0.75 dedupe=False cooc_weight=0.5
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.467
+skill_R@1      0.411
+skill_hit@1    0.467
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.311
+skill_R@3      0.672
+skill_hit@3    0.800
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.193
+skill_R@5      0.706
+skill_hit@5    0.833
+
+LLM=True alpha=0.75 dedupe=True cooc_weight=0.5
+task_P@1       0.833
+task_R@1       0.650
+task_hit@1     0.833
+skill_P@1      0.400
+skill_R@1      0.344
+skill_hit@1    0.400
+task_P@3       0.389
+task_R@3       0.850
+task_hit@3     0.900
+skill_P@3      0.256
+skill_R@3      0.594
+skill_hit@3    0.733
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.200
+skill_R@5      0.722
+skill_hit@5    0.833
+
+LLM=False alpha=0.0 dedupe=True cooc_weight=0.5
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.333
+skill_R@1      0.250
+skill_hit@1    0.333
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.233
+skill_R@3      0.522
+skill_hit@3    0.633
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.193
+skill_R@5      0.706
+skill_hit@5    0.800
+
+LLM=False alpha=0.25 dedupe=True cooc_weight=0.5
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.400
+skill_R@1      0.350
+skill_hit@1    0.400
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.278
+skill_R@3      0.656
+skill_hit@3    0.767
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.207
+skill_R@5      0.756
+skill_hit@5    0.900
+
+LLM=False alpha=1.0 dedupe=True cooc_weight=0.5
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.433
+skill_R@1      0.394
+skill_hit@1    0.433
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.256
+skill_R@3      0.594
+skill_hit@3    0.700
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.193
+skill_R@5      0.706
+skill_hit@5    0.833
+
+LLM=False alpha=0.25 dedupe=True cooc_weight=0.3
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.367
+skill_R@1      0.283
+skill_hit@1    0.367
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.289
+skill_R@3      0.672
+skill_hit@3    0.800
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.207
+skill_R@5      0.756
+skill_hit@5    0.900
+
+LLM=False alpha=0.5 dedupe=True cooc_weight=0.3
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.400
+skill_R@1      0.350
+skill_hit@1    0.400
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.289
+skill_R@3      0.639
+skill_hit@3    0.767
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.200
+skill_R@5      0.739
+skill_hit@5    0.867
+
+LLM=False alpha=0.5 dedupe=True cooc_weight=0.5
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.500
+skill_R@1      0.444
+skill_hit@1    0.500
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.278
+skill_R@3      0.622
+skill_hit@3    0.733
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.193
+skill_R@5      0.706
+skill_hit@5    0.833
+
+LLM=False alpha=0.75 dedupe=True cooc_weight=0.0
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.400
+skill_R@1      0.367
+skill_hit@1    0.400
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.300
+skill_R@3      0.656
+skill_hit@3    0.767
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.200
+skill_R@5      0.739
+skill_hit@5    0.867
+
+LLM=False alpha=0.75 dedupe=True cooc_weight=0.15
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.400
+skill_R@1      0.367
+skill_hit@1    0.400
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.300
+skill_R@3      0.656
+skill_hit@3    0.767
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.200
+skill_R@5      0.739
+skill_hit@5    0.867
+
+LLM=False alpha=0.75 dedupe=True cooc_weight=0.3
+task_P@1       0.800
+task_R@1       0.633
+task_hit@1     0.800
+skill_P@1      0.433
+skill_R@1      0.378
+skill_hit@1    0.433
+task_P@3       0.389
+task_R@3       0.867
+task_hit@3     0.933
+skill_P@3      0.311
+skill_R@3      0.672
+skill_hit@3    0.800
+task_P@5       0.253
+task_R@5       0.933
+task_hit@5     1.000
+skill_P@5      0.193
+skill_R@5      0.706
+skill_hit@5    0.833
+
+Weak-match threshold: 0.609 (gold set 5th percentile (n=30)); gold initiatives flagged weak: 2 of 30
+
+Saved -> /scratch/peterjoshua.h/Workforce-Taxonomy-Engine/outputs/eval
