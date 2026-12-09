@@ -1,0 +1,400 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ design tokens
+   Glass system. Dark = deep midnight with ambient light; light = soft white with pastel light.
+   Surfaces are translucent so the ambient background reads through; "raised" surfaces (drawers,
+   popovers, graph nodes) are near-opaque so text over busy content always keeps its contrast. */
+:root {
+  --bg: #f3f4fa;
+  --bg-sunken: #eceef6;
+  --surface: rgb(255 255 255 / 0.64);
+  --surface-2: rgb(255 255 255 / 0.55);
+  --surface-3: rgb(15 23 42 / 0.05);
+  --raised: rgb(255 255 255 / 0.9);
+  --border: rgb(15 23 42 / 0.08);
+  --border-strong: rgb(15 23 42 / 0.15);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --text: #0b1020;
+  --text-2: #353d54;
+  --muted: #545d75;
+  --faint: #5c6580;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef0ff;
+  --ring: #6366f1;
+
+  --skill: #4f46e5;
+  --task: #0d6962;
+  --initiative: #6d28d9;
+  --semantic: #0e7490;
+  --verified: #036a4d;
+  --partial: #9a4507;
+  --out: #c2410c;
+  --unavailable: #6b7280;
+
+  --d1: #257de0;
+  --d2: #f47230;
+  --d3: #00b894;
+  --d4: #f2a600;
+  --d5: #ee7fac;
+  --d6: #008a17;
+  --d7: #6a4ce2;
+  --d8: #ec4647;
+  --d-req: #8a8f99;
+  --grid: rgb(15 23 42 / 0.07);
+  --shadow: 0 1px 1px rgb(15 23 42 / 0.03), 0 8px 24px -12px rgb(30 41 89 / 0.14);
+  --shadow-lg: 0 24px 60px -20px rgb(30 41 89 / 0.28), 0 2px 6px rgb(15 23 42 / 0.05);
+  --ambient-1: rgb(165 180 252 / 0.45);
+  --ambient-2: rgb(216 180 254 / 0.32);
+  --ambient-3: rgb(153 246 228 / 0.4);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #060914;
+  --bg-sunken: #04060e;
+  --surface: rgb(148 163 255 / 0.045);
+  --surface-2: rgb(255 255 255 / 0.035);
+  --surface-3: rgb(255 255 255 / 0.07);
+  --raised: rgb(14 18 36 / 0.9);
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.15);
+  --glass-edge: rgb(255 255 255 / 0.07);
+  --text: #eef0f8;
+  --text-2: #c7ccdc;
+  --muted: #959db3;
+  --faint: #8189a1;
+  --accent: #8b93ff;
+  --accent-2: #b28cff;
+  --accent-fg: #070a15;
+  --accent-soft: #1a1d36;
+  --ring: #9aa1ff;
+
+  --skill: #8b93ff;
+  --task: #2dd4bf;
+  --initiative: #b794f6;
+  --semantic: #22d3ee;
+  --verified: #34d399;
+  --partial: #fbbf24;
+  --out: #f2777a;
+  --unavailable: #6b7280;
+
+  --d1: #338ced;
+  --d2: #e76624;
+  --d3: #00a888;
+  --d4: #d28e05;
+  --d5: #e24d8b;
+  --d6: #0aac23;
+  --d7: #9887ef;
+  --d8: #eb6263;
+  --d-req: #6b7280;
+  --grid: rgb(255 255 255 / 0.06);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 32px 80px -24px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --ambient-1: rgb(79 70 229 / 0.22);
+  --ambient-2: rgb(139 92 246 / 0.14);
+  --ambient-3: rgb(20 184 166 / 0.1);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sunken: var(--bg-sunken);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-raised: var(--raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+  --color-skill: var(--skill);
+  --color-task: var(--task);
+  --color-initiative: var(--initiative);
+  --color-semantic: var(--semantic);
+  --color-verified: var(--verified);
+  --color-partial: var(--partial);
+  --color-out: var(--out);
+  --color-unavailable: var(--unavailable);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --shadow-panel: var(--shadow);
+  --shadow-float: var(--shadow-lg);
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    min-height: 100dvh;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  /* Figures use Geist Sans with tabular numerals; monospace is reserved for code. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.005em;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ ambient light + glass */
+/* Fixed, non-animated gradient layer behind everything: cheap to paint, gives the glass something to refract. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 12% -5%, var(--ambient-1), transparent 70%),
+    radial-gradient(45% 40% at 92% 8%, var(--ambient-2), transparent 70%),
+    radial-gradient(60% 50% at 70% 105%, var(--ambient-3), transparent 70%);
+}
+
+@layer components {
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+  .glass-strong {
+    background: color-mix(in oklab, var(--raised) 78%, transparent);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-lg);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+  }
+  .glass-raised {
+    background: var(--raised);
+    border: 1px solid var(--border-strong);
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-lg);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+  }
+  .text-gradient {
+    background: linear-gradient(95deg, color-mix(in oklab, var(--accent) 80%, var(--text)) 0%, color-mix(in oklab, var(--accent-2) 80%, var(--text)) 55%, color-mix(in oklab, var(--task) 75%, var(--text)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* native disclosure: progressive detail without JavaScript */
+details.disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+details.disclosure > summary .chev {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+details.disclosure[open] > summary .chev {
+  transform: rotate(90deg);
+}
+details.disclosure[open] > .disclosure-body {
+  animation: reveal 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 200);
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.sheet-panel[data-state="open"] {
+  animation: sheet-in 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sheet-panel[data-state="closed"] {
+  animation: sheet-out 200ms ease-in forwards;
+}
+.sheet-overlay[data-state="open"] {
+  animation: fade-in 240ms ease-out;
+}
+.sheet-overlay[data-state="closed"] {
+  animation: fade-out 200ms ease-in forwards;
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.rise {
+  animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ------------------------------------------------------------------ evidence highlighting */
+mark.hl {
+  background: color-mix(in oklab, var(--hl, var(--skill)) 20%, transparent);
+  color: inherit;
+  border-bottom: 1.5px solid color-mix(in oklab, var(--hl, var(--skill)) 80%, transparent);
+  border-radius: 2px;
+  padding: 0 1px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+mark.hl:hover,
+mark.hl[data-active="true"] {
+  background: color-mix(in oklab, var(--hl, var(--skill)) 38%, transparent);
+}
+mark.hl[data-active="true"] {
+  outline: 1.5px solid var(--hl, var(--skill));
+  outline-offset: 1px;
+}
+mark.find {
+  background: color-mix(in oklab, var(--partial) 45%, transparent);
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------ react flow theme */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: var(--border-strong);
+  --xy-minimap-background-color: var(--surface-2);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--surface-3);
+  --xy-controls-button-color: var(--text-2);
+  --xy-controls-button-border-color: var(--border);
+  --xy-node-boxshadow-selected: 0 0 0 1.5px var(--ring);
+}
+.react-flow__attribution {
+  background: transparent !important;
+  opacity: 0.45;
+}
+.react-flow__controls {
+  box-shadow: var(--shadow) !important;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: var(--raised) !important;
+}
+
+/* subtle dotted canvas */
+.canvas-dots {
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  [data-print-hide] {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}
