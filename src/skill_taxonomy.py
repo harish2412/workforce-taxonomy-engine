@@ -262,6 +262,11 @@ def apply_check():
     for r in (names[names["better_name"].str.strip() != ""].itertuples() if len(names) else []):
         h.loc[h["topic_id"].astype(str) == str(r.topic_id), "name"] = r.better_name.strip()
         renamed += 1
+    if renamed:  # keep the topics table (read by the O*NET/ESCO reports and the export) in step with the renames
+        tp = pd.read_csv(TOPICS, dtype={"topic_id": str})
+        new = {str(r.topic_id): r.better_name.strip() for r in names[names["better_name"].str.strip() != ""].itertuples()}
+        tp["name"] = [new.get(str(i), n) for i, n in zip(tp["topic_id"], tp["name"])]
+        tp.to_csv(TOPICS, index=False)
     group_renames = 0
     if "new_group_name" in chk.columns:
         todo = chk[chk["new_group_name"].astype(str).str.strip() != ""].drop_duplicates("l2_name")
