@@ -1,0 +1,58 @@
+method,job_family,postings,precision,recall,f1
+"Gemini 3.5-flash-lite, v3",Administrative & Office,5,0.936,0.968,0.951
+"Gemini 3.5-flash-lite, v3",Customer Service & Support,5,0.904,0.966,0.934
+"Gemini 3.5-flash-lite, v3",Data & Analytics,5,0.966,0.95,0.958
+"Gemini 3.5-flash-lite, v3",Design & Creative,5,1.0,1.0,1.0
+"Gemini 3.5-flash-lite, v3",Education & Training,5,1.0,0.955,0.977
+"Gemini 3.5-flash-lite, v3",Engineering (non-software),5,0.983,0.97,0.977
+"Gemini 3.5-flash-lite, v3",Finance & Accounting,5,0.943,0.949,0.946
+"Gemini 3.5-flash-lite, v3",Healthcare & Clinical,4,0.981,0.926,0.953
+"Gemini 3.5-flash-lite, v3",Human Resources & Recruiting,6,0.973,0.984,0.978
+"Gemini 3.5-flash-lite, v3",Legal & Compliance,5,0.971,0.922,0.946
+"Gemini 3.5-flash-lite, v3",Management & Executive,5,0.969,0.942,0.955
+"Gemini 3.5-flash-lite, v3","Manufacturing, Trades & Maintenance",7,0.971,0.99,0.981
+"Gemini 3.5-flash-lite, v3",Marketing & Communications,6,0.992,0.975,0.984
+"Gemini 3.5-flash-lite, v3","Operations, Logistics & Supply Chain",5,0.978,0.953,0.965
+"Gemini 3.5-flash-lite, v3",Other / Unclassified,5,0.961,0.956,0.958
+"Gemini 3.5-flash-lite, v3","Retail, Hospitality & Food Service",5,0.953,0.911,0.931
+"Gemini 3.5-flash-lite, v3",Sales & Business Development,5,1.0,0.957,0.978
+"Gemini 3.5-flash-lite, v3",Science & Research,5,1.0,1.0,1.0
+"Gemini 3.5-flash-lite, v3",Software & IT,5,0.97,0.992,0.981
+Rule + NLP v2.1,Administrative & Office,5,0.866,0.854,0.86
+Rule + NLP v2.1,Customer Service & Support,5,0.783,0.951,0.859
+Rule + NLP v2.1,Data & Analytics,5,0.843,0.97,0.902
+Rule + NLP v2.1,Design & Creative,5,0.859,0.98,0.916
+Rule + NLP v2.1,Education & Training,5,0.91,0.78,0.84
+Rule + NLP v2.1,Engineering (non-software),5,0.84,0.963,0.898
+Rule + NLP v2.1,Finance & Accounting,5,0.843,1.0,0.915
+Rule + NLP v2.1,Healthcare & Clinical,4,0.869,0.976,0.919
+Rule + NLP v2.1,Human Resources & Recruiting,6,0.72,0.93,0.812
+Rule + NLP v2.1,Legal & Compliance,5,0.761,0.892,0.821
+Rule + NLP v2.1,Management & Executive,5,0.825,0.942,0.88
+Rule + NLP v2.1,"Manufacturing, Trades & Maintenance",7,0.787,0.957,0.864
+Rule + NLP v2.1,Marketing & Communications,6,0.855,0.982,0.914
+Rule + NLP v2.1,"Operations, Logistics & Supply Chain",5,0.807,0.965,0.879
+Rule + NLP v2.1,Other / Unclassified,5,0.702,0.956,0.81
+Rule + NLP v2.1,"Retail, Hospitality & Food Service",5,0.764,0.921,0.835
+Rule + NLP v2.1,Sales & Business Development,5,0.798,0.923,0.856
+Rule + NLP v2.1,Science & Research,5,0.8,0.905,0.849
+Rule + NLP v2.1,Software & IT,5,0.859,0.967,0.91
+"Gemini Flash-Lite, Sprint 2 prompt",Administrative & Office,5,0.916,0.807,0.858
+"Gemini Flash-Lite, Sprint 2 prompt",Customer Service & Support,5,0.933,0.876,0.904
+"Gemini Flash-Lite, Sprint 2 prompt",Data & Analytics,5,0.954,0.917,0.935
+"Gemini Flash-Lite, Sprint 2 prompt",Design & Creative,5,0.986,0.965,0.975
+"Gemini Flash-Lite, Sprint 2 prompt",Education & Training,5,0.984,0.865,0.921
+"Gemini Flash-Lite, Sprint 2 prompt",Engineering (non-software),5,0.963,0.971,0.967
+"Gemini Flash-Lite, Sprint 2 prompt",Finance & Accounting,5,0.929,0.965,0.947
+"Gemini Flash-Lite, Sprint 2 prompt",Healthcare & Clinical,4,0.969,0.927,0.948
+"Gemini Flash-Lite, Sprint 2 prompt",Human Resources & Recruiting,6,0.93,0.948,0.939
+"Gemini Flash-Lite, Sprint 2 prompt",Legal & Compliance,5,0.975,0.885,0.928
+"Gemini Flash-Lite, Sprint 2 prompt",Management & Executive,5,0.945,0.912,0.928
+"Gemini Flash-Lite, Sprint 2 prompt","Manufacturing, Trades & Maintenance",7,0.944,0.924,0.934
+"Gemini Flash-Lite, Sprint 2 prompt",Marketing & Communications,6,0.931,0.888,0.909
+"Gemini Flash-Lite, Sprint 2 prompt","Operations, Logistics & Supply Chain",5,0.903,0.868,0.885
+"Gemini Flash-Lite, Sprint 2 prompt",Other / Unclassified,5,0.959,0.818,0.883
+"Gemini Flash-Lite, Sprint 2 prompt","Retail, Hospitality & Food Service",5,0.835,0.86,0.847
+"Gemini Flash-Lite, Sprint 2 prompt",Sales & Business Development,5,0.916,0.898,0.907
+"Gemini Flash-Lite, Sprint 2 prompt",Science & Research,5,0.913,0.958,0.935
+"Gemini Flash-Lite, Sprint 2 prompt",Software & IT,5,0.975,0.929,0.951
