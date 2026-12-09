@@ -78,3 +78,8 @@ demo_skill_phrases:  # pre-embedded for the main page (skill search) so it works
   - budget forecasting
   - customer service
   - patent prosecution
+
+extraction_llm:
+  provider: gemini
+  model: gemini-3.5-flash-lite
+  variant: v3
