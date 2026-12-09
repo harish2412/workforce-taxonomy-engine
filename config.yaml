@@ -33,13 +33,13 @@ skills:
     branch: null
 
 tasks:   # Section A (Team 2) hand-off
-  taxonomy_csv: data/section_a_tasks/task_taxonomy.csv
-  statements_csv: data/section_a_tasks/task_statements.csv
-  embeddings_npy: data/processed/section_a_task_embeddings.npy  # already in the repo (src/embed_section_a_tasks.py)
-  exclude_task_ids: [49]         # "Perform other duties as assigned" is boilerplate, not a task
+  taxonomy_csv: data/own_tasks/task_taxonomy.csv
+  statements_csv: data/own_tasks/task_statements.csv
+  embeddings_npy: data/processed/own_task_embeddings.npy  # already in the repo (src/embed_section_a_tasks.py)
+  exclude_task_ids: []         # "Perform other duties as assigned" is boilerplate, not a task
 
 gold_set:
-  csv: outputs/gold_set_revised.csv
+  csv: outputs/gold_set_own_tasks.csv
 
 scoring:
   top_tasks: 5
@@ -49,7 +49,7 @@ scoring:
   dedupe_threshold: 0.90   # hide a skill whose topic centroid is this similar to a higher-ranked one; null = off
   weak_task_score: null    # null = calibrate from the gold set (5th percentile of top task scores)
   cooc_weight: 0.0
-  cooccurrence_npz: outputs/cooccurrence/task_skill_cooccurrence.npz
+  cooccurrence_npz: outputs/cooccurrence/own_task_skill_cooccurrence.npz
 
 seniority:
   model: outputs/seniority/model.joblib
