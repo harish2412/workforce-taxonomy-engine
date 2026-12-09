@@ -1,1 +1,1 @@
-{"k": 60, "rule_met": true, "silhouette": 0.0694, "mean_ari": 0.5017, "method": "Leiden"}
+{"k": 121, "method": "Leiden", "resolution": 10.2953, "source": "leiden_sweep"}

@@ -1,0 +1,4 @@
+Matching: semantic, Qwen cosine >= 0.6; 98 postings shared by all candidates; rule: precision >= 0.65, then F1.
+Leader: Gemini 3.5-flash-lite, v3 (F1 0.967); runner-up: Union: Gemini 3.5-flash-lite, v3 + Rule + NLP (F1 0.922); F1 difference 95% interval +0.033 to +0.058.
+The leader is clearly better: Gemini 3.5-flash-lite, v3.
+SELECTED: Gemini 3.5-flash-lite, v3
