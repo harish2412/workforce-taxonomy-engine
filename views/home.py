@@ -20,17 +20,20 @@ stats_row([
     (f"{len(ex.tax)}", "skill topics", INDIGO, "topics"),
     (f"{ex.tax['top_level_domain'].nunique()} and {ex.tax['parent_group'].nunique()}", "domains and groups", INDIGO,
      "layers"),
-    (f"{len(eng.tasks)}", "tasks from Section A", RUST, "tasks"),
+    (f"{len(eng.tasks)}", "task topics from the same postings", RUST, "tasks"),
 ])
 
 section("How it works")
 pipeline([
-    ("Collect", "400 postings, 19 job families; ESCO as reference.", "Data", "collect"),
-    ("Extract", "Rules and NLP find skill statements, with evidence.", "Data", "extract"),
-    ("Embed and cluster", "Qwen3-Embedding-8B and k-means, k = 100.", "Modelling", "cluster"),
-    ("Name and organise", "Claude names topics and builds the hierarchy.", "Modelling", "organise"),
-    ("Check against ESCO", "Nearest ESCO skill for every statement.", "Modelling", "check"),
-    ("Link to tasks", "Section A's tasks in the same vector space.", "Application", "link"),
+    ("Collect", "400 LinkedIn postings, 19 job families; ESCO and O*NET as references.", "Data", "collect"),
+    ("Extract", "Gemini finds skills, Claude finds duties, each with an exact quote.", "Data", "extract"),
+    ("Embed and cluster", f"Qwen3-Embedding-8B and Leiden: {len(ex.tax)} skill and {len(eng.tasks)} task topics.",
+     "Modelling", "cluster"),
+    ("Name and organise", "Claude names topics and builds the hierarchy; a second model reviews it.", "Modelling",
+     "organise"),
+    ("Check against standards", "Nearest ESCO skill and O*NET task for every statement.", "Modelling", "check"),
+    ("Link tasks and skills", "Same-posting co-occurrence plus similarity in one vector space.", "Application",
+     "link"),
     ("Answer initiatives", "Tasks and skills, backed by posting text.", "Application", "answer"),
 ])
 
@@ -61,10 +64,11 @@ if sen.exists():
     if "Skills only (Junior vs Senior)" in s.index:
         facts.append((f"{s.loc['Skills only (Junior vs Senior)', 'accuracy']:.0%}",
                       "accuracy telling junior from senior roles by skills alone", ROSE, "ladder"))
-esco = ROOT / "outputs/eval/esco_subsets.csv"
+esco = ROOT / "outputs/skill_leiden/esco_eval_leiden.csv"
 if esco.exists():
-    e = pd.read_csv(esco).iloc[0]
-    facts.append((f"{e['coverage_0.7']:.0%}", "of statements have a close ESCO match", SKY, "check"))
+    e = pd.read_csv(esco)
+    cov = (e["coverage_0.7"] * e["size"]).sum() / e["size"].sum()
+    facts.append((f"{cov:.0%}", "of skill statements have a close ESCO match", SKY, "check"))
 if facts:
     section("Headline results")
     stats_row(facts)

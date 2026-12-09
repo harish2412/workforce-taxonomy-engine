@@ -70,7 +70,7 @@ with right:
         html_block(card(path_html([domain], col) + rows, col))
 
 with left:
-    options_m = ["Rule + NLP"] + (["Gemini", "Compare both"] if pa.has_gemini(job_id) else [])
+    options_m = (["Gemini", "Rule + NLP", "Compare both"] if pa.has_gemini(job_id) else ["Rule + NLP"])
     c_m, c_low = st.columns([2, 3])
     choice = c_m.radio("Extractor", options_m, horizontal=True)
     include_low = c_low.toggle("Include low-confidence statements (the pipeline drops these)", value=False)
@@ -101,7 +101,7 @@ with left:
                        + "</div></div>")
             html_block(f'<div class="wte posting">{pa.highlighted_description(job_id, include_low, method)}</div>')
     with tab_table:
-        m = "gemini" if choice == "Gemini" else "rule"
+        m = "rule" if choice == "Rule + NLP" else "gemini"
         table = pa.statements(job_id, include_low=include_low, method=m)
         cols = ["statement", "how_found", "section", "confidence", "kind", "skill_topic", "group", "sentence"]
         st.dataframe(table[[c for c in cols if c in table.columns]], hide_index=True,
@@ -109,18 +109,21 @@ with left:
                                     "skill_topic": "skill topic",
                                     "sentence": st.column_config.TextColumn("source sentence", width="large")})
         if choice == "Compare both":
-            st.caption("Showing Rule + NLP statements; pick Gemini above to see its table.")
+            st.caption("Showing Gemini statements; pick Rule + NLP above to see its table.")
     with tab_how:
-        st.markdown("**Rule + NLP v2.1** (no LLM): every skill traces back to a rule.")
-        pipeline(EXTRACTION_STEPS, cols=4, color=TEAL)
-        st.markdown("**Gemini, skills only** (`src/gemini_extraction.py`): the model labels everything it finds "
-                    "as skill, task, requirement or other, with an exact quote. Only skills are kept; tasks are "
-                    "Section A's and requirements are conditions, not capabilities. Each quote is searched for in "
+        st.markdown("**Gemini v3, skills only** (`src/gemini_extraction.py`), the extractor the final taxonomy is "
+                    "built on: the model labels everything it finds as skill, task, requirement or other, with an "
+                    "exact quote. Only skills are kept here; duties go to the task taxonomy "
+                    "(`src/task_extraction.py`) and requirements are conditions, not capabilities. Each quote is searched for in "
                     "the posting, and rules then remove duty phrasing, degrees, years, schedules, pay, the job "
                     "title and duplicates. Kept: high confidence when quoted from requirements or marked required "
                     "or preferred, medium otherwise.")
-        st.caption("Rule + NLP on the 100-posting golden set: 80.6% precision and 65.7% recall with semantic "
-                   "matching. Run `python src/compare_extractors.py` for the side-by-side numbers.")
+        st.markdown("**Rule + NLP v2.1** (no LLM), the original extractor, kept for comparison: every skill traces "
+                    "back to a rule.")
+        pipeline(EXTRACTION_STEPS, cols=4, color=TEAL)
+        st.caption("On the 100-posting golden set, Gemini v3 scores semantic F1 0.967 against 0.871 for Rule + NLP; "
+                   "the Results page has the full comparison. Rule + NLP statements show a skill topic only where "
+                   "Gemini extracted the same text, because the taxonomy is built on Gemini's statements.")
     with tab_live:
         st.caption("Paste any job posting. Gemini extracts its skills live; tasks and requirements are left out, "
                    "and every skill's quote is checked against the text. Needs internet and the API key; no GPU.")

@@ -60,12 +60,18 @@ llm:
   token_log: outputs/logs/token_usage.csv
   max_retries: 5
 
-demo_initiatives:   # pre-embedded so the live demo never depends on a GPU; test each before presenting
-  - Roll out a company-wide cybersecurity program with risk assessments, incident response drills and staff awareness training
+demo_initiatives:   # pre-embedded so the live demo never depends on a GPU; each checked with the LLM step off
+  # supported (two or more strong task matches)
   - Build a new-hire onboarding and training program for a 200-person call center
   - Prepare the finance office for an external audit and clean up its accounting records
-  - Open an outpatient physical therapy clinic, from patient intake to discharge planning
   - Migrate the help desk to a new ticketing system and train technicians on it
+  - Migrate the company's on-prem servers to AWS and set up monitoring
+  - Open an outpatient physical therapy clinic, from patient intake to discharge planning
+  # partly covered, then outside the postings: shows the coverage status working
+  - Launch a podcast series about the company's history and grow its audience
+  - Write a sonnet about the ocean at night
+  # removed: "Roll out a company-wide cybersecurity program ..." scores 0.592 without the LLM step (below the
+  # 0.609 threshold; 0.708 with it), so the default demo would label it outside the postings
 
 demo_skill_phrases:  # pre-embedded for the main page (skill search) so it works without a GPU
   - machine learning

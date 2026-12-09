@@ -14,13 +14,14 @@ Measures, fixed before the runs (the same gates Section A Team 1 used):
   tiny topics  topics with fewer than 10 statements
 plus the ARI between the two methods' full-data partitions (how different they really are).
 
-    python src/compare_clustering.py --side skill            # existing skill embeddings, matched to 107 topics
+    python src/compare_clustering.py --side skill_gemini     # final skill taxonomy (Gemini v3), matched to 130 topics
+    python src/compare_clustering.py --side skill            # Rule + NLP skill embeddings, matched to 107 topics
     python src/compare_clustering.py --side task             # own task embeddings, matched to the chosen k
     python src/compare_clustering.py --side task --k 120     # another topic count
 Needs: pip install leidenalg igraph   (CPU only; minutes)
 
 Writes outputs/eval/clustering_method_comparison.csv (one row per side and method; re-runs replace that side's
-rows) and, for the task side, data/processed/own_task_labels_leiden_k{k}.npy for the O*NET evaluation.
+rows). It never writes labels: the final partitions come from src/leiden_sweep.py.
 """
 from __future__ import annotations
 
@@ -40,6 +41,9 @@ OUT = ROOT / "outputs/eval/clustering_method_comparison.csv"
 SIDES = {
     "skill": {"emb": ROOT / "data/processed/embeddings.npy",
               "final_labels": ROOT / "data/processed/topic_labels_k100_refined.npy"},
+    "skill_gemini": {"emb": ROOT / "data/processed/gemini_embeddings.npy",
+                     "final_labels": ROOT / "data/processed/skill_leiden_labels.npy",
+                     "choice": ROOT / "outputs/eval/leiden_choice_skill_gemini.json"},
     "task": {"emb": ROOT / "data/processed/own_task_embeddings.npy",
              "chosen": ROOT / "outputs/own_tasks/chosen_k.json"},
 }
@@ -135,7 +139,9 @@ def run(side, k=None):
         sys.exit(f"{cfg['emb']} not found" + (" (run src/task_taxonomy.py embed first)" if side == "task" else ""))
     X = unit(np.load(cfg["emb"]))
     if k is None:
-        if side == "skill":
+        if "choice" in cfg:
+            k = int(json.loads(cfg["choice"].read_text())["topics"])
+        elif side == "skill":
             k = len(set(np.load(cfg["final_labels"]).tolist()) - {-1})
         else:
             k = int(json.loads(cfg["chosen"].read_text())["k"])
@@ -154,13 +160,14 @@ def run(side, k=None):
     for r in rows:
         r.update({"side": side, "target_topics": k, "ari_between_methods": round(float(cross), 4)})
 
-    if side == "skill":  # how the finished taxonomy (k-means k=100, then refined) relates to both
-        final = np.load(cfg["final_labels"])
+    # how the finished taxonomy relates to both. The task side's final labels come from src/leiden_sweep.py and are
+    # never overwritten here (an earlier version saved this run's Leiden labels over them).
+    final_path = cfg.get("final_labels") or ROOT / f"data/processed/own_task_labels_leiden_k{k}.npy"
+    if final_path.exists():
+        final = np.load(final_path)
         keep = final >= 0
         for r, labels in zip(rows, (km, lab)):
             r["ari_vs_final_taxonomy"] = round(float(adjusted_rand_score(final[keep], labels[keep])), 4)
-    else:
-        np.save(ROOT / f"data/processed/own_task_labels_leiden_k{k}.npy", lab)
 
     df = pd.DataFrame(rows)
     old = pd.read_csv(OUT) if OUT.exists() else pd.DataFrame()

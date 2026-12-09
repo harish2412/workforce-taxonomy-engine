@@ -39,8 +39,8 @@ with tab_map:
                    f'<span class="dn"><i class="dot" style="background:{col}"></i>{esc(dn)}</span>'
                    f'<span class="meta">{d["topics"]} topics, {int(d["statements"]):,} statements</span></div>'
                    f'<div class="dd">{esc(d["description"])} {tag}</div><div class="groups">{"".join(groups)}</div></div>')
-    st.caption(f"Hierarchy file: {ex.hierarchy_source}. Built by Claude Opus 5.5 over the k = 100 topics, reviewed "
-               "by Claude Fable 5.2 and by hand. See Results for the before-and-after comparison.")
+    st.caption(f"Hierarchy file: {ex.hierarchy_source}. Built by Claude Opus 5.5 over the {len(tax)} Leiden topics "
+               "and reviewed group by group by Claude Fable 5.2. See Results for the reviewer's verdicts.")
 
 with tab_topic:
     ordered = tax.sort_values(["top_level_domain", "parent_group", "skill_name"])
