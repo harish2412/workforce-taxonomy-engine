@@ -1,7 +1,9 @@
 """LLM token counts for the sprint reports (the syllabus asks for token counts per sprint).
 
-Reads outputs/logs/token_usage.csv (one row per API call that src/llm.py actually sent; cached answers cost
-nothing and are not logged) and groups the calls by project stage, provider and model. Also counts the cached
+Reads outputs/logs/token_usage.csv and every other outputs/logs/token_usage_*.csv (one row per API call that
+src/llm.py actually sent, one log per machine: the Mac log and token_usage_explorer.csv from Explorer; cached answers
+cost nothing and are not logged). A machine's log can start as a copy of another, so rows that appear in two logs
+(same timestamp, tag, model and token counts) are counted once. and groups the calls by project stage, provider and model. Also counts the cached
 answers in outputs/llm_cache by step, which shows how many calls a re-run would have needed.
 
     python src/token_report.py
@@ -18,6 +20,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "outputs/logs/token_usage.csv"
+LOGS = [LOG] + sorted((ROOT / "outputs/logs").glob("token_usage_*.csv"))  # the Mac log first, then other machines
+KEY = ["timestamp", "tag", "model", "prompt_tokens", "completion_tokens"]
 CACHE = ROOT / "outputs/llm_cache"
 OUT_CSV = ROOT / "outputs/eval/token_usage_summary.csv"
 OUT_MD = ROOT / "outputs/eval/token_usage_summary.md"
@@ -31,7 +35,22 @@ STAGES = [  # tag prefix -> stage of the project
     ("task_verification", "Final: task extraction verification"),
     ("task_topic_naming", "Final: task topic naming"),
     ("task_hierarchy", "Final: task hierarchy"),
+    ("skill_topic_naming", "Final: skill topic naming"),
+    ("skill_hierarchy", "Final: skill hierarchy"),
+    ("hierarchy_review", "Final: hierarchy review (second model)"),
 ]
+
+
+def read_logs() -> pd.DataFrame | None:
+    """All token logs, with rows shared by two logs counted once."""
+    parts = [pd.read_csv(p).assign(log=p.name) for p in LOGS if p.exists()]
+    if not parts:
+        return None
+    log = pd.concat(parts, ignore_index=True)
+    before = len(log)
+    log = log.drop_duplicates(KEY)
+    print(f"Token logs: {', '.join(p.name for p in LOGS if p.exists())}; {before - len(log):,} duplicate rows dropped")
+    return log
 
 
 def stage(tag: str) -> str:
@@ -40,8 +59,8 @@ def stage(tag: str) -> str:
 
 def main():
     rows = []
-    if LOG.exists():
-        log = pd.read_csv(LOG)
+    log = read_logs()
+    if log is not None:
         log["stage"] = log["tag"].map(stage)
         g = (log.groupby(["stage", "provider", "model"])
              .agg(calls=("tag", "size"), prompt_tokens=("prompt_tokens", "sum"),
@@ -79,7 +98,8 @@ def main():
     tot = df[["calls", "prompt_tokens", "completion_tokens", "total_tokens", "cached_answers"]].sum()
     md.append(f"| **Total** | | | {tot.calls:,} | {tot.prompt_tokens:,} | {tot.completion_tokens:,} | "
               f"{tot.total_tokens:,} | {tot.cached_answers:,} |")
-    note = ("Calls and tokens: API calls actually sent, from outputs/logs/token_usage.csv. Cached answers: responses "
+    note = ("Calls and tokens: API calls actually sent, from outputs/logs/token_usage*.csv (all machines, duplicates "
+            "counted once). Cached answers: responses "
             "stored in outputs/llm_cache, reused on re-runs at no cost. Steps that called an API outside src/llm.py "
             "(for example the original topic naming in src/name_clusters.py) are not in this log.")
     OUT_MD.write_text("\n".join(md) + "\n\n" + note + "\n")
