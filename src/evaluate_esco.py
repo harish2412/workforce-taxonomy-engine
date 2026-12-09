@@ -21,14 +21,21 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
-K = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+# `python src/evaluate_esco.py 100` evaluates the k-means k=100 taxonomy (default);
+# `python src/evaluate_esco.py --labels L.npy --topics T.csv --tag leiden` evaluates any other partition of the
+# same statements (T.csv needs columns topic, name, status) and writes esco_*_<tag>.csv next to it.
+_args = sys.argv[1:]
+_opt = {k: _args[i + 1] for i, k in enumerate(_args[:-1]) if k.startswith("--")}
+K = int(_args[0]) if _args and not _args[0].startswith("--") else 100
 ESCO_DIR = Path("data/esco")
 EMBEDDINGS_PATH = Path("data/processed/embeddings.npy")
 STATEMENTS_PATH = Path("data/processed/unique_statements_cleaned.csv")
-LABELS_PATH = Path(f"data/processed/topic_labels_k{K}_refined.npy")
-TOPICS_PATH = Path(f"outputs/topics/topics_k{K}_refined.csv")
-MATCHES_OUT = Path(f"outputs/topics/esco_matches_k{K}.csv")
-TOPIC_EVAL_OUT = Path(f"outputs/topics/esco_eval_k{K}.csv")
+LABELS_PATH = Path(_opt.get("--labels", f"data/processed/topic_labels_k{K}_refined.npy"))
+TOPICS_PATH = Path(_opt.get("--topics", f"outputs/topics/topics_k{K}_refined.csv"))
+_tag = _opt.get("--tag")
+_out_dir = TOPICS_PATH.parent if _tag else Path("outputs/topics")
+MATCHES_OUT = _out_dir / (f"esco_matches_{_tag}.csv" if _tag else f"esco_matches_k{K}.csv")
+TOPIC_EVAL_OUT = _out_dir / (f"esco_eval_{_tag}.csv" if _tag else f"esco_eval_k{K}.csv")
 
 # Similarity a statement needs with its nearest ESCO skill to count as covered.
 # Spot checks: 'analytical acumen' -> 'think analytically' scores 0.77, loose but

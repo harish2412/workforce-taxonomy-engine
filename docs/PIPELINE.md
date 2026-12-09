@@ -39,6 +39,26 @@ cached in `outputs/llm_cache`, so re-runs cost nothing.
 `config.yaml` points the engine at the same-corpus tasks; `config_section_a_tasks.yaml` holds the Section A
 (Team 2) setup, kept as the documented cross-corpus result.
 
+## Leiden rebuild (Dec 9 addendum: Leiden primary on both sides)
+
+Task side first, then skills. The previous versions stay as fallbacks: the 60-topic task taxonomy is archived to
+`outputs/archive/own_tasks_k60/`, and the k-means skill taxonomy files are left in place.
+
+| Step | Task side | Skill side |
+| --- | --- | --- |
+| Archive the current version | `python src/task_taxonomy.py archive --archive-name k60` | not needed (new files go to `outputs/skill_leiden/`) |
+| Resolution sweep (20 to 200 topics) | `python src/leiden_sweep.py --side task` | `python src/leiden_sweep.py --side skill` |
+| Naming and ratings (+ names review sheet) | `python src/task_taxonomy.py name` | `python src/skill_taxonomy.py name` |
+| Hierarchy: Opus proposes reusing earlier names, Fable reviews | `python src/task_taxonomy.py hierarchy` | `python src/skill_taxonomy.py hierarchy` |
+| Human checks, then apply | `outputs/review/task_topic_names_check.csv`, `task_hierarchy_check.csv`, then `apply-check` | `outputs/review/skill_topic_names_check.csv`, `skill_hierarchy_check.csv`, then `apply-check` |
+| Export engine inputs | `python src/task_taxonomy.py export` | `python src/skill_taxonomy.py export` (prints the config lines) |
+| Reference evaluation | `python src/evaluate_onet.py` | `python src/evaluate_esco.py --labels data/processed/skill_leiden_labels.npy --topics outputs/skill_leiden/topics.csv --tag leiden` |
+| Downstream | `python src/cooccurrence.py --direct --weight 0.5` | `python src/seniority.py`, `python src/internal_mobility.py`, `python src/gemini_extraction.py --map-topics`, then `cooccurrence.py --direct --weight 0.5` again |
+| Gold set, by member overlap | `python src/remap_gold.py --side task --old outputs/archive/own_tasks_k60`, review, `--apply` | `python src/remap_gold.py --side skill`, review, `--apply` |
+| Evaluation | point `gold_set.csv` at `outputs/gold_set_leiden.csv`, then `python src/evaluate_gold.py --compare --cooc` | same |
+| Checks | `python src/verify_grounding.py`, `python src/evaluate_test_queries.py` | same |
+| Supabase | `python src/export_supabase.py --dump`, then `--load` (docs/SUPABASE.md) | |
+
 ## Checks and reporting
 
 | Check | Command | GPU | Output |

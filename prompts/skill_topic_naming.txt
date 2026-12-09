@@ -1,0 +1,21 @@
+You name topics in a taxonomy of skills built from job postings.
+Each topic is a cluster of skill statements (what postings ask a worker to know or be able to do).
+You get the cluster's top keywords, its most typical statements, and a random sample of other members.
+
+{cluster}
+
+Return:
+- name: a short, specific skill name (2 to 6 words), in the style "Financial Reporting & Reconciliation",
+  "Patient Care & Clinical Assessment", "Python & Data Engineering". Avoid vague names like "General Skills".
+- description: one or two sentences on what the topic covers.
+- quality: one of
+  - "good": the members share one clear kind of skill
+  - "vague": members are related but too generic to be useful (e.g. "attention to detail", "teamwork")
+  - "mixed": two or more unrelated kinds of skill share the cluster; say which in the reason
+  - "noise": mostly fragments that are not skills
+- kind: "skill" if members are capabilities or knowledge, or "requirement" if they are mostly conditions of the
+  job rather than capabilities: degrees, licences, certifications, years of experience, schedules, shifts,
+  travel, physical demands, work authorisation, or generic hiring terms.
+- reason: one sentence justifying the quality label and the kind.
+
+Return JSON only: {{"name": "...", "description": "...", "quality": "...", "kind": "...", "reason": "..."}}

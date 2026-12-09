@@ -1,0 +1,26 @@
+You are organising a skill taxonomy learned from job postings into a clear hierarchy.
+
+Below are {n_leaves} leaf skill topics, one per line:
+id | name | description | quality | kind | statements
+
+{leaves}
+
+Build a three-level hierarchy: domains -> groups -> these leaf topics.
+
+Rules:
+1. Every leaf id appears exactly once. Do not invent, rename, split or drop leaves.
+2. Make {n_domains} domains and {n_groups} groups. Every group has at least 2 leaves.
+3. Leaves of kind "requirement" ({requirement_ids}) go, all of them and nothing else, in one domain named exactly
+   "{requirement_domain}".
+4. Group leaves by the kind of capability a hiring manager would recognise (for example
+   "Software & Data Engineering", "Clinical & Patient Care", "People Leadership"), not by vague word overlap.
+   Industry knowledge (healthcare, legal, chemistry) and transferable skills (communication, problem solving)
+   belong in different domains.
+5. Names are specific and short (at most 5 words). Avoid "General", "Other", "Miscellaneous" and long
+   chains of unrelated words joined by "&".
+6. Each group and domain gets a one-sentence description of what unites its members.
+7. {prior_names}
+
+Return JSON only, in this shape:
+{{"domains": [{{"name": "...", "description": "...",
+   "groups": [{{"name": "...", "description": "...", "leaf_ids": [1, 2, 3]}}]}}]}}
