@@ -48,7 +48,7 @@ scoring:
   task_weight_floor: 0.0
   dedupe_threshold: 0.90   # hide a skill whose topic centroid is this similar to a higher-ranked one; null = off
   weak_task_score: null    # null = calibrate from the gold set (5th percentile of top task scores)
-  cooc_weight: 0.0
+  cooc_weight: 0.5
   cooccurrence_npz: outputs/cooccurrence/own_task_skill_cooccurrence.npz
 
 seniority:
