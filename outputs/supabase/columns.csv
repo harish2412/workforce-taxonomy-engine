@@ -1,0 +1,217 @@
+table,column,type,example
+skill_topics,id,bigint,0
+skill_topics,name,text,Clinical Nursing & Patient Care
+skill_topics,description,text,Covers hands-on nursing and clinical patient care skills such as patient assessm
+skill_topics,group_name,text,Healthcare & Pharma
+skill_topics,domain,text,Industry & Domain Knowledge
+skill_topics,status,text,keep
+skill_topics,is_requirement,boolean,False
+skill_topics,statements,bigint,78
+skill_topics,quality,text,good
+skill_topics,esco_coverage,double precision,0.897
+skill_topics,esco_mean_similarity,double precision,0.816
+skill_topics,esco_purity_l1,double precision,0.414
+skill_topics,esco_top_group,text,health and welfare
+skill_topics,esco_nearest_skills,text,health care system; coordinate care; primary care
+task_topics,id,text,OT002
+task_topics,name,text,Plan sales strategy and drive revenue growth
+task_topics,description,text,"Covers developing sales and business development plans, forecasting sales, prosp"
+task_topics,group_name,text,Sales and account management
+task_topics,domain,text,"Customers, Sales and Marketing"
+task_topics,status,text,keep
+task_topics,statements,bigint,155
+task_topics,postings,bigint,60
+task_topics,job_families,text,"Sales & Business Development (75); Customer Service & Support (22); Retail, Hosp"
+task_topics,example_1,text,Manage the sales process from prospecting and qualifying through closing and fol
+task_topics,example_2,text,Develop sales forecasts and projections
+task_topics,example_3,text,Provide support to the sales team
+task_topics,onet_coverage,double precision,0.871
+task_topics,onet_mean_similarity,double precision,0.754
+task_topics,onet_top_gwa,text,4.A.2.b.2
+task_topics,onet_top_gwa_example,text,Develop instructional objectives.
+task_topics,onet_nearest_tasks,text,Develop marketing or strategic plans for sales territories. (Solar Sales Represe
+hierarchy,side,text,skill
+hierarchy,level,text,domain
+hierarchy,name,text,Business & Management
+hierarchy,parent,text,Business & Management
+hierarchy,topics,bigint,43
+hierarchy,description,text,"Functional business capabilities for running finance, people, sales, marketing, "
+task_skill_mapping,task_id,text,OT002
+task_skill_mapping,skill_id,bigint,9
+task_skill_mapping,rank,bigint,1
+task_skill_mapping,semantic,double precision,0.8898676037788391
+task_skill_mapping,cooccurrence,double precision,0.4861111111111111
+task_skill_mapping,shared_postings,bigint,35
+task_skill_mapping,affinity,double precision,0.903715044260025
+postings,job_id,bigint,3884918898
+postings,title,text,Front Desk Associate: SoHo (Part-Time)
+postings,company_name,text,Tia
+postings,job_family,text,Administrative & Office
+postings,experience_level,text,Associate
+postings,formatted_work_type,text,Part-time
+postings,location,text,"Manhattan, NY"
+postings,description,text,"Role Title: Front Desk Associate (Front and Back Office)
+
+Location: Tia SoHo + T"
+postings,seniority_p_junior,double precision,0.5251373453098894
+postings,seniority_p_mid,double precision,0.471695548703706
+postings,seniority_p_senior,double precision,0.0031671059864044546
+postings,seniority_predicted,text,Junior
+postings,seniority_band,text,Mid
+postings,seniority_n_skill_topics,bigint,24
+posting_tasks,statement_id,text,TSK_3884918898_001
+posting_tasks,job_id,bigint,3884918898
+posting_tasks,task_id,text,OT049
+posting_tasks,task_text,text,Greet and direct patients and other visitors to appropriate locations
+posting_tasks,quote,text,"Greet and direct all patients, or other related individuals to appropriate locat"
+posting_tasks,grounded,boolean,True
+posting_skills,mention_id,text,GEM_3884918898_001
+posting_skills,statement_id,text,GS01841
+posting_skills,job_id,bigint,3884918898
+posting_skills,skill_id,bigint,5
+posting_skills,skill_text,text,hospitality principles
+posting_skills,quote,text,"Client service mentality, understanding + ease of practice “hospitality principl"
+posting_skills,section,text,other
+posting_skills,level,text,unspecified
+posting_skills,category,text,knowledge
+initiatives,id,text,D01
+initiatives,initiative,text,"Roll out a company-wide cybersecurity program with risk assessments, incident re"
+initiatives,source,text,demo
+initiatives,status,text,supported
+initiatives,weak_match,boolean,False
+initiatives,top_task_score,double precision,0.7076331377029419
+initiatives,phrases,jsonb,['Conduct cybersecurity risk assessments across company systems and business uni
+initiatives,tasks,jsonb,"[{'rank': 1, 'task_id': 'OT044', 'name': 'Secure IT platforms and protect confid"
+initiatives,skills,jsonb,"[{'rank': 1, 'skill_id': 30, 'name': 'Cybersecurity & Data Protection', 'score':"
+initiatives,seniority,jsonb,"{'Junior': 0.087, 'Mid': 0.584, 'Senior': 0.329}"
+initiatives,expected_status,text,supported
+gold_eval,initiative_id,bigint,1
+gold_eval,initiative,text,Reduce handoff errors between the ED and inpatient teams by standardizing bedsid
+gold_eval,top_tasks,text,Plan and deliver clinical patient care | Coordinate internal communication and r
+gold_eval,top_skills,text,Clinical Nursing & Patient Care | Case Management & Case Software | Workplace Sa
+gold_eval,phrases,jsonb,0
+gold_eval,top_task_score,double precision,0.702
+gold_eval,weak_match,boolean,False
+gold_eval,task_p_1,double precision,1.0
+gold_eval,task_r_1,double precision,1.0
+gold_eval,task_hit_1,double precision,1.0
+gold_eval,skill_p_1,double precision,1.0
+gold_eval,skill_r_1,double precision,1.0
+gold_eval,skill_hit_1,double precision,1.0
+gold_eval,task_p_3,double precision,0.3333333333333333
+gold_eval,task_r_3,double precision,1.0
+gold_eval,task_hit_3,double precision,1.0
+gold_eval,skill_p_3,double precision,0.3333333333333333
+gold_eval,skill_r_3,double precision,1.0
+gold_eval,skill_hit_3,double precision,1.0
+gold_eval,task_p_5,double precision,0.2
+gold_eval,task_r_5,double precision,1.0
+gold_eval,task_hit_5,double precision,1.0
+gold_eval,skill_p_5,double precision,0.2
+gold_eval,skill_r_5,double precision,1.0
+gold_eval,skill_hit_5,double precision,1.0
+gold_eval_summary,llm_decomposition,boolean,False
+gold_eval_summary,alpha,double precision,0.75
+gold_eval_summary,dedupe,boolean,True
+gold_eval_summary,cooc_weight,double precision,0.5
+gold_eval_summary,task_p_1,double precision,0.8
+gold_eval_summary,task_r_1,double precision,0.633
+gold_eval_summary,task_hit_1,double precision,0.8
+gold_eval_summary,skill_p_1,double precision,0.467
+gold_eval_summary,skill_r_1,double precision,0.411
+gold_eval_summary,skill_hit_1,double precision,0.467
+gold_eval_summary,task_p_3,double precision,0.389
+gold_eval_summary,task_r_3,double precision,0.867
+gold_eval_summary,task_hit_3,double precision,0.933
+gold_eval_summary,skill_p_3,double precision,0.311
+gold_eval_summary,skill_r_3,double precision,0.672
+gold_eval_summary,skill_hit_3,double precision,0.8
+gold_eval_summary,task_p_5,double precision,0.253
+gold_eval_summary,task_r_5,double precision,0.933
+gold_eval_summary,task_hit_5,double precision,1.0
+gold_eval_summary,skill_p_5,double precision,0.193
+gold_eval_summary,skill_r_5,double precision,0.706
+gold_eval_summary,skill_hit_5,double precision,0.833
+test_query_results,query_id,text,T01
+test_query_results,source,text,test set
+test_query_results,initiative,text,Roll out a new EHR charting workflow in the ICU and train nurses on it
+test_query_results,expected_status,text,supported
+test_query_results,predicted_status,text,supported
+test_query_results,top_task_score,double precision,0.749
+test_query_results,tasks_above_threshold,bigint,5
+test_query_results,top_task,text,Plan and deliver clinical patient care
+test_query_results,top_skill,text,Clinical Nursing & Patient Care
+test_query_results,note,text,acronyms EHR and ICU
+test_query_results,correct,boolean,True
+clustering_comparison,side,text,skill
+clustering_comparison,method,text,k-means
+clustering_comparison,target_topics,bigint,107
+clustering_comparison,topics,bigint,107
+clustering_comparison,coverage,double precision,1.0
+clustering_comparison,stability_ari,double precision,0.4243
+clustering_comparison,persistence,double precision,0.4019
+clustering_comparison,silhouette,double precision,0.0819
+clustering_comparison,tiny_topics,bigint,0
+clustering_comparison,statements,bigint,4974
+clustering_comparison,stability_ari_sd,double precision,0.0072
+clustering_comparison,singletons,bigint,0
+clustering_comparison,median_size,double precision,42.0
+clustering_comparison,max_size,bigint,161
+clustering_comparison,ari_between_methods,double precision,0.3873
+clustering_comparison,ari_vs_final_taxonomy,double precision,0.5056
+clustering_comparison,knn,double precision,10.0
+clustering_comparison,resolution,double precision,6.9351
+leiden_sweeps,target,bigint,20
+leiden_sweeps,resolution,double precision,1.0541
+leiden_sweeps,topics,bigint,20
+leiden_sweeps,partitions,bigint,20
+leiden_sweeps,coverage,double precision,1.0
+leiden_sweeps,tiny_share,double precision,0.0
+leiden_sweeps,stability_ari,double precision,0.4743
+leiden_sweeps,stability_ari_sd,double precision,0.0358
+leiden_sweeps,persistence,double precision,0.53
+leiden_sweeps,silhouette,double precision,0.04
+leiden_sweeps,min_size,bigint,12
+leiden_sweeps,median_size,double precision,276.0
+leiden_sweeps,max_size,bigint,474
+leiden_sweeps,side,text,task
+extractor_comparison,method,text,"Gemini Flash-Lite, Sprint 2 prompt"
+extractor_comparison,postings,bigint,98
+extractor_comparison,skills_per_posting,double precision,17.3
+extractor_comparison,precision,double precision,0.668
+extractor_comparison,precision_ci,text,0.63-0.70
+extractor_comparison,recall,double precision,0.544
+extractor_comparison,recall_ci,text,0.50-0.58
+extractor_comparison,f1,double precision,0.6
+extractor_comparison,f1_ci,text,0.57-0.63
+extractor_comparison,eligible,boolean,True
+extractor_comparison,matching,text,lexical
+seniority_summary,model,text,Skills only (3 bands)
+seniority_summary,postings,bigint,341
+seniority_summary,accuracy,double precision,0.501
+seniority_summary,macro_f1,double precision,0.507
+seniority_by_family,job_family,text,Marketing & Communications
+seniority_by_family,junior_senior_postings,bigint,12
+seniority_by_family,accuracy,double precision,1.0
+seniority_skill_signals,skill_id,bigint,68
+seniority_skill_signals,skill,text,Strategic Planning & Brand Strategy
+seniority_skill_signals,group_name,text,Strategy & Operations
+seniority_skill_signals,postings,bigint,53
+seniority_skill_signals,lift_junior,double precision,0.11
+seniority_skill_signals,lift_mid,double precision,0.43
+seniority_skill_signals,lift_senior,double precision,2.59
+internal_mobility,job_family,text,Administrative & Office
+internal_mobility,skill_id,bigint,46
+internal_mobility,skill,text,Public Policy & Government Relations
+internal_mobility,junior_postings,bigint,6
+internal_mobility,junior_with_skill,bigint,0
+internal_mobility,share_junior,double precision,0.0
+internal_mobility,senior_postings,bigint,6
+internal_mobility,senior_with_skill,bigint,4
+internal_mobility,share_senior,double precision,0.67
+internal_mobility,gap,double precision,0.67
+metrics,key,text,task_P@1
+metrics,value,double precision,0.8
+metrics,section,text,gold set
+meta,key,text,built_at
+meta,value,text,2026-12-09T09:35:38+00:00

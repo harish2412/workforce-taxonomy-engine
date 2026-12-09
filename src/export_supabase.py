@@ -339,6 +339,8 @@ def load():
     keys = json.loads((OUT / "keys.json").read_text())
     h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
          "Prefer": "resolution=merge-duplicates,return=minimal"}
+    if key.startswith("sb_"):  # new-style secret keys are not JWTs: send them only as apikey
+        h.pop("Authorization")
     for name, k in keys.items():
         rows = json.loads((OUT / f"{name}.json").read_text())
         for i in range(0, len(rows), 500):
