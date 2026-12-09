@@ -11,3 +11,4 @@ data/raw/rule_nlp_handoff/
 data/processed/esco_embeddings.npy
 logs/
 .DS_Store
+outputs/llm_cache/

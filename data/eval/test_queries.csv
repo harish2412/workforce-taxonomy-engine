@@ -1,0 +1,31 @@
+query_id,initiative,expected_status,note
+T01,Roll out a new EHR charting workflow in the ICU and train nurses on it,supported,acronyms EHR and ICU
+T02,Cut month-end close from ten days to five by automating account reconciliations,supported,
+T03,Launch a referral program to grow B2B SaaS accounts in the mid-market,supported,acronyms B2B and SaaS
+T04,Migrate the company's on-prem servers to AWS and set up monitoring,supported,acronym AWS
+T05,Hire and onboard 40 seasonal warehouse associates before peak season,supported,
+T06,Build a dashboard that tracks store-level sales KPIs for regional managers,supported,acronym KPI
+T07,Implement a preventive maintenance schedule for the plant's packaging lines,supported,
+T08,Redesign the customer support phone queue to reduce hold times,supported,
+T09,Prepare the annual operating budget for the marketing department,supported,
+T10,Standardize contract review for vendor agreements with the legal team,supported,
+T11,Set up a K-12 tutoring program run by volunteer coordinators,supported,
+T12,Run a QA/QC program for incoming lab samples under GLP,supported,acronyms QA/QC and GLP
+T13,Launch a podcast series about the company's history and grow its audience,partial,marketing yes; audio production thin
+T14,Design and build a test stand for a liquid rocket engine,partial,engineering yes; aerospace not in corpus
+T15,Start a beekeeping cooperative and sell honey at farmers markets,partial,sales yes; beekeeping not in corpus
+T16,Open a tattoo studio and manage its bookings,partial,scheduling and customer service yes; tattooing no
+T17,Organize a two-week deep-sea research cruise for marine biologists,partial,research and logistics yes; marine operations no
+T18,Build a professional esports team and find sponsors,partial,sponsorship and team leadership yes; esports no
+T19,Restore a historic stained-glass window in the town church,partial,project management yes; glass restoration no
+T20,Run the vineyard's grape harvest and wine bottling,partial,operations and staffing yes; viticulture no
+T21,Write a sonnet about the ocean at night,out_of_scope,not workforce planning
+T22,Plan my daughter's tenth birthday party at home,out_of_scope,personal
+T23,Choose a name for my new kitten,out_of_scope,personal
+T24,Recommend a good movie to watch tonight,out_of_scope,personal
+T25,Bake a loaf of sourdough bread,out_of_scope,personal
+T26,Learn to play chess openings,out_of_scope,personal
+T27,Decorate my apartment for the holidays,out_of_scope,personal
+T28,What is the capital of Australia,out_of_scope,trivia question
+T29,Translate a recipe from Italian to English,out_of_scope,personal
+T30,Plan a weekend hiking trip with friends,out_of_scope,personal

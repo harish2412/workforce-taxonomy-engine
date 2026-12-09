@@ -304,7 +304,7 @@ def hierarchy(model=MODEL):
 
 def apply_check():
     """Apply the human check: rows with move_to_group set move to that group (by name)."""
-    h, chk = pd.read_csv(HIER), pd.read_csv(HIER_CHECK).fillna("")
+    h, chk = pd.read_csv(HIER), pd.read_csv(HIER_CHECK, dtype=str).fillna("")
     groups = h.drop_duplicates("l2_name").set_index("l2_name", drop=False)
     moved = 0
     for r in chk[chk["move_to_group"].astype(str).str.strip() != ""].itertuples():
