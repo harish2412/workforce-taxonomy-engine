@@ -39,10 +39,10 @@ hierarchy,description,text,"Functional business capabilities for running finance
 task_skill_mapping,task_id,text,OT002
 task_skill_mapping,skill_id,bigint,9
 task_skill_mapping,rank,bigint,1
-task_skill_mapping,semantic,double precision,0.8898676037788391
+task_skill_mapping,semantic,double precision,0.8898674845695496
 task_skill_mapping,cooccurrence,double precision,0.4861111111111111
 task_skill_mapping,shared_postings,bigint,35
-task_skill_mapping,affinity,double precision,0.903715044260025
+task_skill_mapping,affinity,double precision,0.9037149250507355
 postings,job_id,bigint,3884918898
 postings,title,text,Front Desk Associate: SoHo (Part-Time)
 postings,company_name,text,Tia
@@ -75,15 +75,15 @@ posting_skills,section,text,other
 posting_skills,level,text,unspecified
 posting_skills,category,text,knowledge
 initiatives,id,text,D01
-initiatives,initiative,text,"Roll out a company-wide cybersecurity program with risk assessments, incident re"
+initiatives,initiative,text,Build a new-hire onboarding and training program for a 200-person call center
 initiatives,source,text,demo
 initiatives,status,text,supported
 initiatives,weak_match,boolean,False
-initiatives,top_task_score,double precision,0.7076331377029419
-initiatives,phrases,jsonb,['Conduct cybersecurity risk assessments across company systems and business uni
-initiatives,tasks,jsonb,"[{'rank': 1, 'task_id': 'OT044', 'name': 'Secure IT platforms and protect confid"
-initiatives,skills,jsonb,"[{'rank': 1, 'skill_id': 30, 'name': 'Cybersecurity & Data Protection', 'score':"
-initiatives,seniority,jsonb,"{'Junior': 0.087, 'Mid': 0.584, 'Senior': 0.329}"
+initiatives,top_task_score,double precision,0.7443926930427551
+initiatives,phrases,jsonb,[]
+initiatives,tasks,jsonb,"[{'rank': 1, 'task_id': 'OT010', 'name': 'Deliver and design staff training prog"
+initiatives,skills,jsonb,"[{'rank': 1, 'skill_id': 33, 'name': 'Training Program Design & Delivery', 'scor"
+initiatives,seniority,jsonb,"{'Junior': 0.075, 'Mid': 0.261, 'Senior': 0.664}"
 initiatives,expected_status,text,supported
 gold_eval,initiative_id,bigint,1
 gold_eval,initiative,text,Reduce handoff errors between the ED and inpatient teams by standardizing bedsid
@@ -214,4 +214,4 @@ metrics,key,text,task_P@1
 metrics,value,double precision,0.8
 metrics,section,text,gold set
 meta,key,text,built_at
-meta,value,text,2026-12-09T09:35:38+00:00
+meta,value,text,2026-12-09T10:18:07+00:00

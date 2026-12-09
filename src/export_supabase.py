@@ -249,18 +249,20 @@ def dump():
     if tq is not None:
         inits += [{"id": r.query_id, "initiative": r.initiative, "source": "test set", "expected_status": r.expected_status}
                   for r in tq.itertuples()]
-    ex, skipped = [], []
-    seen = set()
-    for q in inits:
-        if q["initiative"] in seen:
-            continue
-        seen.add(q["initiative"])
-        try:
+    ex, skipped, done = [], [], {}
+    use_llm = bool(cfg["llm"]["enabled"])  # the same setting the app and the evaluations use
+    for q in inits:  # an initiative can appear in two lists (a test query used as a demo): one row per list
+        text = q["initiative"]
+        if text not in done:
             try:
-                res = eng.run(q["initiative"], use_llm=True, allow_model=False)
-            except MissingEmbedding:  # decomposition phrases not cached: initiative only
-                res = eng.run(q["initiative"], use_llm=False, allow_model=False)
-        except MissingEmbedding:
+                try:
+                    done[text] = eng.run(text, use_llm=use_llm, allow_model=False)
+                except MissingEmbedding:  # decomposition phrases not cached: initiative only
+                    done[text] = eng.run(text, use_llm=False, allow_model=False)
+            except MissingEmbedding:
+                done[text] = None
+        res = done[text]
+        if res is None:
             skipped.append(q["id"])
             continue
         t, s = res["tasks"], res["skills"]
