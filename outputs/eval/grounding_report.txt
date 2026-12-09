@@ -1,0 +1,15 @@
+Grounding check: is every piece of evidence really in a posting?
+
+Task statements: 5,480
+  quote reproduced exactly at its span: 5,480 (100.0%)
+  quote found after normalising case/whitespace: 0
+  not found: 0
+
+Skill statements in the taxonomy: 4,974
+  traced to at least one source posting: 4,974
+  found verbatim in at least one source posting: 4,939 (99.3%)
+  median source postings per statement: 1
+
+Evidence shown for the gold initiatives: 1,170 quotes, 100.0% grounded
+
+Failures listed in outputs/eval/grounding_failures.csv

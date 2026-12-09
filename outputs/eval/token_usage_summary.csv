@@ -1,0 +1,8 @@
+stage,provider,model,calls,prompt_tokens,completion_tokens,first,last,total_tokens,cached_answers
+Sprint 6: initiative decomposition (demo and gold set),gemini,gemini-3.5-flash-lite,35,5181,2532,2026-12-07T20:49:11+00:00,2026-12-07T20:52:21+00:00,7713,35
+Sprint 6: initiative decomposition (demo and gold set),anthropic,claude-opus-5-5,35,8541,6120,2026-12-07T21:01:22+00:00,2026-12-07T21:02:39+00:00,14661,35
+Sprint 6: hierarchy review and rebuild,anthropic,claude-opus-5-5,65,35657,19235,2026-12-07T22:06:47+00:00,2026-12-07T22:56:42+00:00,54892,65
+Sprint 6: hierarchy review and rebuild,anthropic,claude-fable-5-2,91,24420,18507,2026-12-07T22:48:44+00:00,2026-12-07T22:57:58+00:00,42927,91
+Skill extraction bake-off and v3 run (Gemini),gemini,gemini-3.5-flash-lite,601,913494,885485,2026-12-08T02:14:57+00:00,2026-12-09T00:08:26+00:00,1798979,601
+Final: same-corpus task extraction,anthropic,claude-opus-5-5,400,904048,955683,2026-12-09T00:15:02+00:00,2026-12-09T00:45:10+00:00,1859731,400
+Final: task extraction verification,anthropic,claude-sonnet-5-5,409,976443,145308,2026-12-09T00:15:03+00:00,2026-12-09T00:53:29+00:00,1121751,398

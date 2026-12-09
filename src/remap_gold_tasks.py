@@ -77,7 +77,7 @@ def suggest():
 
 
 def apply():
-    sheet = pd.read_csv(SHEET).fillna("")
+    sheet = pd.read_csv(SHEET, dtype={"confirmed_tasks": str, "reviewed": str, "note": str}).fillna("")
     own = set(pd.read_csv(OWN[0])["name"])
     bad = [(r.initiative_id, t) for r in sheet.itertuples() for t in str(r.confirmed_tasks).split(";")
            if t.strip() and t.strip() not in own]

@@ -256,11 +256,15 @@ def seniority_html(probs: dict) -> str:
 def evidence_html(items: list[dict], label: str = "Evidence from real postings") -> str:
     if not items:
         return ""
-    quotes = "".join(
-        f"<blockquote>{esc(e.get('text'))}"
-        + (f"<small>{esc(' — '.join(str(e[k]) for k in ('posting_title', 'agency') if e.get(k)))}</small>"
-           if e.get("posting_title") else "")
-        + "</blockquote>" for e in items)
+    def src(e):
+        parts = [str(e[k]) for k in ("posting_title", "agency") if e.get(k)]
+        if e.get("n_postings", 0) > 1:
+            parts.append(f"in {e['n_postings']} postings")
+        if e.get("grounded") is True:
+            parts.append("quote verified in posting")
+        return f"<small>{esc(' — '.join(parts))}</small>" if parts else ""
+
+    quotes = "".join(f"<blockquote>{esc(e.get('quote') or e.get('text'))}{src(e)}</blockquote>" for e in items)
     return f"<details><summary>{esc(label)} ({len(items)})</summary>{quotes}</details>"
 
 

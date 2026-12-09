@@ -280,6 +280,14 @@ class InitiativeEngine:
         self.skills = pd.DataFrame(rows)
         self.skill_vecs = np.stack(vecs)
         self.skill_stm = stm
+        self.skill_sources = {}  # statement -> an example source posting (src/verify_grounding.py)
+        grounding = ROOT / "outputs/eval/grounding_skills.csv"
+        if grounding.exists():
+            g = pd.read_csv(grounding)
+            for r in g[g["n_postings"] > 0].itertuples():
+                self.skill_sources[" ".join(str(r.statement).lower().split())] = {
+                    "posting_title": r.posting_title, "agency": r.agency, "posting_id": str(r.job_id),
+                    "n_postings": int(r.n_postings), "grounded": bool(r.grounded)}
         self.skill_emb = emb_n
 
     def _load_tasks(self):
@@ -307,6 +315,11 @@ class InitiativeEngine:
                          "status": r.get("status", ""), "size": len(idx)})
         self.tasks = pd.DataFrame(rows)
         self.task_vecs = np.stack(vecs)
+        grounding = ROOT / "outputs/eval/grounding_tasks.csv"  # src/verify_grounding.py
+        if "statement_id" in stm.columns and grounding.exists():
+            g = pd.read_csv(grounding)
+            ok = dict(zip(g["statement_id"], g["status"].isin(["exact", "normalized"])))
+            stm = stm.assign(grounded=stm["statement_id"].map(ok))
         self.task_stm = stm
         self.task_emb = emb
 
@@ -401,14 +414,24 @@ class InitiativeEngine:
     def _task_evidence(self, task_id, q, n):
         idx = self.task_members[task_id]
         order = idx[np.argsort(-(self.task_emb[idx] @ q))[:n]]
-        cols = [c for c in ["text", "posting_title", "agency", "job_family", "posting_id"] if c in self.task_stm.columns]
-        return self.task_stm.iloc[order][cols].to_dict("records")
+        cols = [c for c in ["text", "evidence", "posting_title", "agency", "job_family", "posting_id", "statement_id",
+                            "grounded"] if c in self.task_stm.columns]
+        recs = self.task_stm.iloc[order][cols].rename(columns={"evidence": "quote"}).to_dict("records")
+        for r in recs:  # NaN (no grounding check run) -> None
+            if "grounded" in r and r["grounded"] != r["grounded"]:
+                r["grounded"] = None
+        return recs
 
     def _skill_evidence(self, topic_id, q, n):
         idx = self.skill_members[topic_id]
         order = idx[np.argsort(-(self.skill_emb[idx] @ q))[:n]]
         cols = [self.skill_text_col] + ([self.skill_post_col] if self.skill_post_col else [])
-        return self.skill_stm.iloc[order][cols].rename(columns={self.skill_text_col: "text"}).to_dict("records")
+        recs = self.skill_stm.iloc[order][cols].rename(columns={self.skill_text_col: "text"}).to_dict("records")
+        for r in recs:
+            src = self.skill_sources.get(" ".join(str(r["text"]).lower().split()))
+            if src:
+                r.update({k: v for k, v in src.items() if k not in r})
+        return recs
 
     def task_skill_table(self) -> pd.DataFrame:
         """Long-form task-skill map (data-contract table): top 10 skills per task with score and evidence."""
