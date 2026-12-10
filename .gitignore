@@ -14,3 +14,7 @@ logs/
 outputs/llm_cache/
 CLAUDE.md
 .claude/
+outputs/logs/pipeline.log
+outputs/review/backup_*/
+outputs/supabase/*.json
+!outputs/supabase/keys.json

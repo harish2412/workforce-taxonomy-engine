@@ -149,11 +149,34 @@ python -m spacy download en_core_web_sm    # only for the Rule + NLP ablation
 cp .env.example .env    # add GEMINI_API_KEY and ANTHROPIC_API_KEY
 ```
 
-Steps marked GPU ran on a Northeastern Explorer H200 node. Everything else runs on a CPU. Every LLM answer is cached in `outputs/llm_cache`, so a re-run with unchanged prompts costs nothing.
+### One command
+
+```bash
+python run_pipeline.py
+```
+
+This runs every step from the reviewed taxonomies onwards: it applies the human review, exports both taxonomies, re-runs every evaluation and rebuilds the database files, the frontend snapshot and the token report. It makes no LLM calls and needs no GPU. A normal run takes about 11 minutes on a laptop, most of it the Leiden vs k-means comparison.
+
+| Option | What it does |
+|---|---|
+| `--list` | Shows every step, its stage and what it needs |
+| `--dry-run` | Prints the commands without running them |
+| `--from gold` | Starts at a step |
+| `--only esco,onet` | Runs only the named steps |
+| `--full` | Also runs extraction, embeddings, the Leiden sweeps, naming and hierarchy from the raw postings |
+| `--skip-gpu` | Skips GPU steps even when a GPU is visible |
+
+GPU steps run only on a node with a CUDA GPU, such as an Explorer GPU node. Elsewhere they are skipped and the saved embeddings in the repo are used. Steps whose input is too large for git (the ESCO and O*NET embeddings) are skipped with the command that rebuilds it. Each step is logged with its time to `outputs/logs/pipeline.log`, and the run stops at the first step that fails.
+
+`--full` rewrites the review sheets in `outputs/review/` during naming and hierarchy. It copies them to `outputs/review/backup_<time>/` first, and the human review then has to be redone. Every LLM answer is cached in `outputs/llm_cache`, so a full run with unchanged prompts makes no new paid calls.
+
+### The steps
+
+To run the steps one at a time, use the table below. Two of them are not in `run_pipeline.py`: the Rule + NLP ablation (step 15), which rebuilds the comparison taxonomy, and the Supabase load (step 17), which needs the secret key. Steps marked GPU ran on a Northeastern Explorer H200 node.
 
 | Step | Command | GPU |
 |---|---|---|
-| 1. Skill extraction | `python src/gemini_extraction.py` | |
+| 1. Skill extraction | `python src/gemini_extraction.py --variant v3` | |
 | 2. Unique skill statements and embeddings | `python src/build_gemini_statements.py --embed` | GPU |
 | 3. Duty extraction and check | `python src/task_extraction.py` | |
 | 4. Duty embeddings | `python src/task_taxonomy.py embed` | GPU |
@@ -178,6 +201,7 @@ Steps marked GPU ran on a Northeastern Explorer H200 node. Everything else runs 
 ## Repository layout
 
 ```
+├── run_pipeline.py          # runs the whole pipeline with one command
 ├── config.yaml              # paths and engine settings used by every step
 ├── src/                     # pipeline, evaluation and backend scripts
 │   ├── gemini_extraction.py, task_extraction.py      # extraction
