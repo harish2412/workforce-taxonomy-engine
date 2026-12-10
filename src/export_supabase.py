@@ -7,7 +7,7 @@
 --dump reads the current config.yaml (the final taxonomies) and every evaluation output, and runs the engine on
 every ready-made initiative (demo, gold set, test set) from cached embeddings, so it needs no GPU. The schema is
 generated from the data itself, so it always matches what is loaded; outputs/supabase/columns.csv lists every
-column with its type, for docs/SUPABASE.md. Tables whose source file is missing are skipped and listed.
+column with its type. Tables whose source file is missing are skipped and listed.
 """
 from __future__ import annotations
 

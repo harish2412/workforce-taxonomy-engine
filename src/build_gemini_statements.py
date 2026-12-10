@@ -11,7 +11,7 @@ Writes
   data/processed/gemini_unique_statements.csv   one row per unique skill statement (embedding order)
   data/processed/gemini_statement_postings.csv  one row per mention: statement, job_id, quote, sentence, section
   data/processed/gemini_embeddings.npy          (with --embed) float16, row-aligned with the unique table
-Then: python src/leiden_sweep.py --side skill_gemini, and src/skill_taxonomy.py (docs/PIPELINE.md).
+Then: python src/leiden_sweep.py --side skill_gemini, and src/skill_taxonomy.py (see the pipeline steps in README.md).
 """
 from __future__ import annotations
 

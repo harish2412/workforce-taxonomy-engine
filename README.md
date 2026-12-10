@@ -1,111 +1,329 @@
 # Workforce Taxonomy Engine
 
-Capstone project, Taxonomy of Work, Skill Taxonomy track.
-Building a skill taxonomy from job postings, validated against ESCO.
+The Workforce Taxonomy Engine turns 400 real job postings into two connected taxonomies, one of skills and one of tasks, and uses them to answer a planning question. Given a business initiative, what work does it involve and which skills does that work need? Every answer is backed by quotes from the postings, and the engine says plainly when an initiative falls outside what the postings cover.
 
-## Setup
+This is a team capstone project for the Taxonomy of Work course at Northeastern University (Skill Taxonomy track).
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
+![Initiative planner](docs/images/planner.png)
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Results](#results)
+- [How it works](#how-it-works)
+- [Quick start](#quick-start)
+- [Reproducing the pipeline](#reproducing-the-pipeline)
+- [Repository layout](#repository-layout)
+- [Data](#data)
+- [Backend](#backend)
+- [Evaluation](#evaluation)
+- [Limitations](#limitations)
+- [Future work](#future-work)
+- [Team](#team)
+
+## What it does
+
+1. **Extracts** every skill and every duty from each posting, each with the exact words it came from.
+2. **Clusters** them into 130 skill topics and 70 task topics, and organises both into groups and domains.
+3. **Checks** the taxonomies against public standards, ESCO for skills and O*NET for tasks.
+4. **Links** tasks to skills by meaning and by how often they appear in the same postings.
+5. **Plans** an initiative. It finds the matching tasks, the skills those tasks need, the posting evidence behind each one, and a coverage status of supported, partial or out of scope.
+6. **Serves** everything from a Supabase database to a Next.js frontend.
+
+## Results
+
+| Measure | Value | Source |
+|---|---|---|
+| Skill statements with a close ESCO match | 93.8% (Rule + NLP statements 87.9%) | `outputs/skill_leiden/esco_eval_leiden.csv` |
+| Duty statements with a close O*NET task | 83.7% | `outputs/eval/task_onet_summary.csv` |
+| Clustering stability, Leiden vs k-means (tasks) | 0.612 vs 0.423 | `outputs/eval/clustering_method_comparison.csv` |
+| Clustering stability, Leiden vs k-means (skills) | 0.683 vs 0.425 | `outputs/eval/clustering_method_comparison.csv` |
+| Quotes found word for word in their posting | 100% of 9,761 | `outputs/eval/grounding_report.txt` |
+| Skill extractor F1 on the golden set, Gemini v3 vs Rule + NLP | 0.967 vs 0.871 | `outputs/eval/extractor_comparison_semantic.csv` |
+| Gold set, right task in the top five | 100% of 30 | `outputs/eval/gold_eval_summary.csv` |
+| Test set, in scope vs out of scope called correctly | 86.7% of 30 | `outputs/eval/test_queries_report.txt` |
+| Junior vs senior from skills alone | 0.797 accuracy | `outputs/seniority/summary.csv` |
+
+## How it works
+
+```mermaid
+flowchart LR
+    P["400 LinkedIn postings<br/>19 job families"] --> SE["Skill extraction<br/>Gemini v3"]
+    P --> TE["Duty extraction<br/>Claude Opus 5.5<br/>checked by Claude Sonnet 5.5"]
+    SE --> SS["4,281 unique<br/>skill statements"]
+    TE --> TS["5,480 duty<br/>statements"]
+    SS --> EM["Embeddings<br/>Qwen3-Embedding-8B"]
+    TS --> EM
+    EM --> LS["Leiden clustering<br/>topic count from a stability sweep"]
+    LS --> NH["Naming and hierarchy<br/>Claude Opus 5.5<br/>reviewed by Claude Fable 5.2"]
+    NH --> SK["Skill taxonomy<br/>130 topics, 30 groups, 7 domains"]
+    NH --> TK["Task taxonomy<br/>70 topics, 21 groups, 7 domains"]
+    SK --> ESCO["ESCO check"]
+    TK --> ONET["O*NET check"]
+    SK --> MAP["Task to skill links<br/>similarity plus shared postings"]
+    TK --> MAP
+    MAP --> ENG["Initiative engine"]
 ```
 
-Copy `.env.example` to `.env` and fill in whichever API keys you use.
+### Extraction
+
+Gemini v3 reads each posting and returns every skill-like item with a verbatim quote, the section it came from and whether it is required or preferred. Claude Opus 5.5 does the same for duties, and Claude Sonnet 5.5 checks each duty and lists any the first pass missed. Every quote is searched for in the posting before it is kept. Rule + NLP was the original skill extractor. Gemini v3 scored clearly higher on a hand-labelled set of 100 postings, so the taxonomies were rebuilt on its output, and the Rule + NLP version is kept as an ablation.
+
+### Clustering and the topic count
+
+Statements are embedded with Qwen3-Embedding-8B and grouped with Leiden on a 10 nearest neighbour graph. For every candidate size from 20 to 200 topics the sweep measures stability, the agreement with re-runs on random 80% subsets, and persistence, the share of topics that reappear. The chosen size is the smallest one whose score is within one standard deviation of the best, so a difference smaller than run-to-run noise never makes the taxonomy bigger.
+
+![Leiden sweeps](docs/images/leiden_sweeps.png)
+
+### Naming and hierarchy
+
+Claude Opus 5.5 names every topic, rates how clean it is, and groups the topics into groups and domains. Claude Fable 5.2 then reviews each group on its own and can move a topic, call a group mixed or suggest a better name. Review sheets for a human check are in `outputs/review/`.
+
+### Linking tasks and skills
+
+Both taxonomies come from the same 400 postings, so a task and a skill can be linked by evidence and not only by meaning.
+
+| Score | Formula |
+|---|---|
+| Task to skill affinity | 0.5 × embedding similarity + 0.5 × shared posting overlap (Jaccard, rescaled) |
+| Skill score for an initiative | 0.75 × direct similarity + 0.25 × similarity through the matched tasks |
+
+### Planning an initiative
+
+```mermaid
+flowchart TD
+    I["Initiative text"] --> Q["Embed the text"]
+    Q --> T["Top 5 task topics"]
+    T --> S["Top 8 skill topics<br/>direct and via the tasks"]
+    T --> C{"How many of the top 5 tasks<br/>score at least 0.609?"}
+    C -->|"two or more"| SUP["Supported"]
+    C -->|"one"| PAR["Partial"]
+    C -->|"none"| OUT["Out of scope"]
+    S --> E["Evidence quotes<br/>from the postings"]
+    T --> E
+```
+
+The threshold of 0.609 is the 5th percentile of the best task score across the 30 gold initiatives.
+
+## Quick start
+
+The frontend runs on any laptop. It needs Node 20.9 or newer and no GPU.
+
+```bash
+cd frontend
+npm install
+npm run build && npm start
+```
+
+Open http://localhost:3000. With no settings it runs offline on the data snapshot in `frontend/public/data/`. To load full initiative plans from the database, create `frontend/.env.local` with the project URL and the publishable key.
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://wwkladdsnafekqtyepuf.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable key>
+```
+
+| Page | What it shows |
+|---|---|
+| `/` | Corpus stats, the pipeline and a taxonomy network |
+| `/planner` | Initiative planner with tasks, skills, evidence and coverage status |
+| `/taxonomy` | Skill and task taxonomies as a sunburst or a table |
+| `/insights` | Semantic map, task to skill relationships and workforce profiles |
+| `/postings` | All 400 postings with their extracted skills and duties highlighted |
+| `/evaluation` | Every evaluation with method notes and limitations |
+| `/present` | Guided demo in 5 or 10 minute sequences (`?seq=5`, `?seq=10`) |
+
+More detail is in [frontend/README.md](frontend/README.md).
+
+## Reproducing the pipeline
+
+Python setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm    # only for the Rule + NLP ablation
+cp .env.example .env    # add GEMINI_API_KEY and ANTHROPIC_API_KEY
+```
+
+Steps marked GPU ran on a Northeastern Explorer H200 node. Everything else runs on a CPU. Every LLM answer is cached in `outputs/llm_cache`, so a re-run with unchanged prompts costs nothing.
+
+| Step | Command | GPU |
+|---|---|---|
+| 1. Skill extraction | `python src/gemini_extraction.py` | |
+| 2. Unique skill statements and embeddings | `python src/build_gemini_statements.py --embed` | GPU |
+| 3. Duty extraction and check | `python src/task_extraction.py` | |
+| 4. Duty embeddings | `python src/task_taxonomy.py embed` | GPU |
+| 5. Leiden sweeps | `python src/leiden_sweep.py --side task` and `--side skill_gemini` | |
+| 6. Naming and hierarchy | `python src/task_taxonomy.py name`, then `hierarchy`, `apply-check`, `export` | |
+| 7. Same for skills | `python src/skill_taxonomy.py name`, then `hierarchy`, `apply-check`, `export` | |
+| 8. ESCO check | `python src/evaluate_esco.py --labels data/processed/skill_leiden_labels.npy --topics outputs/skill_leiden/topics.csv --emb data/processed/gemini_embeddings.npy --statements data/processed/gemini_unique_statements.csv --tag leiden` | |
+| 9. O*NET check | `python src/evaluate_onet.py` | |
+| 10. Task to skill links | `python src/cooccurrence.py --direct` | |
+| 11. Seniority and mobility | `python src/seniority.py`, `python src/internal_mobility.py` | |
+| 12. Gold set | `python src/remap_gold.py --side task --old outputs/archive/own_tasks_k60`, `--side skill`, each with `--apply`, then `python src/evaluate_gold.py --compare --cooc` | |
+| 13. Grounding and test set | `python src/verify_grounding.py`, `python src/evaluate_test_queries.py` | |
+| 14. Leiden vs k-means | `python src/compare_clustering.py --side task` and `--side skill_gemini` | |
+| 15. Rule + NLP ablation | `python src/leiden_sweep.py --side skill --choose-only`, `python src/skill_taxonomy.py ablation-topics --source rulenlp` | |
+| 16. Cache demo text | `python src/precompute.py --embed` | GPU |
+| 17. Database export | `python src/export_supabase.py --dump`, run `supabase/schema.sql`, then `--load` | |
+| 18. Frontend snapshot | `cd frontend && npm run data:prepare` | |
+| 19. Token report | `python src/token_report.py` | |
+
+`config.yaml` points every step at the current files. The earlier Rule + NLP skill setup is described in [docs/sprint2_rule_nlp/](docs/sprint2_rule_nlp/). Every prompt and the model that runs it is listed in [docs/PROMPT_LOG.md](docs/PROMPT_LOG.md).
+
+## Repository layout
+
+```
+├── config.yaml              # paths and engine settings used by every step
+├── src/                     # pipeline, evaluation and backend scripts
+│   ├── gemini_extraction.py, task_extraction.py      # extraction
+│   ├── leiden_sweep.py, task_taxonomy.py, skill_taxonomy.py   # clustering, naming, hierarchy
+│   ├── initiative_engine.py, cooccurrence.py         # planning and task to skill links
+│   ├── evaluate_*.py, verify_grounding.py            # evaluation
+│   ├── export_supabase.py, api.py                    # database export and live API
+│   └── llm.py, token_report.py                       # LLM wrapper with cache and token log
+├── prompts/                 # every prompt the pipeline sends
+├── data/
+│   ├── raw/                 # 400 sample postings
+│   ├── processed/           # statements, embeddings, labels
+│   ├── own_tasks/           # final task taxonomy and statements
+│   ├── esco/, onet/         # reference standards
+│   ├── golden_set/          # 100 hand-labelled postings
+│   └── eval/                # 30 held-out test initiatives
+├── outputs/
+│   ├── skill_leiden/        # final skill taxonomy, hierarchy, ESCO results
+│   ├── own_tasks/           # task hierarchy, O*NET results, task to skill mapping
+│   ├── eval/                # every evaluation table and report
+│   ├── seniority/           # seniority model and mobility results
+│   ├── review/              # sheets for a human check
+│   └── supabase/            # column list for the database
+├── supabase/schema.sql      # database schema, generated from the data
+├── frontend/                # Next.js app
+├── docs/                    # prompt log, earlier sprint material, README images
+└── tests/
+```
 
 ## Data
 
-- `data/raw/sample_postings.csv`: 400 job posting sample, 19 job families
-- `data/extracted/skill_statements_sample.csv`: 13,958 extracted skill statements,
-  with a `confidence` column (high, medium, low)
-- `data/esco/skills_en.csv`: ESCO reference skill list (about 13,960 skills)
-- `data/esco/skillsHierarchy_en.csv`: ESCO's own multi-level hierarchy, used for
-  Sprint 4 evaluation
-- `data/golden_set/golden_dataset.xlsx`: 100 human-reviewed job postings with
-  verified skill lists, the ground truth for precision and recall evaluation
-- `data/golden_set/rule_nlp_extraction.xlsx`: Rule+NLP output on those same
-  100 postings
-- `data/golden_set/gemini_extraction.csv`: Gemini LLM extraction on the same
-  100 postings, for comparison. It scored higher on precision and recall in
-  testing, but the pipeline below still runs on Rule+NLP output. Switching is
-  an open item, not yet done.
-
-All of the above are tracked in git. Everything in `data/processed/` and
-`data/raw/rule_nlp_handoff/` is **not** tracked, since it's regenerated by the
-pipeline or too large. See "Getting the large files" below.
-
-## Pipeline (src/), run in this order
-
-| Script | Sprint | What it does | Needs GPU? |
-|---|---|---|---|
-| `clean_statements.py` | 3 | filters to high/medium confidence, dedupes into `unique_statements.csv` (5,412) | No |
-| `clean_unique_statements.py` | 3 | two-pass cleaning: confirmed noise patterns plus manually reviewed bare-word judgment, into `unique_statements_cleaned.csv` (4,974) | No |
-| `embed.py` | 3 | embeds the cleaned statements with Qwen3-Embedding-8B into `embeddings.npy` (4,974 x 4,096) | **Yes** |
-| `cluster_both.py` | 3 | k-means at k=30 and k=80, saved separately into `cluster_labels_k30.npy`, `cluster_labels_k80.npy` | No |
-| `inspect_clusters.py` | 3 | prints real sample statements per cluster, for manually naming them | No |
-| `stability.py` | 3 | multi-seed stability check (Adjusted Rand Index); set `BEST_K` to 30 or 80 | No |
-| `visualize_highlighted.py` | 3 | produces both a full-color map and a named/highlighted map for a given k. Run as `python src/visualize_highlighted.py 30` or `80` | No (needs `embeddings.npy`) |
-| `cluster_validation.py` | 4 (optional) | ESCO-category validation of cluster quality, needs manual labeling of a 150-statement sample | No |
-
-Each step reads the previous step's output from `data/processed/`. Only
-`embed.py` needs a GPU. Everything else, including both clustering runs and
-both visualizations, runs fine on a laptop CPU once `embeddings.npy` exists.
-
-## Embedding model
-
-`Qwen/Qwen3-Embedding-8B`, run on an Explorer GPU node (V100 or better,
-32GB+ memory). `MODEL_NAME` must match in both `src/embed.py` and `app.py`,
-since the demo loads embeddings generated by whichever model `embed.py` last used.
-An earlier baseline used `all-MiniLM-L6-v2` on CPU; that's superseded.
-
-## Where we landed on k
-
-Tested k=20, 30, 50, and 80 on the final cleaned corpus. No single k has been
-chosen yet. It's a real tradeoff, not an oversight.
-
-| k | Silhouette (separation) | Stability (avg ARI) |
+| Source | What | Location |
 |---|---|---|
-| 20 | 0.0344 | not tested |
-| 30 | 0.0353 | **0.596** |
-| 50 | 0.0401 | not tested |
-| 80 | **0.0431** | 0.461 |
+| LinkedIn job postings | 400 postings across 19 job families, 21 to 22 each | `data/raw/sample_postings.csv` |
+| ESCO | About 13,960 skills and their hierarchy | `data/esco/` |
+| O*NET 31.0 | Task statements and work activities | `data/onet/` |
+| Golden set | 100 postings with hand-checked skill lists | `data/golden_set/` |
+| Test initiatives | 30 initiatives labelled supported, partial or out of scope before the run | `data/eval/test_queries.csv` |
 
-k=30 gives broader, more consistent categories. k=80 separates more cleanly
-but reshuffles more between reruns. Both `cluster_labels_k30.npy` and
-`cluster_labels_k80.npy` exist so either can be used. `app.py`'s `LABELS_PATH`
-constant controls which one the live demo reads.
+Large files that are not in git, such as the ESCO and O*NET embeddings, are rebuilt by `src/embed_esco.py` and `python src/evaluate_onet.py --embed`.
 
-## Live demo
+## Backend
 
-```powershell
-streamlit run app.py
+```mermaid
+flowchart LR
+    X["Explorer GPU<br/>embeddings and clustering"] --> O["outputs/ and data/<br/>in the repo"]
+    O --> D["export_supabase.py --dump"]
+    D --> SB[("Supabase<br/>20 read-only tables")]
+    O --> SN["Frontend snapshot<br/>frontend/public/data"]
+    SB --> FE["Next.js frontend"]
+    SN --> FE
+    API["src/api.py<br/>live plans, needs a GPU"] -.-> FE
 ```
 
-Type any skill phrase, see which cluster it's assigned to and what else is in
-that cluster, or browse any cluster directly from the sidebar. Needs the real
-Qwen model loaded, so **this specific step needs a GPU**. Run it on an
-Explorer compute node, not a laptop. A `fake_encode` stub is commented out at
-the top of `embed_query()` for testing the frontend layout only, with no GPU.
-Swap the two lines back if you need that.
+The database holds both taxonomies, the hierarchy, the task to skill mapping, all 400 postings with their quotes, ready-made plans for 67 initiatives, and every evaluation table. The frontend reads it with the publishable key, which allows reads only. The schema is in `supabase/schema.sql` and every column is listed with its type in `outputs/supabase/columns.csv`.
 
-## Getting the large files (not in git)
+`src/api.py` serves live plans for new initiative text. It needs the embedding model on a GPU, so the demo uses the 67 stored plans and leaves it off.
 
-`embeddings.npy`, `cluster_labels_k30.npy`, `cluster_labels_k80.npy`, and
-`unique_statements_cleaned.csv` are not committed. The first is 85MB+ and
-the rest regenerate from it. Two ways to get a working copy of
-`data/processed/`:
+## Evaluation
 
-1. **Regenerate it yourself.** Run the pipeline table above in order;
-   `embed.py` needs a GPU session.
-2. **Get it from a teammate.** Ask for a zip of `data/processed/` directly
-   (Drive, Slack, whatever's easiest) rather than regenerating from scratch
-   every time.
+### Extraction
 
-## Known open items (Sprint 4)
+| Extractor | F1 on the golden set |
+|---|---|
+| Gemini v3 | 0.967 |
+| Rule + NLP | 0.871 |
 
-- Stability hasn't been tested for k=20 or k=50, only 30 and 80.
-- The pipeline still clusters Rule+NLP's extraction output, even though
-  Gemini's output scored higher on precision and recall in evaluation.
-- ESCO-category validation (150-statement sample) is built but not yet
-  labeled by two independent reviewers.
+The automated check of the duty extraction gives precision 0.978 and recall 0.975 (`outputs/eval/task_extraction_quality.txt`).
+
+### The ablation
+
+| Measure | Rule + NLP statements | Gemini v3 statements |
+|---|---|---|
+| ESCO coverage, similarity 0.7 or higher | 87.9% | 93.8% |
+| ESCO coverage, similarity 0.8 or higher | 37.0% | 55.2% |
+| ESCO purity, top level (shuffled baseline) | 47.8% (24.9%) | 48.5% (23.6%) |
+
+Both sides use Leiden with the same rule. Coverage went up and purity stayed the same, so the gain comes from the extractor and not from the clustering.
+
+![ESCO ablation](docs/images/esco_ablation.png)
+
+### Leiden vs k-means
+
+Each method was re-run on five random 80% subsets at the same topic count. Leiden topics come back far more consistently.
+
+![Leiden vs k-means](docs/images/leiden_vs_kmeans.png)
+
+### Gold set and test set
+
+| Gold set (30 initiatives) | Value |
+|---|---|
+| Right task in the top five | 1.000 |
+| Task recall in the top three | 0.867 |
+| An expected skill in the top three | 0.800 |
+
+| Held-out test set (30 initiatives) | Value |
+|---|---|
+| Three-way status correct | 73.3% |
+| In scope vs out of scope correct | 86.7% |
+| Out of scope caught | 8 of 10 |
+| Partial cases correct | 2 of 8 |
+
+![Test set confusion matrix](docs/images/test_confusion.png)
+
+### Seniority
+
+| Model | Accuracy |
+|---|---|
+| Skills only, junior vs senior | 0.797 |
+| Skills only, three bands | 0.501 |
+| Title keywords, three bands | 0.692 |
+| Majority class, three bands | 0.349 |
+
+## Limitations
+
+- Partial initiatives are the weak spot. They usually score like supported ones, so the status rule gets 2 of 8 right.
+- No person has reviewed the topic names, the hierarchy or the gold set labels. The labels were carried over to the new topics automatically.
+- Review flagged 5 task groups and 2 skill groups as mixed, and a few skill topics are grouped by a shared word such as "preparation" or "review".
+- Internal mobility compares about six junior and six senior postings per family, so treat it as examples.
+- 400 postings is a sample. Some work, such as anaesthesia or military administration, has no postings at all.
+- Live plans for new text need a GPU.
+
+## Future work
+
+- A human review pass on names, hierarchy and gold labels using the sheets in `outputs/review/`
+- O*NET as a prior when naming task topics
+- A comparison with Section A Team 1's task taxonomy
+- A larger posting sample for the mobility analysis
+
+## LLM use
+
+| Role in the pipeline | Model |
+|---|---|
+| Skill extraction | Gemini 3.5 Flash-Lite |
+| Duty extraction | Claude Opus 5.5 |
+| Duty check | Claude Sonnet 5.5 |
+| Topic naming and hierarchy | Claude Opus 5.5 |
+| Hierarchy review | Claude Fable 5.2 |
+| Embeddings | Qwen3-Embedding-8B, run locally |
+
+Across the project the pipeline made 2,024 API calls using 5,389,906 tokens. The breakdown by stage is in `outputs/eval/token_usage_summary.md`.
+
+## Team
+
+| Name | GitHub |
+|---|---|
+| Harish Padmanabhan | [harish2412](https://github.com/harish2412) |
+| Harrish Ebi Francis | [Harrishebifrancis](https://github.com/Harrishebifrancis) |
+| Shivakumar Hassan Lokesh | [shivakumar-hassan-lokesh](https://github.com/shivakumar-hassan-lokesh) |
+| Stephy Romichan | [Stephy-Romichan](https://github.com/Stephy-Romichan) |
+
+ESCO is published by the European Commission and O*NET by the US Department of Labor. Clustering uses the Leiden algorithm of Traag, Waltman and van Eck (2019).

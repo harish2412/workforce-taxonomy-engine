@@ -12,7 +12,7 @@ stays untouched as the fallback.
     python src/skill_taxonomy.py apply-check           # after the human check
     python src/skill_taxonomy.py export                # engine-ready files + the config lines to switch
 Then: evaluate_esco.py on the new labels, seniority.py, internal_mobility.py, gemini_extraction.py --map-topics,
-cooccurrence.py --direct, remap_gold.py --side skill, evaluate_gold.py (see docs/PIPELINE.md).
+cooccurrence.py --direct, remap_gold.py --side skill, evaluate_gold.py (see the pipeline steps in README.md).
 
 Writes outputs/skill_leiden/ (topics, hierarchy, taxonomy, review), outputs/review/skill_topic_names_check.csv,
 outputs/review/skill_hierarchy_check.csv and data/processed/skill_leiden_labels.npy.

@@ -1,7 +1,7 @@
 """Charts for the ESCO evaluation, built from the files evaluate_esco.py saves.
 
 `python src/esco_plots.py 100` writes slide-ready PNGs (light theme) to outputs/figures/.
-app.py imports the same functions and draws them in its dark theme.
+The dark palette below is kept for slides on a dark background.
 """
 import sys
 from collections import Counter
@@ -23,7 +23,7 @@ FIG_DIR = Path("outputs/figures")
 
 LIGHT = {"surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "grid": "#e1e0d9",
          "axis": "#c3c2b7", "baseline": "#898781", "series": ["#2a78d6", "#eb6834", "#1baf7a"]}
-# Matches app.py's navy theme
+# Dark palette for slides on a dark background
 DARK = {"surface": "#121B2E", "ink": "#EDEFF2", "ink2": "#9AA7BD", "grid": "#2E3B57",
         "axis": "#2E3B57", "baseline": "#6B7891", "series": ["#3987e5", "#d95926", "#199e70"]}
 
