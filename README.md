@@ -396,7 +396,7 @@ No gold label changed, so the gold set results and the 0.609 threshold are the s
 
 ## Limitations
 
-- Partial initiatives are the weak spot. They usually score like supported ones, so the status rule gets 2 of 8 right.
+- Partly covered initiatives are the weak spot (2 of 8 correct on the test set). The status rule counts how many of the top 5 tasks clear the threshold, and broad task topics let generic work such as scheduling or customer service match parts of almost any initiative, so partial cases tend to be called supported.
 - One person did the human review, so there is no agreement score. The 173 topic names the model rated good were not checked by a person.
 - Some groups stay broad after the review, such as "Education, outreach and fundraising" and "Facilities, equipment and kitchens", and a few skill topics are grouped by a shared word such as "preparation" or "review".
 - Internal mobility compares about six junior and six senior postings per family, so treat it as examples.
@@ -409,6 +409,7 @@ No gold label changed, so the gold set results and the 0.609 threshold are the s
 - O*NET as a prior when naming task topics
 - A comparison with Section A Team 1's task taxonomy
 - A larger posting sample for the mobility analysis
+- Splitting initiatives into sub-tasks before matching, and labelling a fresh set of partial cases to tune the status rule on
 
 ## LLM use
 
