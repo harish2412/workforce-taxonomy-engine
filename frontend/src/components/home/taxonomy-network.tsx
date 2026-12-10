@@ -15,7 +15,10 @@ export interface NetDomain {
 
 const C = 300;
 const R = [0, 112, 198, 262];
-const polar = (a: number, r: number) => [C + r * Math.cos(a - Math.PI / 2), C + r * Math.sin(a - Math.PI / 2)] as const;
+// Rounded so the server and the browser compute the same coordinates. Their Math.sin and Math.cos can differ in
+// the last digit, which makes React report a hydration mismatch.
+const round = (v: number) => Math.round(v * 100) / 100;
+const polar = (a: number, r: number) => [round(C + r * Math.cos(a - Math.PI / 2)), round(C + r * Math.sin(a - Math.PI / 2))] as const;
 /** Radial link: a cubic curve that leaves and arrives along the radius, as in a radial dendrogram. */
 function link(a0: number, r0: number, a1: number, r1: number) {
   const m = (r0 + r1) / 2;
