@@ -12,3 +12,5 @@ data/processed/esco_embeddings.npy
 logs/
 .DS_Store
 outputs/llm_cache/
+CLAUDE.md
+.claude/
