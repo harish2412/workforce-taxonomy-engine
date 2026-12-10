@@ -1,6 +1,6 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, Library, Loader2, PlugZap, Square } from "lucide-react";
 import type { CanonicalPlan } from "@/schemas/plan";
 import type { Example, PlannerRef } from "./types";
@@ -70,7 +70,28 @@ export function PlannerWorkspace({ examples, refd }: { examples: Example[]; refd
     setResult({ kind: "recorded", ex: e });
     router.replace(`${pathname}?example=${encodeURIComponent(e.id)}`, { scroll: false });
     reveal();
+    // Supabase holds the complete plan for every example, so swap it in when it is configured.
+    if (status.data?.supabase.configured) void upgrade(e.text);
   };
+
+  const upgrade = async (t: string) => {
+    const ac = new AbortController();
+    abort.current = ac;
+    try {
+      const r = await fetch(`/api/supabase/initiative?text=${encodeURIComponent(t)}`, { signal: ac.signal });
+      const j = (await r.json()) as { ok: boolean; data?: CanonicalPlan };
+      if (j.ok && j.data && !ac.signal.aborted) setResult({ kind: "plan", plan: j.data });
+    } catch {
+      // keep the recorded output when Supabase cannot be reached
+    }
+  };
+
+  // A deep link (?example=G01) starts on the recorded output; upgrade it once Supabase reports in.
+  const sbReady = status.data?.supabase.configured;
+  useEffect(() => {
+    if (initial && sbReady) void upgrade(initial.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sbReady]);
 
   const run = async () => {
     const t = text.trim();
