@@ -17,7 +17,7 @@ Each limitation below is stated in the UI where it applies, as a notice, an "una
 - **The corpus is a stratified sample:** 400 postings, 19 families of 21–22 each. Family-level shares describe this sample, not the labour market.
 - **Junior→senior comparisons rest on 5–6 postings per side** in each family. They are labelled "Small groups: treat as directional".
 - **Seniority on three bands:** skills alone reach 50.1% accuracy (majority baseline 34.9%), while title keywords reach 69.2%. The UI shows both, rather than only the favourable comparison.
-- **Initiative evaluation labels** come from a 30-item gold set. Its expected labels were written against an earlier taxonomy and remapped automatically to the current topics, and the remap was not reviewed by hand. The ablation section shows this as a "Label caveat".
+- **Initiative evaluation labels** come from a 30-item gold set. Its expected labels were written against an earlier taxonomy, remapped to the current topics, and then checked by one team member, who confirmed all 30. The ablation section shows this as a "Label caveat".
 - **UMAP coordinates are for orientation only.** Distances in 2D or 3D are not similarities, and topic membership comes from Leiden clustering, not from the projection.
 
 ## Interface limitations

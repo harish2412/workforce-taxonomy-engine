@@ -229,7 +229,7 @@ export default async function EvaluationPage() {
             <Stat label="Scope 3-way accuracy (test)" value={fmt.pct(ev.scope.report.test.threeWayAccuracy)} sub={`out-of-scope caught ${fmt.pct(ev.scope.report.test.outOfScopeCaught)}`} />
           </div>
           <Notice tone="partial" icon={<AlertTriangle />} title="Label caveat">
-            Expected labels were written against an earlier taxonomy and remapped automatically to the current topics; the remap was not reviewed by hand. Treat hit@k as indicative.
+            Expected labels were written against an earlier taxonomy, remapped to the current topics and then checked by a team member (30 of 30 confirmed). With one reviewer and 30 initiatives, treat hit@k as indicative.
           </Notice>
           <Card>
             <CardHeader title={`Scope detection on test initiatives (n = ${testRows.length})`} description={<>Each dot is one initiative, placed by its top task score. Rule: {ev.scope.rule}, threshold t = {ev.scope.threshold}. Hollow diamonds were misclassified.</>} />

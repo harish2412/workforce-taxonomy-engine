@@ -38,6 +38,7 @@ This is a team capstone project for the Taxonomy of Work course at Northeastern 
 | Duty statements with a close O*NET task | 83.7% | `outputs/eval/task_onet_summary.csv` |
 | Clustering stability, Leiden vs k-means (tasks) | 0.612 vs 0.423 | `outputs/eval/clustering_method_comparison.csv` |
 | Clustering stability, Leiden vs k-means (skills) | 0.683 vs 0.425 | `outputs/eval/clustering_method_comparison.csv` |
+| Extracted duties judged real by a person | 34 of 37 (91.9%) | `outputs/eval/human_review_summary.md` |
 | Quotes found word for word in their posting | 100% of 9,761 | `outputs/eval/grounding_report.txt` |
 | Skill extractor F1 on the golden set, Gemini v3 vs Rule + NLP | 0.967 vs 0.871 | `outputs/eval/extractor_comparison_semantic.csv` |
 | Gold set, right task in the top five | 100% of 30 | `outputs/eval/gold_eval_summary.csv` |
@@ -77,7 +78,7 @@ Statements are embedded with Qwen3-Embedding-8B and grouped with Leiden on a 10 
 
 ### Naming and hierarchy
 
-Claude Opus 5.5 names every topic, rates how clean it is, and groups the topics into groups and domains. Claude Fable 5.2 then reviews each group on its own and can move a topic, call a group mixed or suggest a better name. Review sheets for a human check are in `outputs/review/`.
+Claude Opus 5.5 names every topic, rates how clean it is, and groups the topics into groups and domains. Claude Fable 5.2 then reviews each group on its own and can move a topic, call a group mixed or suggest a better name. A team member then checked the 27 names and 7 groups the models flagged (see [Human review](#human-review)).
 
 ### Linking tasks and skills
 
@@ -196,7 +197,7 @@ Steps marked GPU ran on a Northeastern Explorer H200 node. Everything else runs 
 │   ├── own_tasks/           # task hierarchy, O*NET results, task to skill mapping
 │   ├── eval/                # every evaluation table and report
 │   ├── seniority/           # seniority model and mobility results
-│   ├── review/              # sheets for a human check
+│   ├── review/              # human review sheets with the answers filled in
 │   └── supabase/            # column list for the database
 ├── supabase/schema.sql      # database schema, generated from the data
 ├── frontend/                # Next.js app
@@ -242,7 +243,7 @@ The database holds both taxonomies, the hierarchy, the task to skill mapping, al
 | Gemini v3 | 0.967 |
 | Rule + NLP | 0.871 |
 
-The automated check of the duty extraction gives precision 0.978 and recall 0.975 (`outputs/eval/task_extraction_quality.txt`).
+The automated check of the duty extraction gives precision 0.978 and recall 0.975 (`outputs/eval/task_extraction_quality.txt`). A person judged 34 of 37 sampled duties to be real duties (91.9%).
 
 ### The ablation
 
@@ -279,6 +280,20 @@ Each method was re-run on five random 80% subsets at the same topic count. Leide
 
 ![Test set confusion matrix](docs/images/test_confusion.png)
 
+### Human review
+
+One team member reviewed the outputs the models were least sure of. The answers are in `outputs/review/` and the summary in `outputs/eval/human_review_summary.md`.
+
+| What was reviewed | Rows | Result |
+|---|---|---|
+| Gold set expected tasks | 30 | 30 confirmed |
+| Gold set expected skills | 30 | 30 confirmed |
+| Topic names flagged by the AI pre-review | 27 | 27 accepted |
+| Groups called mixed by the second model | 7 groups, 19 topics | 1 topic moved |
+| Sampled duties | 37 | 34 real duties (91.9%) |
+
+No gold label changed, so the gold set results and the 0.609 threshold are the same as before the review.
+
 ### Seniority
 
 | Model | Accuracy |
@@ -291,15 +306,15 @@ Each method was re-run on five random 80% subsets at the same topic count. Leide
 ## Limitations
 
 - Partial initiatives are the weak spot. They usually score like supported ones, so the status rule gets 2 of 8 right.
-- No person has reviewed the topic names, the hierarchy or the gold set labels. The labels were carried over to the new topics automatically.
-- Review flagged 5 task groups and 2 skill groups as mixed, and a few skill topics are grouped by a shared word such as "preparation" or "review".
+- One person did the human review, so there is no agreement score. The 173 topic names the model rated good were not checked by a person.
+- Some groups stay broad after the review, such as "Education, outreach and fundraising" and "Facilities, equipment and kitchens", and a few skill topics are grouped by a shared word such as "preparation" or "review".
 - Internal mobility compares about six junior and six senior postings per family, so treat it as examples.
 - 400 postings is a sample. Some work, such as anaesthesia or military administration, has no postings at all.
 - Live plans for new text need a GPU.
 
 ## Future work
 
-- A human review pass on names, hierarchy and gold labels using the sheets in `outputs/review/`
+- A second reviewer for the gold set and topic names, to measure agreement
 - O*NET as a prior when naming task topics
 - A comparison with Section A Team 1's task taxonomy
 - A larger posting sample for the mobility analysis
