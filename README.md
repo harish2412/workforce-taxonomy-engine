@@ -133,6 +133,8 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable key>
 | `/evaluation` | Every evaluation with method notes and limitations |
 | `/present` | Guided demo in 5 or 10 minute sequences (`?seq=5`, `?seq=10`) |
 
+To plan new text typed into the planner, connect the frontend to the Explorer GPU as described in [Live plans from the Explorer GPU](#live-plans-from-the-explorer-gpu).
+
 More detail is in [frontend/README.md](frontend/README.md).
 
 ## Reproducing the pipeline
@@ -227,12 +229,77 @@ flowchart LR
     O --> SN["Frontend snapshot<br/>frontend/public/data"]
     SB --> FE["Next.js frontend"]
     SN --> FE
-    API["src/api.py<br/>live plans, needs a GPU"] -.-> FE
+    API["src/api.py on a GPU node<br/>live plans, optional"] -.-> FE
 ```
 
 The database holds both taxonomies, the hierarchy, the task to skill mapping, all 400 postings with their quotes, ready-made plans for 67 initiatives, and every evaluation table. The frontend reads it with the publishable key, which allows reads only. The schema is in `supabase/schema.sql` and every column is listed with its type in `outputs/supabase/columns.csv`.
 
-`src/api.py` serves live plans for new initiative text. It needs the embedding model on a GPU, so the demo uses the 67 stored plans and leaves it off.
+### Live plans from the Explorer GPU
+
+Without the live API the planner answers the 67 stored initiatives. With `src/api.py` running on an Explorer GPU node, it plans any text you type. The browser never talks to Explorer directly. The Next.js server calls `LIVE_API_URL`, which points at an SSH tunnel through the login node.
+
+```mermaid
+flowchart LR
+    B["Browser"] --> N["Next.js server<br/>on your laptop"]
+    N -->|"LIVE_API_URL<br/>localhost:8765"| T["SSH tunnel"]
+    T --> L["Explorer login node"]
+    L --> G["GPU node<br/>src/api.py with Qwen3-Embedding-8B"]
+```
+
+You need three terminal windows, one on Explorer and two on your laptop.
+
+1. **Explorer.** Start a tmux session so the API keeps running if the connection drops, then ask for a GPU node.
+
+   ```bash
+   tmux new -s api
+   srun -p gpu --gres=gpu:1 --mem=64G --time=04:00:00 --pty bash
+   ```
+
+   Note the node name in the new prompt, for example `d4054`.
+
+2. **Explorer, on the GPU node.** Activate the environment used for the embedding steps, install the API packages once, and start the API.
+
+   ```bash
+   cd ~/Workforce-Taxonomy-Engine
+   conda activate wte
+   pip install fastapi uvicorn
+   uvicorn src.api:app --host 0.0.0.0 --port 8765
+   ```
+
+   Wait for `Uvicorn running on http://0.0.0.0:8765`, then press Ctrl + B and D to leave tmux without stopping it.
+
+3. **Laptop, new terminal.** Open the tunnel with your Explorer username, your SSH key and the node name from step 1. It prints nothing while it works. Leave it open.
+
+   ```bash
+   ssh -i ~/.ssh/<your Explorer key> -N -L 8765:<gpu node>:8765 <username>@login.explorer.northeastern.edu
+   ```
+
+   If your `~/.ssh/config` has a host entry for Explorer, use that name in place of the key and address.
+
+4. **Laptop, another terminal.** Check the API answers. `gpu` must be `true`.
+
+   ```bash
+   curl localhost:8765/health
+   ```
+
+5. **Laptop.** Add these lines to `frontend/.env.local` once, then build and start the frontend.
+
+   ```bash
+   LIVE_API_URL=http://localhost:8765
+   LIVE_API_AUTOCHECK=true
+   LIVE_API_TIMEOUT_MS=120000
+   ```
+
+The Data sources menu in the top bar then shows "Inference ready" for the live inference API, and the planner answers any text you type. The first plan takes a minute or two while the model loads. Later plans take a few seconds. The frontend always sends `use_llm: false`, so a live plan makes no paid LLM calls.
+
+If the API or the tunnel is not running, the menu shows "Unreachable" and the planner falls back to the 67 stored initiatives, so the lines in `.env.local` can stay. A GPU session lasts four hours, so start it shortly before a demo. When you are done, stop uvicorn with Ctrl + C, type `exit` to release the GPU, and close the tunnel.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | Returns task and skill counts, the status threshold and whether a GPU is visible |
+| `POST /plan` | Takes `{"initiative": "...", "use_llm": false}` and returns the same plan shape as the stored examples |
+
+Each new text is embedded once and its vector is cached in `data/processed/query_cache.npz` under a hash of the text. Discard that change with `git checkout -- data/processed/query_cache.npz` unless you want to keep it.
 
 ## Evaluation
 
@@ -310,7 +377,7 @@ No gold label changed, so the gold set results and the 0.609 threshold are the s
 - Some groups stay broad after the review, such as "Education, outreach and fundraising" and "Facilities, equipment and kitchens", and a few skill topics are grouped by a shared word such as "preparation" or "review".
 - Internal mobility compares about six junior and six senior postings per family, so treat it as examples.
 - 400 postings is a sample. Some work, such as anaesthesia or military administration, has no postings at all.
-- Live plans for new text need a GPU.
+- Live plans for new text need a GPU job and an SSH tunnel. Without them the planner falls back to the 67 stored initiatives.
 
 ## Future work
 
