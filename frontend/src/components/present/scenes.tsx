@@ -224,11 +224,11 @@ export const SCENES: Scene[] = [
     n: 10,
     kicker: "Honest boundaries",
     title: "What this build does — and does not — claim",
-    notes: "Close on limitations: live planning needs a GPU node; gold labels were auto-remapped; samples per family are small. Then invite questions and offer the live interface.",
+    notes: "Close on limitations: partly covered initiatives are the weak spot (2 of 8); live planning needs the GPU job running; samples per family are small. Then invite questions and offer the live interface.",
     render: (d) => (
       <div className="grid gap-12 lg:grid-cols-2">
         <ul className="space-y-4 text-lg">
-          {["Taxonomies, relationships and evidence for all 400 postings", "Recorded engine outputs for 64 initiatives", "Every number traceable to a committed artifact and checksum"].map((t) => (
+          {["Taxonomies, relationships and evidence for all 400 postings", "Full plans for 67 initiatives, served from Supabase", "Live plans for any new initiative on an Explorer GPU", "Gold labels, flagged topics and sampled duties checked by a person", "Every number traceable to a committed artifact and checksum"].map((t) => (
             <li key={t} className="flex gap-3 text-fg-2"><BadgeCheck className="mt-1 size-5 shrink-0 text-verified" />{t}</li>
           ))}
         </ul>

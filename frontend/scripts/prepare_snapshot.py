@@ -549,9 +549,8 @@ def main():
         "privacy": {"piiMasking": "e-mail addresses and phone numbers in posting text replaced with same-length "
                                   f"'{MASK}' characters", "maskedSpans": pii_total},
         "missingCapabilities": [
-            {"id": "full-initiative-plans", "detail": "Full plans come from Supabase; the offline snapshot has summaries."},
-            {"id": "live-inference", "detail": "New initiatives are planned live when src/api.py runs on a GPU."},
-            {"id": "semantic-search", "detail": "Only 277 cached query vectors; new text cannot be embedded on CPU."},
+            {"id": "partial-coverage", "detail": "Partly covered initiatives are often called supported: 2 of 8 right."},
+            {"id": "semantic-search", "detail": "Without the GPU, only the 277 cached initiatives can be planned."},
             {"id": "live-extraction", "detail": "No API endpoint for live job-description extraction."},
             {"id": "supabase-remote", "detail": "Supabase is read-only: the frontend reads it but cannot change it."}],
         "warnings": warnings,
