@@ -61,7 +61,8 @@ export function TaxonomyNetwork({ domains }: { domains: NetDomain[] }) {
   const total = domains.reduce((a, d) => a + d.statements, 0);
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[560px]">
+    <div className="mx-auto w-full max-w-[560px]">
+      <div className="relative aspect-square w-full">
       <svg viewBox="0 0 600 600" className="size-full overflow-visible" role="group" aria-label={`Skill taxonomy: ${domains.length} domains, ${domains.reduce((a, d) => a + d.groups.length, 0)} groups and ${domains.reduce((a, d) => a + d.topics, 0)} topics`}>
         <defs>
           <radialGradient id="net-core" cx="50%" cy="50%" r="50%">
@@ -120,7 +121,9 @@ export function TaxonomyNetwork({ domains }: { domains: NetDomain[] }) {
         <circle cx={C} cy={C} r={24} fill="var(--raised)" stroke="var(--border-strong)" />
         <circle cx={C} cy={C} r={7} fill="var(--accent)" />
       </svg>
-      <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
+      </div>
+      {/* Caption sits below the chart so it never covers the outer ring of topics. */}
+      <div aria-live="polite" className="pointer-events-none mt-4 flex justify-center">
         <div className="glass-strong rounded-full px-4 py-2 text-center text-[13px] transition-all duration-300">
           {active ? (
             <>
