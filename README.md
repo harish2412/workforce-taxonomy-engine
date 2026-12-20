@@ -24,7 +24,7 @@ This is a team capstone project for the Taxonomy of Work course at Northeastern 
 ## What it does
 
 1. **Extracts** every skill and every duty from each posting, each with the exact words it came from.
-2. **Clusters** them into 130 skill topics and 70 task topics, and organises both into groups and domains.
+2. **Clusters** them into skill and task topics and organises both into groups and domains. The final taxonomies have 129 skill topics and 70 task topics.
 3. **Checks** the taxonomies against public standards, ESCO for skills and O*NET for tasks.
 4. **Links** tasks to skills by meaning and by how often they appear in the same postings.
 5. **Plans** an initiative. It finds the matching tasks, the skills those tasks need, the posting evidence behind each one, and a coverage status of supported, partial or out of scope.
@@ -57,7 +57,7 @@ flowchart LR
     TS --> EM
     EM --> LS["Leiden clustering<br/>topic count from a stability sweep"]
     LS --> NH["Naming and hierarchy<br/>Claude Opus 5.5<br/>reviewed by Claude Fable 5.2"]
-    NH --> SK["Skill taxonomy<br/>130 topics, 30 groups, 7 domains"]
+    NH --> SK["Skill taxonomy<br/>129 topics, 30 groups, 7 domains"]
     NH --> TK["Task taxonomy<br/>70 topics, 21 groups, 7 domains"]
     SK --> ESCO["ESCO check"]
     TK --> ONET["O*NET check"]
@@ -78,7 +78,7 @@ Statements are embedded with Qwen3-Embedding-8B and grouped with Leiden on a 10 
 
 ### Naming and hierarchy
 
-Claude Opus 5.5 names every topic, rates how clean it is, and groups the topics into groups and domains. Claude Fable 5.2 then reviews each group on its own and can move a topic, call a group mixed or suggest a better name. A team member then checked the 27 names and 7 groups the models flagged (see [Human review](#human-review)).
+Claude Opus 5.5 names every topic, rates how clean it is, and groups the topics into groups and domains. The skill sweep chose 130 topics. One of them held 75 statements that were mostly stray product names and acronyms with no shared skill, so it was rated noise and left out. That leaves 129 skill topics in the final taxonomy. Claude Fable 5.2 then reviews each group on its own and can move a topic, call a group mixed or suggest a better name. A team member then checked the 27 names and 7 groups the models flagged (see [Human review](#human-review)).
 
 ### Linking tasks and skills
 
@@ -407,7 +407,6 @@ No gold label changed, so the gold set results and the 0.609 threshold are the s
 
 - A second reviewer for the gold set and topic names, to measure agreement
 - O*NET as a prior when naming task topics
-- A comparison with Section A Team 1's task taxonomy
 - A larger posting sample for the mobility analysis
 - Splitting initiatives into sub-tasks before matching, and labelling a fresh set of partial cases to tune the status rule on
 
